@@ -155,6 +155,35 @@ class Tune(unittest.TestCase):
         row = tune._split(sets, pipe, {"type": "service", "expect": "a|b", "text": CLEAR})
         self.assertEqual((row["expect"], row["got"], row["outcome"]), (2, 1, "δεν χώρισε"))
 
+    def test_validator_row_has_the_unsure_columns(self):
+        from multiagent import evaluate
+        pipe = build.pipeline(overrides=NO_OLLAMA)
+        pipe.validator.model = ScriptedModel({"pick": {"choice": "a", "probabilities": {"a": 0.7}}})
+        q = evaluate.questions("validator/_template")[0]               # ex1: βεβαίωση κατοικίας
+        row = tune._validator(evaluate, pipe, q)
+        self.assertEqual((row["pick"], row["prob"], row["unsure_strict"]), ("first", 0.7, True))
+        self.assertEqual(row["unsure_trust_bert"], not row["confident"])
+        self.assertIsInstance(row["others_ok"], bool)
+
+    def test_validator_summary_compares_the_unsure_rules(self):
+        def row(outcome, strict, trust_bert, others_ok):
+            return {"outcome": outcome, "in_pool": True, "seconds": 0, "unsure_strict": strict,
+                    "unsure_trust_bert": trust_bert, "others_ok": others_ok}
+        outside = dict(row("λάθος επιλογή", True, True, False), type="out_of_scope")   # χωρίς σωστή υπηρεσία
+        rows = [row("σωστή επιλογή", True, False, False), row("λάθος επιλογή", True, True, True),
+                row("σωστή επιλογή", False, False, False), outside,
+                {"outcome": "καμία, σωστά", "in_pool": False, "seconds": 0}]
+        lines = dict(tune.summary("validator", rows))
+        self.assertEqual(lines["unsure=strict: ευθείες, σωστές / λάθος"], "1 / 0")
+        self.assertEqual(lines["unsure=strict: αβέβαιες, σωστές / λάθος"], "1 / 2")
+        self.assertEqual(lines["unsure=strict: αβέβαιες λάθος με σωστή υπηρεσία, αυτή στις άλλες επιλογές"], "1/1")
+        self.assertEqual(lines["unsure=trust_bert: ευθείες, σωστές / λάθος"], "2 / 0")
+
+    def test_validator_rows_before_the_unsure_columns_still_sum_up(self):
+        lines = dict(tune.summary("validator", [{"outcome": "σωστή επιλογή", "in_pool": True, "seconds": 0}]))
+        self.assertEqual(lines["σωστή επιλογή"], "1/1")
+        self.assertFalse(any(k.startswith("unsure=") for k in lines))
+
 
 class ScriptedModel(llm.OllamaModel):
     """Decision model χωρίς Ollama: δίνει πάντα την ίδια απάντηση."""
@@ -199,6 +228,87 @@ class ValidatorRules(unittest.TestCase):
     def test_rules_do_nothing_when_bert_is_unsure(self):
         self.assertIsNone(self.pick(self.NONE, self.bert(False), none_fallback=True))
         self.assertEqual(self.pick(self.PICK_B, self.bert(False), switch_min=0.8), "Υπηρεσία b")
+
+
+class ValidatorUnsure(unittest.TestCase):
+    """«Αβέβαιη» απάντηση (judge, validator.unsure: strict · trust_bert · off). Το check_intent δεν αλλάζει."""
+    bert = staticmethod(ValidatorRules.bert)
+
+    @staticmethod
+    def answer(key: str, p: float) -> dict:
+        return {"pick": {"choice": key, "probabilities": {key: p}}}
+
+    @staticmethod
+    def judge(answer: dict, cls: Classification, **settings):
+        return validator.Validator(model=ScriptedModel(answer), final=False, **settings).judge("x", cls)
+
+    def test_low_probability_with_a_sure_bert_depends_on_the_rule(self):
+        self.assertEqual(self.judge(self.answer("a", 0.7), self.bert()).unsure,          # strict, η προεπιλογή
+                         "πιθανότητα 0.70, κάτω από 0.90")
+        self.assertEqual(self.judge(self.answer("a", 0.7), self.bert(), unsure="trust_bert").unsure, "")
+        self.assertEqual(self.judge(self.answer("a", 0.95), self.bert()).unsure, "")
+
+    def test_low_probability_with_an_unsure_bert_is_unsure_in_both_rules(self):
+        for rule in ("strict", "trust_bert"):
+            with self.subTest(rule=rule):
+                self.assertTrue(self.judge(self.answer("a", 0.7), self.bert(False), unsure=rule).unsure)
+
+    def test_disagreeing_with_bert_is_unsure_and_bert_first_is_among_the_others(self):
+        v = self.judge(self.answer("c", 0.95), self.bert(), unsure="trust_bert")
+        self.assertEqual((v.chosen.title, v.pick, v.unsure), ("Υπηρεσία c", "other", "διαφωνεί με την 1η του BERT"))
+        self.assertEqual([c.title for c in v.others], ["Υπηρεσία a", "Υπηρεσία b"])
+        self.assertEqual(len(self.judge(self.answer("c", 0.95), self.bert(), unsure_options=1).others), 1)
+
+    def test_straight_answer_has_no_others(self):
+        v = self.judge(self.answer("a", 0.95), self.bert())
+        self.assertEqual((v.chosen.title, v.pick, v.prob, v.unsure, v.others), ("Υπηρεσία a", "first", 0.95, "", []))
+
+    def test_none_is_no_answer(self):
+        v = self.judge(ValidatorRules.NONE, self.bert())
+        self.assertEqual((v.chosen, v.pick, v.unsure, v.others), (None, "none", "", []))
+
+    def test_rules_that_keep_bert_first_leave_the_answer_unsure(self):
+        v = self.judge(ValidatorRules.PICK_B, self.bert(), switch_min=0.8)
+        self.assertEqual((v.chosen.title, v.pick, v.unsure), ("Υπηρεσία a", "other", "διαφωνεί με την 1η του BERT"))
+        v = self.judge(ValidatorRules.NONE, self.bert(), none_fallback=True)
+        self.assertEqual((v.chosen.title, v.pick), ("Υπηρεσία a", "none"))
+        self.assertTrue(v.unsure)
+
+    def test_off_is_always_straight(self):
+        for off in ("off", False, None):                    # στο YAML το off διαβάζεται ως false
+            with self.subTest(unsure=off):
+                self.assertEqual(self.judge(self.answer("c", 0.6), self.bert(), unsure=off).unsure, "")
+        self.assertEqual(build.pipeline(overrides=["validator.unsure=off"]).validator.unsure, "off")
+        with self.assertRaises(ValueError):
+            self.judge(self.answer("a", 0.7), self.bert(), unsure="sometimes")
+
+    def test_failing_model_gives_a_straight_answer_like_the_bot(self):
+        agent = validator.Validator(model=llm.FailingModel(), final=False)
+        v = agent.judge("x", self.bert())
+        self.assertEqual((v.chosen.title, v.pick, v.unsure), ("Υπηρεσία a", "", ""))
+
+    def test_explicit_department_question_stays_straight(self):
+        dept = Candidate("i", 1.0, "dept", "Τμήμα")
+        cls = Classification("κείμενο", "el", confidence=1.0, confident=True, candidates=[dept], top=[dept])
+        v = self.judge({"fits": {"noul": 0.6}}, cls)
+        self.assertEqual((v.chosen.title, v.prob, v.unsure), ("Τμήμα", 0.6, ""))
+
+    def test_check_intent_gives_what_it_gave_before(self):
+        agent = validator.Validator(model=ScriptedModel(self.answer("a", 0.7)), final=False)
+        chosen, step = agent.check_intent("x", self.bert())
+        self.assertEqual(chosen.title, "Υπηρεσία a")
+        self.assertIn("αβέβαιη: πιθανότητα 0.70", step.detail)
+
+    def test_fixed_validator_can_be_unsure(self):
+        agent = build.pipeline(overrides=["validator=fixed", "validator.pick=first", "validator.unsure=true"]).validator
+        v = agent.judge("x", self.bert())
+        self.assertEqual(v.chosen.title, "Υπηρεσία a")
+        self.assertTrue(v.unsure)
+        self.assertEqual([c.title for c in v.others], ["Υπηρεσία b", "Υπηρεσία c"])
+
+    def test_the_pipeline_reply_does_not_change(self):
+        same = (CLEAR, "security=off", "validator=fixed", "validator.pick=first")
+        self.assertEqual(run(*same).text, run(*same, "validator.unsure=true").text)
 
 
 class TeamSets(unittest.TestCase):

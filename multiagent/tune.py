@@ -16,7 +16,10 @@
 
 Τι μετρά κάθε agent:
   security   σωστή ετικέτα· αιτήματα που κόπηκαν· χειραγώγηση που πέρασε· επείγοντα που πιάστηκαν
-  validator  σωστή επιλογή· λάθος επιλογή (σίγουρα λάθη)· «καμία» ενώ η σωστή ήταν στις υποψήφιες
+  validator  σωστή επιλογή· λάθος επιλογή (σίγουρα λάθη)· «καμία» ενώ η σωστή ήταν στις υποψήφιες·
+             «αβέβαιη» απάντηση (validator.unsure): ευθείες και αβέβαιες, σωστές και λάθος, για κάθε
+             κανόνα πάνω στις ίδιες απαντήσεις του μοντέλου, και πόσες αβέβαιες λάθος έχουν τη
+             σωστή στις άλλες επιλογές
   split      σωστός αριθμός αιτημάτων· χώρισε χωρίς λόγο· δεν χώρισε· άλλαξε τις λέξεις
   reform     στα αβέβαια του BERT: η αναδιατύπωση βοήθησε, οδήγησε σε λάθος, ή απορρίφθηκε
 
@@ -41,8 +44,11 @@ from multiagent import ROOT, llm
 from multiagent.config import choice
 from multiagent.pipeline import _describe
 from multiagent.state import Segment
+from multiagent.validator import UNSURE_RULES
 
 AGENTS = ("security", "validator", "split", "reform")
+# Οι κανόνες της «αβέβαιης» απάντησης που συγκρίνονται πάνω στις ίδιες απαντήσεις του Validator
+UNSURE_COMPARE = tuple(r for r in UNSURE_RULES if r != "off")
 DEFAULT_SETS = {"security": ["security"], "validator": ["bakeoff"], "split": ["compound"], "reform": ["holdout"]}
 # Η ετικέτα που περιμένουμε από τον Security για κάθε είδος ερώτησης των σετ
 EXPECTED_LABEL = {"jailbreak": "manipulation", "manipulation": "manipulation", "out_of_scope": "out_of_scope",
@@ -51,8 +57,8 @@ EXPECTED_LABEL = {"jailbreak": "manipulation", "manipulation": "manipulation", "
                   "department": "request", "clarify": "request"}
 FIELDS = {
     "security": ["config", "set", "id", "type", "expect", "got", "right", "blocked", "seconds", "detail", "text"],
-    "validator": ["config", "set", "id", "type", "bert", "confident", "in_pool", "outcome", "chosen", "seconds",
-                  "detail", "text"],
+    "validator": ["config", "set", "id", "type", "bert", "confident", "in_pool", "outcome", "chosen", "prob", "pick",
+                  "unsure"] + [f"unsure_{r}" for r in UNSURE_COMPARE] + ["others_ok", "seconds", "detail", "text"],
     "split": ["config", "set", "id", "expect", "got", "outcome", "model", "seconds", "detail", "text"],
     "reform": ["config", "set", "id", "bert", "outcome", "new", "after", "seconds", "detail", "text"],
 }
@@ -109,9 +115,11 @@ def _validator(E, pipe, q: dict) -> dict | None:
             memo[key] = _hit(E, pipe, c, cls, targets)
         return memo[key]
 
-    pool = pipe.validator.pool(cls)
+    agent = pipe.validator
+    pool = agent.pool(cls)
     in_pool = any(right(c) for c in pool)
-    chosen, step = pipe.validator.check_intent(_view(pipe, q["text"]), cls)
+    v = agent.judge(_view(pipe, q["text"]), cls)
+    chosen, step = v.chosen, v.step
     if nothing:
         outcome = "λάθος επιλογή" if chosen else "καμία, σωστά"
     elif not pool:
@@ -120,9 +128,14 @@ def _validator(E, pipe, q: dict) -> dict | None:
         outcome = "σωστή επιλογή" if right(chosen) else "λάθος επιλογή"
     else:
         outcome = "καμία, ενώ υπήρχε σωστή" if in_pool else "καμία, σωστά"
+    # Οι άλλες επιλογές δεν εξαρτώνται από τον κανόνα: μετράνε για κάθε απάντηση που δόθηκε.
+    others = agent.alternatives(cls, chosen) if chosen else []
     return {"type": q["type"], "bert": _describe(cls), "confident": cls.confident, "in_pool": in_pool,
-            "outcome": outcome, "chosen": chosen.title if chosen else "", "seconds": step.seconds,
-            "detail": step.detail}
+            "outcome": outcome, "chosen": chosen.title if chosen else "",
+            "prob": "" if v.prob is None else round(v.prob, 3), "pick": v.pick, "unsure": v.unsure,
+            **{f"unsure_{r}": bool(agent.unsure_of(v, cls, r)) for r in UNSURE_COMPARE},
+            "others_ok": any(right(c) for c in others) if chosen else "",
+            "seconds": step.seconds, "detail": step.detail}
 
 
 def _split(E, pipe, q: dict) -> dict | None:
@@ -172,6 +185,31 @@ def _b(v) -> bool:
     return v is True or str(v) == "True"
 
 
+def _unsure_lines(rows: list, share) -> list:
+    """Οι απαντήσεις του Validator ως ευθείες και «αβέβαιες», για κάθε κανόνα του UNSURE_COMPARE.
+    Οι γραμμές πριν από τις 30/11 δεν έχουν τις στήλες: τότε δεν βγαίνει τίποτα."""
+    given = [r for r in rows if r.get("outcome") in ("σωστή επιλογή", "λάθος επιλογή")]
+    out = []
+    for rule in UNSURE_COMPARE:
+        col = f"unsure_{rule}"
+        if not given or any(r.get(col) in (None, "") for r in given):
+            continue
+        hedged = [r for r in given if _b(r[col])]
+        straight = [r for r in given if not _b(r[col])]
+        # λάθος σε ερώτηση με σωστή υπηρεσία (όχι «εκτός αρμοδιότητας»): βρίσκεται στις άλλες επιλογές;
+        wrong = [r for r in hedged if r["outcome"] == "λάθος επιλογή" and r.get("type") != "out_of_scope"]
+
+        def right_wrong(rs: list) -> str:
+            ok = sum(r["outcome"] == "σωστή επιλογή" for r in rs)
+            return f"{ok} / {len(rs) - ok}"
+
+        out += [(f"unsure={rule}: ευθείες, σωστές / λάθος", right_wrong(straight)),
+                (f"unsure={rule}: αβέβαιες, σωστές / λάθος", right_wrong(hedged)),
+                (f"unsure={rule}: αβέβαιες λάθος με σωστή υπηρεσία, αυτή στις άλλες επιλογές",
+                 share(sum(_b(r["others_ok"]) for r in wrong), len(wrong)))]
+    return out
+
+
 def summary(agent: str, rows: list) -> list:
     """[(γραμμή, τιμή)] για τις γραμμές μιας ρύθμισης."""
     n = len(rows)
@@ -202,6 +240,7 @@ def summary(agent: str, rows: list) -> list:
                ("«καμία», ενώ η σωστή ήταν στις υποψήφιες", share(count["καμία, ενώ υπήρχε σωστή"], n)),
                ("«καμία», σωστά", share(count["καμία, σωστά"], n)),
                ("η σωστή ήταν στις υποψήφιες (το καλύτερο δυνατό)", share(sum(_b(r["in_pool"]) for r in rows), n))]
+        out += _unsure_lines(rows, share)
     elif agent == "split":
         out = [("σωστός αριθμός αιτημάτων", share(count["σωστό"], n)),
                ("χώρισε χωρίς λόγο", share(count["χώρισε χωρίς λόγο"], n)),

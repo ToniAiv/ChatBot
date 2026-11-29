@@ -14,6 +14,19 @@ Validator agent: δύο έλεγχοι, όπως στο σχήμα.
 BERT: διαλέγει ανάμεσα στις 5 πρώτες, και όταν το BERT είναι σίγουρο
 (reports/multiagent.md, 4η μέτρηση).
 
+«Αβέβαιη» απάντηση (29/11): το judge δίνει όλη την κρίση (Verdict). Μια
+απάντηση είναι ευθεία ή «αβέβαιη», με άλλες επιλογές για κουμπιά (others). Ο
+κανόνας είναι το validator.unsure:
+
+  strict      αβέβαιη όταν ο Validator δεν εγκρίνει την 1η επιλογή του BERT,
+              ή την εγκρίνει με πιθανότητα κάτω από unsure_below (κανόνας της 22/11)
+  trust_bert  όπως το strict, αλλά όταν το BERT είναι σίγουρο και ο Validator
+              συμφωνεί, η απάντηση μένει ευθεία όποια κι αν είναι η πιθανότητα
+  off         πάντα ευθεία
+
+Ο κανόνας δεν αλλάζει ποια υπηρεσία εγκρίνεται. Το check_intent δίνει ό,τι και
+πριν (προορισμός, ίχνος), οπότε το pipeline δεν αλλάζει όσο δεν καλεί το judge.
+
 Ο agent είναι η κλάση Validator· ρυθμίσεις στο configs/validator/default.yaml.
 Οι ερωτήσεις του (prompts) δεν είναι στον κώδικα: έρχονται από το
 configs/validator/prompts/ και συμπληρώνονται την ώρα της κλήσης. Ο FixedValidator
@@ -22,6 +35,7 @@ configs/validator/prompts/ και συμπληρώνονται την ώρα τ�
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass, field
 
 import connector as C
 import greeklish
@@ -30,6 +44,20 @@ from multiagent import llm
 from multiagent.classifier import same_place
 from multiagent.config import Settings, choice, plain, prompts_of
 from multiagent.state import Candidate, Classification, Step
+
+UNSURE_RULES = ("strict", "trust_bert", "off")
+
+
+@dataclass
+class Verdict:
+    """Η κρίση του Validator για ένα αίτημα (judge)."""
+    chosen: Candidate | None        # ο προορισμός που εγκρίθηκε, ή None («καμία»)
+    step: Step                      # η γραμμή του ίχνους
+    prob: float | None = None       # η πιθανότητα της απάντησης του decision model
+    pick: str = ""                  # τι ενέκρινε το μοντέλο, πριν από τους κανόνες switch_min και
+    #                                 none_fallback: first (την 1η του BERT) · other · none · "" (δεν απάντησε)
+    unsure: str = ""                # γιατί η απάντηση είναι «αβέβαιη»· κενό: ευθεία, ή καμία απάντηση
+    others: list = field(default_factory=list)      # με «αβέβαιη» απάντηση: άλλες επιλογές, με τη σειρά του BERT
 
 # Η μορφή της απάντησης όταν ο Validator είναι LLM (κομμάτι του κώδικα, όχι του prompt)
 SCHEMA_INTENT = {"type": "object", "required": ["choice", "evidence"], "properties": {
@@ -58,10 +86,13 @@ class Validator:
     def __init__(self, *, model: llm.OllamaModel, final_model: llm.OllamaModel | None = None,
                  mode: str = "choose", text: str = "plain", hint: bool = False, threshold: float = 0.5,
                  final: bool = True, lang: str = "en", prompts: dict | None = None,
-                 switch_min: float | None = None, none_fallback: bool = False):
+                 switch_min: float | None = None, none_fallback: bool = False,
+                 unsure: str = "strict", unsure_below: float = 0.9, unsure_options: int = 2):
         choice("validator.mode", mode, ("fits", "choose"))
         choice("validator.text", text, ("plain", "clean"))
         choice("validator.lang", lang, ("el", "en"))
+        unsure = "off" if unsure is False or unsure is None else unsure     # στο YAML το off γίνεται false
+        choice("validator.unsure", unsure, UNSURE_RULES)
         if final and final_model is None:
             raise ValueError("validator.final_model: χρειάζεται μοντέλο όταν final: true")
         self.model, self.final_model = model, final_model
@@ -70,6 +101,8 @@ class Validator:
         # Δύο κανόνες για σίγουρο BERT (ανενεργοί στην προεπιλογή· 8η μέτρηση):
         self.switch_min = None if switch_min is None else float(switch_min)
         self.none_fallback = bool(none_fallback)
+        # «Αβέβαιη» απάντηση (judge)
+        self.unsure, self.unsure_below, self.unsure_options = unsure, float(unsure_below), int(unsure_options)
         self.prompts = plain(prompts) if prompts is not None else prompts_of("validator")
         if lang not in self.prompts or "llm" not in self.prompts:
             raise ValueError(f"validator.prompts: χρειάζονται τα «{lang}» και «llm»")
@@ -87,7 +120,8 @@ class Validator:
                 "final_model": self.final_model.params() if self.final_model else None,
                 "mode": self.mode, "text": self.text, "hint": self.hint, "threshold": self.threshold,
                 "final": self.final_on, "lang": self.lang, "prompts": self.prompts,
-                "switch_min": self.switch_min, "none_fallback": self.none_fallback}
+                "switch_min": self.switch_min, "none_fallback": self.none_fallback,
+                "unsure": self.unsure, "unsure_below": self.unsure_below, "unsure_options": self.unsure_options}
 
     def pool(self, cls: Classification) -> list:
         """Οι υποψήφιοι που κρίνει: του bot (fits), ή οι 5 πρώτες του BERT (choose).
@@ -98,10 +132,15 @@ class Validator:
         return cls.candidates
 
     def check_intent(self, message: str, cls: Classification) -> tuple:
-        """(ο προορισμός που εγκρίθηκε ή None, γραμμή ίχνους)."""
+        """(ο προορισμός που εγκρίθηκε ή None, γραμμή ίχνους). Όλη η κρίση: judge."""
+        v = self.judge(message, cls)
+        return v.chosen, v.step
+
+    def judge(self, message: str, cls: Classification) -> Verdict:
+        """Ποιος προορισμός εγκρίνεται, και αν η απάντηση είναι ευθεία ή «αβέβαιη» (unsure)."""
         model, cands = self.model, self.pool(cls)
         if not cands:
-            return None, Step("validator", "intent", "κανένας υποψήφιος προορισμός")
+            return Verdict(None, Step("validator", "intent", "κανένας υποψήφιος προορισμός"))
         prob = None                 # η πιθανότητα της απάντησης του decision model
         try:
             if model.decision:
@@ -142,10 +181,38 @@ class Validator:
                 note = (f"διάλεξε «{chosen.title}» («{ev}»)" if chosen
                         else f"απάντησε {n} («{ev}»){'' if quoted else ', οι λέξεις δεν είναι του πολίτη'}")
         except (llm.ModelError, KeyError, TypeError, ValueError) as exc:
-            chosen = cls.candidates[0] if cls.confident and cls.candidates else None    # όπως το σημερινό bot
-            return chosen, Step("validator", "intent", f"το μοντέλο δεν απάντησε ({exc})"[:160], 0.0, model.name)
+            # Όπως το σημερινό bot, με ευθεία απάντηση: ο Validator δεν έκρινε.
+            chosen = cls.candidates[0] if cls.confident and cls.candidates else None
+            return Verdict(chosen, Step("validator", "intent", f"το μοντέλο δεν απάντησε ({exc})"[:160], 0.0,
+                                        model.name))
+        pick = "none" if chosen is None else ("first" if same_place(chosen, cands[0]) else "other")
         chosen, note = self._rules(cls, chosen, prob, note)
-        return chosen, Step("validator", "intent", note, secs, model.name)
+        v = Verdict(chosen, Step("validator", "intent", note, secs, model.name), prob, pick)
+        v.unsure = self.unsure_of(v, cls)
+        if v.unsure:
+            v.others = self.alternatives(cls, chosen)
+            v.step.detail += f" · αβέβαιη: {v.unsure}"
+        return v
+
+    def unsure_of(self, v: Verdict, cls: Classification, rule: str | None = None) -> str:
+        """Γιατί η απάντηση είναι «αβέβαιη» (κενό: ευθεία, ή καμία απάντηση). rule: άλλος κανόνας από
+        το validator.unsure, για σύγκριση πάνω στις ίδιες απαντήσεις του μοντέλου (multiagent.tune).
+        Μια ρητή ερώτηση για τμήμα μένει πάντα ευθεία."""
+        rule = self.unsure if rule is None else rule
+        explicit = bool(cls.candidates) and cls.candidates[0].kind == "dept"
+        if v.chosen is None or not v.pick or rule == "off" or explicit:
+            return ""
+        if v.pick == "none":                            # none_fallback: το μοντέλο είπε «καμία»
+            return "ο Validator δεν ενέκρινε καμία, μένει η 1η του BERT"
+        if v.pick == "other":                           # και όταν το switch_min κράτησε την 1η του BERT
+            return "διαφωνεί με την 1η του BERT"
+        if v.prob is not None and v.prob < self.unsure_below and (rule == "strict" or not cls.confident):
+            return f"πιθανότητα {v.prob:.2f}, κάτω από {self.unsure_below:.2f}"
+        return ""
+
+    def alternatives(self, cls: Classification, chosen: Candidate) -> list:
+        """Οι άλλες επιλογές για μια «αβέβαιη» απάντηση: οι επόμενες του BERT, χωρίς αυτή που δόθηκε."""
+        return [c for c in (cls.top or self.pool(cls)) if not same_place(c, chosen)][:self.unsure_options]
 
     def _rules(self, cls: Classification, chosen, prob: float | None, note: str) -> tuple:
         """Όταν το BERT είναι σίγουρο: switch_min, από την πρώτη του φεύγει μόνο με τόση
@@ -187,27 +254,35 @@ class FixedValidator(Validator):
         bert   εγκρίνει τη σίγουρη απάντηση του BERT, όπως το σημερινό bot· αλλιώς καμία
         first  εγκρίνει πάντα την πρώτη υποψήφια υπηρεσία
         none   δεν εγκρίνει ποτέ: το pipeline αναδιατυπώνει (case 1) ή ρωτά τον πολίτη (case 2)
+
+    unsure: true κάνει κάθε απάντηση που εγκρίνει «αβέβαιη», με τις άλλες επιλογές του BERT (judge).
     """
 
     def __init__(self, *, pick: str = "bert", mode: str = "fits", final: bool = False,
-                 final_ok: bool = True, model=None, final_model=None):
+                 final_ok: bool = True, unsure: bool = False, model=None, final_model=None):
         choice("validator.pick", pick, ("bert", "first", "none"))
         choice("validator.mode", mode, ("fits", "choose"))
         self.model = self.final_model = None
         self.mode, self.text, self.hint, self.threshold, self.lang = mode, "plain", False, 0.5, "en"
         self.final_on, self.final_ok, self.pick, self.prompts = bool(final), bool(final_ok), pick, {}
+        self.always_unsure, self.unsure, self.unsure_below, self.unsure_options = bool(unsure), "off", 0.9, 2
 
     def params(self) -> dict:
-        return {"pick": self.pick, "mode": self.mode, "final": self.final_on, "final_ok": self.final_ok}
+        return {"pick": self.pick, "mode": self.mode, "final": self.final_on, "final_ok": self.final_ok,
+                "unsure": self.always_unsure}
 
-    def check_intent(self, message: str, cls: Classification) -> tuple:
+    def judge(self, message: str, cls: Classification) -> Verdict:
         cands = self.pool(cls)
         if self.pick == "bert":
             chosen = cls.candidates[0] if cls.confident and cls.candidates else None
         else:
             chosen = cands[0] if self.pick == "first" and cands else None
         note = f"δοσμένη απάντηση ({self.pick}): " + (f"«{chosen.title}»" if chosen else "καμία")
-        return chosen, Step("validator", "fixed", note)
+        v = Verdict(chosen, Step("validator", "fixed", note))
+        if chosen is not None and self.always_unsure:
+            v.unsure, v.others = "δοσμένη απάντηση (unsure)", self.alternatives(cls, chosen)
+            v.step.detail += " · αβέβαιη"
+        return v
 
     def check_final(self, message: str, reply: str) -> tuple:
         return self.final_ok, Step("validator", "fixed", f"τελικός έλεγχος: δοσμένη απάντηση {self.final_ok}")

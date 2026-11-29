@@ -81,9 +81,12 @@ def main(cfg: DictConfig) -> None:
         cls = pipe.classifier.classify(text)
         print(f"BERT: {_describe(cls)}")
         _candidates("Υποψήφιοι για τον Validator", pipe.validator.pool(cls))
-        chosen, step = pipe.validator.check_intent(view, cls)
-        _step(step)
-        print(f"Εγκρίθηκε: {chosen.title if chosen else 'καμία'}")
+        v = pipe.validator.judge(view, cls)
+        _step(v.step)
+        print(f"Εγκρίθηκε: {v.chosen.title if v.chosen else 'καμία'}"
+              + (f" · «αβέβαιη» απάντηση ({v.unsure})" if v.unsure else " · ευθεία απάντηση" if v.chosen else ""))
+        if v.unsure:
+            _candidates("Άλλες επιλογές", v.others)
 
 
 if __name__ == "__main__":
