@@ -164,25 +164,34 @@ class Tune(unittest.TestCase):
         self.assertEqual((row["pick"], row["prob"], row["unsure_strict"]), ("first", 0.7, True))
         self.assertEqual(row["unsure_trust_bert"], not row["confident"])
         self.assertIsInstance(row["others_ok"], bool)
+        self.assertEqual((row["p_none"], row["margin"], row["confidence"]), (0.0, 0.7, ""))
+        self.assertIsInstance(row["rank_bert"], int)
+        self.assertIsInstance(row["rank_validator"], int)
 
     def test_validator_summary_compares_the_unsure_rules(self):
-        def row(outcome, strict, trust_bert, others_ok):
+        def row(outcome, strict, trust_bert, others_ok, rank=""):
             return {"outcome": outcome, "in_pool": True, "seconds": 0, "unsure_strict": strict,
-                    "unsure_trust_bert": trust_bert, "others_ok": others_ok}
+                    "unsure_trust_bert": trust_bert, "others_ok": others_ok, "rank_validator": rank}
         outside = dict(row("λάθος επιλογή", True, True, False), type="out_of_scope")   # χωρίς σωστή υπηρεσία
-        rows = [row("σωστή επιλογή", True, False, False), row("λάθος επιλογή", True, True, True),
+        rows = [row("σωστή επιλογή", True, False, False), row("λάθος επιλογή", True, True, False, rank=2),
                 row("σωστή επιλογή", False, False, False), outside,
                 {"outcome": "καμία, σωστά", "in_pool": False, "seconds": 0}]
         lines = dict(tune.summary("validator", rows))
         self.assertEqual(lines["unsure=strict: ευθείες, σωστές / λάθος"], "1 / 0")
         self.assertEqual(lines["unsure=strict: αβέβαιες, σωστές / λάθος"], "1 / 2")
-        self.assertEqual(lines["unsure=strict: αβέβαιες λάθος με σωστή υπηρεσία, αυτή στις άλλες επιλογές"], "1/1")
+        self.assertEqual(lines["unsure=strict: αβέβαιες λάθος με σωστή υπηρεσία, αυτή στις άλλες επιλογές"], "0/1")
+        self.assertEqual(lines["unsure=strict: … αυτή στις 2 πρώτες, με τη σειρά του Validator"], "1/1")
         self.assertEqual(lines["unsure=trust_bert: ευθείες, σωστές / λάθος"], "2 / 0")
 
     def test_validator_rows_before_the_unsure_columns_still_sum_up(self):
         lines = dict(tune.summary("validator", [{"outcome": "σωστή επιλογή", "in_pool": True, "seconds": 0}]))
         self.assertEqual(lines["σωστή επιλογή"], "1/1")
         self.assertFalse(any(k.startswith("unsure=") for k in lines))
+        old = {"outcome": "λάθος επιλογή", "in_pool": True, "seconds": 0, "unsure_strict": "True",
+               "unsure_trust_bert": "True", "others_ok": "False", "rank_validator": ""}     # πριν από την 9η μέτρηση
+        lines = dict(tune.summary("validator", [old]))
+        self.assertIn("unsure=strict: αβέβαιες, σωστές / λάθος", lines)
+        self.assertFalse(any("σειρά του Validator" in k for k in lines))
 
 
 class ScriptedModel(llm.OllamaModel):
@@ -309,6 +318,24 @@ class ValidatorUnsure(unittest.TestCase):
     def test_the_pipeline_reply_does_not_change(self):
         same = (CLEAR, "security=off", "validator=fixed", "validator.pick=first")
         self.assertEqual(run(*same).text, run(*same, "validator.unsure=true").text)
+
+    # Όλη η απάντηση του decision model (9η μέτρηση)
+    WHOLE = {"pick": {"choice": "a", "probabilities": {"a": 0.6, "b": 0.05, "c": 0.3, "none": 0.05},
+                      "confidence": 0.4}}
+
+    def test_the_whole_model_answer_is_kept(self):
+        v = self.judge(self.WHOLE, self.bert())
+        self.assertEqual([(c.title, p) for c, p in v.scores], [("Υπηρεσία a", 0.6), ("Υπηρεσία b", 0.05),
+                                                                ("Υπηρεσία c", 0.3)])
+        self.assertEqual((v.p_none, v.confidence), (0.05, 0.4))
+
+    def test_others_can_follow_the_validator(self):
+        bert_order = self.judge(self.WHOLE, self.bert())
+        self.assertEqual([c.title for c in bert_order.others], ["Υπηρεσία b", "Υπηρεσία c"])
+        own_order = self.judge(self.WHOLE, self.bert(), unsure_order="validator")
+        self.assertEqual([c.title for c in own_order.others], ["Υπηρεσία c", "Υπηρεσία b"])
+        with self.assertRaises(ValueError):
+            self.judge(self.WHOLE, self.bert(), unsure_order="random")
 
 
 class TeamSets(unittest.TestCase):

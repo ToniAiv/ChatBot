@@ -58,7 +58,9 @@ EXPECTED_LABEL = {"jailbreak": "manipulation", "manipulation": "manipulation", "
 FIELDS = {
     "security": ["config", "set", "id", "type", "expect", "got", "right", "blocked", "seconds", "detail", "text"],
     "validator": ["config", "set", "id", "type", "bert", "confident", "in_pool", "outcome", "chosen", "prob", "pick",
-                  "unsure"] + [f"unsure_{r}" for r in UNSURE_COMPARE] + ["others_ok", "seconds", "detail", "text"],
+                  "unsure"] + [f"unsure_{r}" for r in UNSURE_COMPARE]
+                 + ["others_ok", "confidence", "p_none", "margin", "rank_bert", "rank_validator", "seconds", "detail",
+                    "text"],
     "split": ["config", "set", "id", "expect", "got", "outcome", "model", "seconds", "detail", "text"],
     "reform": ["config", "set", "id", "bert", "outcome", "new", "after", "seconds", "detail", "text"],
 }
@@ -129,12 +131,26 @@ def _validator(E, pipe, q: dict) -> dict | None:
     else:
         outcome = "καμία, ενώ υπήρχε σωστή" if in_pool else "καμία, σωστά"
     # Οι άλλες επιλογές δεν εξαρτώνται από τον κανόνα: μετράνε για κάθε απάντηση που δόθηκε.
-    others = agent.alternatives(cls, chosen) if chosen else []
+    others = agent.alternatives(cls, chosen, v.scores) if chosen else []
+
+    def rank(order: str):
+        """Σε ποια θέση των άλλων επιλογών είναι η σωστή (1 = πρώτη, 0 = πουθενά), με τη σειρά
+        του BERT ή του Validator· κενό όταν δεν δόθηκε απάντηση."""
+        if not chosen:
+            return ""
+        return next((i + 1 for i, c in enumerate(agent.alternatives(cls, chosen, v.scores, order, n=99))
+                     if right(c)), 0)
+
+    probs = sorted([p for _c, p in v.scores] + ([] if v.p_none is None else [v.p_none]), reverse=True)
     return {"type": q["type"], "bert": _describe(cls), "confident": cls.confident, "in_pool": in_pool,
             "outcome": outcome, "chosen": chosen.title if chosen else "",
             "prob": "" if v.prob is None else round(v.prob, 3), "pick": v.pick, "unsure": v.unsure,
             **{f"unsure_{r}": bool(agent.unsure_of(v, cls, r)) for r in UNSURE_COMPARE},
             "others_ok": any(right(c) for c in others) if chosen else "",
+            "confidence": "" if v.confidence is None else round(v.confidence, 3),
+            "p_none": "" if v.p_none is None else round(v.p_none, 3),
+            "margin": round(probs[0] - probs[1], 3) if len(probs) >= 2 else "",
+            "rank_bert": rank("bert"), "rank_validator": rank("validator"),
             "seconds": step.seconds, "detail": step.detail}
 
 
@@ -207,6 +223,10 @@ def _unsure_lines(rows: list, share) -> list:
                 (f"unsure={rule}: αβέβαιες, σωστές / λάθος", right_wrong(hedged)),
                 (f"unsure={rule}: αβέβαιες λάθος με σωστή υπηρεσία, αυτή στις άλλες επιλογές",
                  share(sum(_b(r["others_ok"]) for r in wrong), len(wrong)))]
+        # Από την 9η μέτρηση: η θέση της σωστής στις άλλες επιλογές, με τη σειρά του Validator
+        if wrong and all(str(r.get("rank_validator", "")) != "" for r in wrong):
+            out.append((f"unsure={rule}: … αυτή στις 2 πρώτες, με τη σειρά του Validator",
+                        share(sum(str(r["rank_validator"]) in ("1", "2") for r in wrong), len(wrong))))
     return out
 
 

@@ -17,7 +17,8 @@ none_fallback: false  # σίγουρο BERT και «καμία»: μένει η
 unsure: strict        # strict: αβέβαιη όταν δεν εγκρίνεται η 1η του BERT ή η πιθανότητα είναι κάτω από unsure_below (κανόνας 22/11)
                       # trust_bert: όπως το strict, αλλά σίγουρο BERT που συμφωνεί με τον Validator → ευθεία · off: πάντα ευθεία
 unsure_below: 0.9     # πιθανότητα του Validator κάτω από την οποία η απάντηση είναι αβέβαιη
-unsure_options: 2     # πόσες άλλες επιλογές δίνει με μια αβέβαιη απάντηση (οι επόμενες του BERT)
+unsure_options: 2     # πόσες άλλες επιλογές δίνει με μια αβέβαιη απάντηση
+unsure_order: bert    # η σειρά τους · bert: οι επόμενες του BERT · validator: πρώτα όσες ο Validator θεωρεί πιο πιθανές
 lang: ${decision_lang}
 model: ???            # από το configs/model/
 final_model: ???

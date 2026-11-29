@@ -57,7 +57,11 @@ class Verdict:
     pick: str = ""                  # τι ενέκρινε το μοντέλο, πριν από τους κανόνες switch_min και
     #                                 none_fallback: first (την 1η του BERT) · other · none · "" (δεν απάντησε)
     unsure: str = ""                # γιατί η απάντηση είναι «αβέβαιη»· κενό: ευθεία, ή καμία απάντηση
-    others: list = field(default_factory=list)      # με «αβέβαιη» απάντηση: άλλες επιλογές, με τη σειρά του BERT
+    others: list = field(default_factory=list)      # με «αβέβαιη» απάντηση: άλλες επιλογές (unsure_order)
+    # Όλη η απάντηση του decision model (9η μέτρηση):
+    scores: list = field(default_factory=list)      # [(Candidate, πιθανότητα)] κάθε επιλογής, με τη σειρά του BERT
+    p_none: float | None = None     # η πιθανότητα του «καμία» (όταν οι επιλογές είναι πολλές)
+    confidence: float | None = None  # το confidence που δίνει το decision model για την απάντησή του
 
 # Η μορφή της απάντησης όταν ο Validator είναι LLM (κομμάτι του κώδικα, όχι του prompt)
 SCHEMA_INTENT = {"type": "object", "required": ["choice", "evidence"], "properties": {
@@ -87,12 +91,14 @@ class Validator:
                  mode: str = "choose", text: str = "plain", hint: bool = False, threshold: float = 0.5,
                  final: bool = True, lang: str = "en", prompts: dict | None = None,
                  switch_min: float | None = None, none_fallback: bool = False,
-                 unsure: str = "strict", unsure_below: float = 0.9, unsure_options: int = 2):
+                 unsure: str = "strict", unsure_below: float = 0.9, unsure_options: int = 2,
+                 unsure_order: str = "bert"):
         choice("validator.mode", mode, ("fits", "choose"))
         choice("validator.text", text, ("plain", "clean"))
         choice("validator.lang", lang, ("el", "en"))
         unsure = "off" if unsure is False or unsure is None else unsure     # στο YAML το off γίνεται false
         choice("validator.unsure", unsure, UNSURE_RULES)
+        choice("validator.unsure_order", unsure_order, ("bert", "validator"))
         if final and final_model is None:
             raise ValueError("validator.final_model: χρειάζεται μοντέλο όταν final: true")
         self.model, self.final_model = model, final_model
@@ -103,6 +109,7 @@ class Validator:
         self.none_fallback = bool(none_fallback)
         # «Αβέβαιη» απάντηση (judge)
         self.unsure, self.unsure_below, self.unsure_options = unsure, float(unsure_below), int(unsure_options)
+        self.unsure_order = unsure_order
         self.prompts = plain(prompts) if prompts is not None else prompts_of("validator")
         if lang not in self.prompts or "llm" not in self.prompts:
             raise ValueError(f"validator.prompts: χρειάζονται τα «{lang}» και «llm»")
@@ -121,7 +128,8 @@ class Validator:
                 "mode": self.mode, "text": self.text, "hint": self.hint, "threshold": self.threshold,
                 "final": self.final_on, "lang": self.lang, "prompts": self.prompts,
                 "switch_min": self.switch_min, "none_fallback": self.none_fallback,
-                "unsure": self.unsure, "unsure_below": self.unsure_below, "unsure_options": self.unsure_options}
+                "unsure": self.unsure, "unsure_below": self.unsure_below, "unsure_options": self.unsure_options,
+                "unsure_order": self.unsure_order}
 
     def pool(self, cls: Classification) -> list:
         """Οι υποψήφιοι που κρίνει: του bot (fits), ή οι 5 πρώτες του BERT (choose).
@@ -142,6 +150,7 @@ class Validator:
         if not cands:
             return Verdict(None, Step("validator", "intent", "κανένας υποψήφιος προορισμός"))
         prob = None                 # η πιθανότητα της απάντησης του decision model
+        scores, p_none, conf = [], None, None       # όλη η απάντησή του
         try:
             if model.decision:
                 p, clean = self.prompts[self.lang], self.text == "clean"
@@ -154,7 +163,7 @@ class Validator:
                     p = float(ans["fits"]["noul"])
                     chosen = cands[0] if p >= self.threshold else None
                     note = f"«{cands[0].title}» ταιριάζει με πιθανότητα {p:.2f}"
-                    prob = p
+                    prob, scores, conf = p, [(cands[0], p)], ans["fits"].get("confidence")
                 else:
                     keys = "abcdefgh"[:len(cands)]
                     criteria = {k: _line(c, clean) for k, c in zip(keys, cands)}
@@ -164,12 +173,14 @@ class Validator:
                         instructions += p["pick"]["hint"].format(conf=f"{cls.confidence:.2f}")
                     q = {"pick": {"type": "choice", "instructions": instructions, "criteria": criteria}}
                     ans, secs = model.decide(message, q)
-                    key = ans["pick"]["choice"]
-                    p = float(ans["pick"]["probabilities"].get(key, 0.0))
+                    key, probs = ans["pick"]["choice"], ans["pick"]["probabilities"]
+                    p = float(probs.get(key, 0.0))
                     chosen = cands[keys.index(key)] if key in keys and p >= self.threshold else None
                     note = (f"διάλεξε «{cands[keys.index(key)].title}» ({p:.2f})" if key in keys
                             else f"καμία από τις {len(cands)} ({p:.2f})")
                     prob = p
+                    scores = [(c, float(probs.get(k, 0.0))) for k, c in zip(keys, cands)]
+                    p_none, conf = float(probs.get("none", 0.0)), ans["pick"].get("confidence")
             else:
                 user = (f"Μήνυμα: {message}\nΥπηρεσίες:\n"
                         + "\n".join(f"{i}. {_line(c, self.text == 'clean')}" for i, c in enumerate(cands, 1)))
@@ -187,10 +198,11 @@ class Validator:
                                         model.name))
         pick = "none" if chosen is None else ("first" if same_place(chosen, cands[0]) else "other")
         chosen, note = self._rules(cls, chosen, prob, note)
-        v = Verdict(chosen, Step("validator", "intent", note, secs, model.name), prob, pick)
+        v = Verdict(chosen, Step("validator", "intent", note, secs, model.name), prob, pick, scores=scores,
+                    p_none=p_none, confidence=None if conf is None else float(conf))
         v.unsure = self.unsure_of(v, cls)
         if v.unsure:
-            v.others = self.alternatives(cls, chosen)
+            v.others = self.alternatives(cls, chosen, v.scores)
             v.step.detail += f" · αβέβαιη: {v.unsure}"
         return v
 
@@ -210,9 +222,17 @@ class Validator:
             return f"πιθανότητα {v.prob:.2f}, κάτω από {self.unsure_below:.2f}"
         return ""
 
-    def alternatives(self, cls: Classification, chosen: Candidate) -> list:
-        """Οι άλλες επιλογές για μια «αβέβαιη» απάντηση: οι επόμενες του BERT, χωρίς αυτή που δόθηκε."""
-        return [c for c in (cls.top or self.pool(cls)) if not same_place(c, chosen)][:self.unsure_options]
+    def alternatives(self, cls: Classification, chosen: Candidate, scores: list | None = None,
+                     order: str | None = None, n: int | None = None) -> list:
+        """Οι άλλες επιλογές για μια «αβέβαιη» απάντηση, χωρίς αυτή που δόθηκε (το πολύ unsure_options, ή n).
+        order (αλλιώς unsure_order): bert, με τη σειρά του BERT· validator, πρώτα όσες έχουν μεγαλύτερη
+        πιθανότητα στο scores του Validator (στις ισοπαλίες, και χωρίς scores, μένει η σειρά του BERT)."""
+        rest = [c for c in (cls.top or self.pool(cls)) if not same_place(c, chosen)]
+        if (order or self.unsure_order) == "validator" and scores:
+            def p_of(c: Candidate) -> float:
+                return next((p for d, p in scores if same_place(c, d)), -1.0)
+            rest.sort(key=p_of, reverse=True)
+        return rest[:self.unsure_options if n is None else n]
 
     def _rules(self, cls: Classification, chosen, prob: float | None, note: str) -> tuple:
         """Όταν το BERT είναι σίγουρο: switch_min, από την πρώτη του φεύγει μόνο με τόση
@@ -266,6 +286,7 @@ class FixedValidator(Validator):
         self.mode, self.text, self.hint, self.threshold, self.lang = mode, "plain", False, 0.5, "en"
         self.final_on, self.final_ok, self.pick, self.prompts = bool(final), bool(final_ok), pick, {}
         self.always_unsure, self.unsure, self.unsure_below, self.unsure_options = bool(unsure), "off", 0.9, 2
+        self.unsure_order = "bert"
 
     def params(self) -> dict:
         return {"pick": self.pick, "mode": self.mode, "final": self.final_on, "final_ok": self.final_ok,
