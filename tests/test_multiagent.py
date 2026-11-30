@@ -195,16 +195,31 @@ class Tune(unittest.TestCase):
 
 
 class ScriptedModel(llm.OllamaModel):
-    """Decision model χωρίς Ollama: δίνει πάντα την ίδια απάντηση."""
+    """Decision model χωρίς Ollama: δίνει πάντα την ίδια απάντηση (και κρατά την ερώτηση στο seen)."""
 
-    def __init__(self, answer: dict):
-        self.name, self.url, self.timeout, self.answer = "scripted", "", 0, answer
+    def __init__(self, answer):
+        self.name, self.url, self.timeout, self.answer, self.seen = "scripted", "", 0, answer, None
 
     @property
     def decision(self) -> bool:
         return True
 
     def decide(self, state, questions: dict) -> tuple:
+        self.seen = questions
+        return self.answer, 0.0
+
+
+class ScriptedLLM(llm.OllamaModel):
+    """LLM χωρίς Ollama (ο δρόμος chat_json, π.χ. experiment=qwen4b): δίνει πάντα την ίδια απάντηση."""
+
+    def __init__(self, answer):
+        self.name, self.url, self.timeout, self.answer = "scripted-llm", "", 0, answer
+
+    @property
+    def decision(self) -> bool:
+        return False
+
+    def chat_json(self, system: str, user: str, schema: dict, num_predict: int = 400) -> tuple:
         return self.answer, 0.0
 
 
@@ -336,6 +351,144 @@ class ValidatorUnsure(unittest.TestCase):
         self.assertEqual([c.title for c in own_order.others], ["Υπηρεσία c", "Υπηρεσία b"])
         with self.assertRaises(ValueError):
             self.judge(self.WHOLE, self.bert(), unsure_order="random")
+
+
+class ValidatorAnswers(unittest.TestCase):
+    """Απάντηση του μοντέλου που δεν διαβάζεται: ο Validator κάνει ό,τι το bot και δεν σηκώνει σφάλμα."""
+    bert = staticmethod(ValidatorRules.bert)
+    judge = staticmethod(ValidatorUnsure.judge)
+    UNREADABLE = {
+        "πιθανότητες σε λίστα": {"pick": {"choice": "a", "probabilities": [0.9]}},
+        "confidence που δεν είναι αριθμός": {"pick": {"choice": "a", "probabilities": {"a": 0.9},
+                                                      "confidence": "high"}},
+        "επιλογή εκτός λίστας": {"pick": {"choice": "A", "probabilities": {"A": 0.95}}},
+        "πιθανότητα πάνω από 1": {"pick": {"choice": "a", "probabilities": {"a": 1.7}}},
+        "πιθανότητα που λείπει": {"pick": {"choice": "a", "probabilities": {"a": None}}},
+        "χωρίς πιθανότητες": {"pick": {"choice": "a"}},
+        "απάντηση σε λίστα": [1, 2],
+    }
+
+    def test_unreadable_answer_is_like_the_bot(self):
+        for name, answer in self.UNREADABLE.items():
+            with self.subTest(name):
+                v = self.judge(answer, self.bert())                 # σίγουρο BERT: η 1η του, ευθεία
+                self.assertEqual((v.chosen.title, v.pick, v.unsure), ("Υπηρεσία a", "", ""))
+                self.assertIn("το μοντέλο δεν απάντησε", v.step.detail)
+                self.assertIsNone(self.judge(answer, self.bert(False)).chosen)     # αβέβαιο BERT: καμία
+
+    def test_unreadable_answer_about_one_service(self):
+        dept = Candidate("i", 1.0, "dept", "Τμήμα")
+        cls = Classification("κείμενο", "el", confidence=1.0, confident=True, candidates=[dept], top=[dept])
+        for answer in ({"fits": {"noul": 0.8, "confidence": "high"}}, {"fits": {"noul": "ναι"}}, {"fits": {}}):
+            with self.subTest(answer=answer):
+                v = self.judge(answer, cls)
+                self.assertEqual((v.chosen.title, v.pick), ("Τμήμα", ""))
+
+    def test_a_readable_answer_is_read_as_before(self):
+        v = self.judge({"pick": {"choice": "b", "probabilities": {"b": 0.8, "zz": "?"}, "confidence": 0.5}},
+                       self.bert())                              # ό,τι δεν είναι επιλογή αγνοείται
+        self.assertEqual((v.chosen.title, v.pick, v.prob, v.confidence), ("Υπηρεσία b", "other", 0.8, 0.5))
+
+    def test_any_number_of_candidates(self):
+        def bert(n: int) -> Classification:
+            top = [Candidate(f"i{k}", 0.9, "link", f"Υπηρεσία {k}", url=f"https://x/{k}") for k in range(1, n + 1)]
+            return Classification("κείμενο", "el", confidence=0.5, confident=False, candidates=top[:3], top=top)
+        model = ScriptedModel({"pick": {"choice": "j", "probabilities": {"j": 0.8}}})
+        v = validator.Validator(model=model, final=False).judge("x", bert(10))         # π.χ. οι 10 πρώτες
+        self.assertEqual(list(model.seen["pick"]["criteria"]), list("abcdefghij") + ["none"])
+        self.assertEqual((v.chosen.title, len(v.scores)), ("Υπηρεσία 10", 10))
+        with self.assertRaises(ValueError):
+            validator.Validator(model=model, final=False).judge("x", bert(27))
+
+
+class ValidatorSettings(unittest.TestCase):
+    """Μια ρύθμιση-αριθμός εκτός ορίων σταματά την εκτέλεση, όπως και μια λέξη που δεν υπάρχει."""
+
+    def test_numbers_out_of_range_stop(self):
+        for bad in ({"threshold": 1.2}, {"threshold": "high"}, {"unsure_below": 1.5}, {"switch_min": -0.1},
+                    {"unsure_options": -1}, {"unsure_options": 1.5}):
+            with self.subTest(**bad), self.assertRaises(ValueError):
+                validator.Validator(model=ScriptedModel({}), final=False, **bad)
+        with self.assertRaises(Exception):
+            build.pipeline(overrides=["validator.threshold=1.2"])
+
+    def test_the_edges_are_allowed(self):
+        agent = validator.Validator(model=ScriptedModel({}), final=False, threshold=0, unsure_below=1,
+                                    switch_min=1, unsure_options=0)
+        self.assertEqual((agent.threshold, agent.unsure_below, agent.switch_min, agent.unsure_options),
+                         (0.0, 1.0, 1.0, 0))
+
+
+class ValidatorFinal(unittest.TestCase):
+    """Ο τελικός έλεγχος (check_final): απαντά το κείμενο στο αίτημα;"""
+
+    @staticmethod
+    def check(answer):
+        agent = validator.Validator(model=llm.FailingModel(), final_model=ScriptedModel(answer))
+        return agent.check_final("x", "απάντηση")
+
+    def test_yes_and_no(self):
+        self.assertTrue(self.check({"answers": {"noul": 0.9}})[0])
+        ok, step = self.check({"answers": {"noul": 0.2}})
+        self.assertFalse(ok)
+        self.assertIn("0.20", step.detail)
+
+    def test_unreadable_answer_lets_the_reply_go(self):
+        for answer in ({"answers": {}}, {"answers": {"noul": 1.7}}, {"answers": {"noul": "όχι"}}, [0]):
+            with self.subTest(answer=answer):
+                ok, step = self.check(answer)
+                self.assertTrue(ok)
+                self.assertIn("το μοντέλο δεν απάντησε", step.detail)
+
+    def test_a_no_adds_a_note_to_the_reply(self):
+        pipe = build.pipeline(overrides=NO_OLLAMA + ["security=off"])
+        pipe.validator.final_model = ScriptedModel({"answers": {"noul": 0.1}})
+        r = pipe.run(CLEAR)
+        self.assertEqual((r.segments[0].status, r.segments[0].final_ok), ("answered", False))
+        self.assertIn(EL["final_note"], r.text)
+        pipe.validator.final_model = ScriptedModel({"answers": {"noul": 0.9}})
+        self.assertNotIn(EL["final_note"], pipe.run(CLEAR).text)
+
+
+class ValidatorLLM(unittest.TestCase):
+    """Ο Validator με LLM αντί για decision model (π.χ. experiment=qwen4b): αριθμός επιλογής
+    και απόδειξη με τις λέξεις του πολίτη."""
+    bert = staticmethod(ValidatorRules.bert)
+
+    def judge(self, answer, confident: bool = True):
+        return validator.Validator(model=ScriptedLLM(answer), final=False).judge(CLEAR, self.bert(confident))
+
+    def test_a_choice_with_the_citizens_words(self):
+        v = self.judge({"choice": 2, "evidence": "βεβαίωση κατοικίας"})
+        self.assertEqual((v.chosen.title, v.pick, v.unsure), ("Υπηρεσία b", "other", "διαφωνεί με την 1η του BERT"))
+
+    def test_words_that_are_not_the_citizens_are_rejected(self):
+        v = self.judge({"choice": 1, "evidence": "άδεια οικοδομής"})
+        self.assertEqual((v.chosen, v.pick), (None, "none"))
+        self.assertIn("οι λέξεις δεν είναι του πολίτη", v.step.detail)
+
+    def test_zero_is_none(self):
+        self.assertEqual(self.judge({"choice": 0, "evidence": ""}).pick, "none")
+
+    def test_unreadable_answer_is_like_the_bot(self):
+        for answer in ([2], {"choice": 7, "evidence": "βεβαίωση"}, {"choice": "2", "evidence": "βεβαίωση"},
+                       {"evidence": "βεβαίωση"}):
+            with self.subTest(answer=answer):
+                v = self.judge(answer)
+                self.assertEqual((v.chosen.title, v.pick), ("Υπηρεσία a", ""))
+        v = validator.Validator(model=llm.FailingModel(decision=False), final=False).judge(CLEAR, self.bert())
+        self.assertEqual((v.chosen.title, v.pick), ("Υπηρεσία a", ""))
+
+    def test_final_check(self):
+        agent = validator.Validator(model=llm.FailingModel(decision=False),
+                                    final_model=ScriptedLLM({"answers": False, "reason": "άλλο θέμα"}))
+        ok, step = agent.check_final(CLEAR, "απάντηση")
+        self.assertFalse(ok)
+        self.assertIn("δεν απαντά στο αίτημα: άλλο θέμα", step.detail)
+        for answer in (["όχι"], {"answers": "false", "reason": ""}):
+            with self.subTest(answer=answer):
+                agent.final_model = ScriptedLLM(answer)
+                self.assertTrue(agent.check_final(CLEAR, "απάντηση")[0])
 
 
 class TeamSets(unittest.TestCase):

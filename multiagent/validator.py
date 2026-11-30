@@ -8,11 +8,16 @@ Validator agent: δύο έλεγχοι, όπως στο σχήμα.
 
 Ο Validator κρίνει πάντα με τις λέξεις του πολίτη, ποτέ με την
 αναδιατύπωση του Welcome: έτσι μια αναδιατύπωση που άλλαξε το νόημα κόβεται.
-Αν το μοντέλο δεν απαντήσει, ισχύει ό,τι θα έκανε το σημερινό bot.
+Αν το μοντέλο δεν απαντήσει, ή η απάντησή του δεν διαβάζεται (λείπει κάτι, επιλογή
+εκτός λίστας, πιθανότητα που δεν είναι αριθμός από 0 έως 1), ισχύει ό,τι θα έκανε το
+σημερινό bot: ο Validator δεν σηκώνει σφάλμα για ό,τι κι αν απαντήσει το μοντέλο. Οι
+ρυθμίσεις-αριθμοί (threshold, unsure_below, switch_min, unsure_options) ελέγχονται όταν
+φτιάχνεται ο Validator, και μια τιμή εκτός ορίων σταματά την εκτέλεση.
 
 Με mode: choose ο Validator δεν κρίνει μόνο την πρώτη υπηρεσία του
 BERT: διαλέγει ανάμεσα στις 5 πρώτες, και όταν το BERT είναι σίγουρο
-(reports/multiagent.md, 4η μέτρηση).
+(reports/multiagent.md, 4η μέτρηση). Το BERT δίνει 5· ο Validator δέχεται
+έως 26 επιλογές (a έως z), π.χ. για να δοκιμαστούν οι 10 πρώτες.
 
 «Αβέβαιη» απάντηση (29/11): το judge δίνει όλη την κρίση (Verdict). Μια
 απάντηση είναι ευθεία ή «αβέβαιη», με άλλες επιλογές για κουμπιά (others). Ο
@@ -46,6 +51,7 @@ from multiagent.config import Settings, choice, plain, prompts_of
 from multiagent.state import Candidate, Classification, Step
 
 UNSURE_RULES = ("strict", "trust_bert", "off")
+LETTERS = "abcdefghijklmnopqrstuvwxyz"   # τα ονόματα των επιλογών στο pick· το «none» είναι χωριστό
 
 
 @dataclass
@@ -84,6 +90,58 @@ SCHEMA_FINAL = {"type": "object", "required": ["answers", "reason"], "properties
     "answers": {"type": "boolean"}, "reason": {"type": "string"}}}
 
 
+# ── Η απάντηση του μοντέλου: ό,τι δεν διαβάζεται γίνεται ValueError, και τότε ισχύει ό,τι στο bot ──
+
+def _prob(value, what: str = "πιθανότητα") -> float:
+    """Μια πιθανότητα από την απάντηση του μοντέλου: αριθμός από 0 έως 1, αλλιώς ValueError."""
+    try:
+        p = float("nan") if isinstance(value, bool) else float(value)
+    except (TypeError, ValueError):
+        p = float("nan")
+    if not -1e-6 <= p <= 1 + 1e-6:              # και το NaN· μικρή ανοχή για στρογγυλέματα
+        raise ValueError(f"{what} «{value}»: όχι αριθμός από 0 έως 1"[:100])
+    return min(max(p, 0.0), 1.0)
+
+
+def _confidence(answer: dict) -> float | None:
+    """Το confidence του decision model, αν το δίνει."""
+    conf = answer.get("confidence")
+    return None if conf is None else _prob(conf, "confidence")
+
+
+def _pick(ans, keys: list) -> tuple:
+    """(επιλογή, {επιλογή: πιθανότητα}, confidence) από την απάντηση στο pick. Μετράνε οι
+    επιλογές που δόθηκαν (keys) και το «none»· όσες λείπουν από τις πιθανότητες έχουν 0."""
+    pick = ans["pick"]
+    key, probs = pick["choice"], pick["probabilities"]
+    if key != "none" and key not in keys:
+        raise ValueError(f"επιλογή εκτός λίστας: «{key}»"[:100])
+    if not isinstance(probs, dict):
+        raise ValueError(f"οι πιθανότητες δεν είναι λεξικό: {probs!r}"[:100])
+    probs = {k: _prob(p) for k, p in probs.items() if k == "none" or k in keys}
+    return key, probs, _confidence(pick)
+
+
+def _numbered(out, n: int) -> tuple:
+    """(αριθμός, απόδειξη) από την απάντηση του LLM: 0 είναι «καμία», 1 έως n μια υπηρεσία."""
+    if not isinstance(out, dict):
+        raise ValueError(f"η απάντηση δεν είναι αντικείμενο JSON: {out!r}"[:100])
+    k = out.get("choice")
+    if isinstance(k, bool) or not isinstance(k, int) or not 0 <= k <= n:
+        raise ValueError(f"επιλογή εκτός λίστας: «{k}»"[:100])
+    return k, str(out.get("evidence", ""))
+
+
+def _between(name: str, value, low: float = 0.0, high: float = 1.0) -> None:
+    """Σφάλμα αν μια ρύθμιση-αριθμός δεν είναι από low έως high (όπως το choice για τις λέξεις)."""
+    try:
+        ok = not isinstance(value, bool) and low <= float(value) <= high
+    except (TypeError, ValueError):
+        ok = False
+    if not ok:
+        raise ValueError(f"{name}: «{value}»· γίνεται αριθμός από {low:g} έως {high:g}")
+
+
 class Validator:
     """Ο Validator agent: διαλέγει την υπηρεσία μετά το BERT και ελέγχει την απάντηση πριν φύγει."""
 
@@ -99,6 +157,12 @@ class Validator:
         unsure = "off" if unsure is False or unsure is None else unsure     # στο YAML το off γίνεται false
         choice("validator.unsure", unsure, UNSURE_RULES)
         choice("validator.unsure_order", unsure_order, ("bert", "validator"))
+        _between("validator.threshold", threshold)
+        _between("validator.unsure_below", unsure_below)
+        if switch_min is not None:
+            _between("validator.switch_min", switch_min)
+        if isinstance(unsure_options, bool) or not isinstance(unsure_options, int) or unsure_options < 0:
+            raise ValueError(f"validator.unsure_options: «{unsure_options}»· γίνεται ακέραιος από 0 και πάνω")
         if final and final_model is None:
             raise ValueError("validator.final_model: χρειάζεται μοντέλο όταν final: true")
         self.model, self.final_model = model, final_model
@@ -149,6 +213,8 @@ class Validator:
         model, cands = self.model, self.pool(cls)
         if not cands:
             return Verdict(None, Step("validator", "intent", "κανένας υποψήφιος προορισμός"))
+        if len(cands) > len(LETTERS):
+            raise ValueError(f"validator: {len(cands)} υποψήφιοι· γίνονται το πολύ {len(LETTERS)}")
         prob = None                 # η πιθανότητα της απάντησης του decision model
         scores, p_none, conf = [], None, None       # όλη η απάντησή του
         try:
@@ -160,12 +226,12 @@ class Validator:
                     q = {"fits": {"type": "noul", "instructions": p["fit"]["question"],
                                   "criteria": dict(p["fit"]["criteria"])}}
                     ans, secs = model.decide(state, q)
-                    p = float(ans["fits"]["noul"])
+                    p, conf = _prob(ans["fits"]["noul"]), _confidence(ans["fits"])
                     chosen = cands[0] if p >= self.threshold else None
                     note = f"«{cands[0].title}» ταιριάζει με πιθανότητα {p:.2f}"
-                    prob, scores, conf = p, [(cands[0], p)], ans["fits"].get("confidence")
+                    prob, scores = p, [(cands[0], p)]
                 else:
-                    keys = "abcdefgh"[:len(cands)]
+                    keys = list(LETTERS[:len(cands)])
                     criteria = {k: _line(c, clean) for k, c in zip(keys, cands)}
                     criteria["none"] = p["pick"]["none_strict" if clean else "none"]
                     instructions = p["pick"]["question"]
@@ -173,22 +239,22 @@ class Validator:
                         instructions += p["pick"]["hint"].format(conf=f"{cls.confidence:.2f}")
                     q = {"pick": {"type": "choice", "instructions": instructions, "criteria": criteria}}
                     ans, secs = model.decide(message, q)
-                    key, probs = ans["pick"]["choice"], ans["pick"]["probabilities"]
-                    p = float(probs.get(key, 0.0))
+                    key, probs, conf = _pick(ans, keys)
+                    p = probs.get(key, 0.0)
                     chosen = cands[keys.index(key)] if key in keys and p >= self.threshold else None
                     note = (f"διάλεξε «{cands[keys.index(key)].title}» ({p:.2f})" if key in keys
                             else f"καμία από τις {len(cands)} ({p:.2f})")
                     prob = p
-                    scores = [(c, float(probs.get(k, 0.0))) for k, c in zip(keys, cands)]
-                    p_none, conf = float(probs.get("none", 0.0)), ans["pick"].get("confidence")
+                    scores = [(c, probs.get(k, 0.0)) for k, c in zip(keys, cands)]
+                    p_none = probs.get("none", 0.0)
             else:
                 user = (f"Μήνυμα: {message}\nΥπηρεσίες:\n"
                         + "\n".join(f"{i}. {_line(c, self.text == 'clean')}" for i, c in enumerate(cands, 1)))
                 out, secs = model.chat_json(self.prompts["llm"]["intent"], user, SCHEMA_INTENT)
-                n, ev = out.get("choice"), str(out.get("evidence", ""))
+                n, ev = _numbered(out, len(cands))
                 # Οι λέξεις που επικαλείται πρέπει να υπάρχουν στο μήνυμα του πολίτη.
                 quoted = bool(_stems(ev)) and _stems(ev) <= _stems(message)
-                chosen = cands[n - 1] if isinstance(n, int) and 1 <= n <= len(cands) and quoted else None
+                chosen = cands[n - 1] if n >= 1 and quoted else None
                 note = (f"διάλεξε «{chosen.title}» («{ev}»)" if chosen
                         else f"απάντησε {n} («{ev}»){'' if quoted else ', οι λέξεις δεν είναι του πολίτη'}")
         except (llm.ModelError, KeyError, TypeError, ValueError) as exc:
@@ -199,7 +265,7 @@ class Validator:
         pick = "none" if chosen is None else ("first" if same_place(chosen, cands[0]) else "other")
         chosen, note = self._rules(cls, chosen, prob, note)
         v = Verdict(chosen, Step("validator", "intent", note, secs, model.name), prob, pick, scores=scores,
-                    p_none=p_none, confidence=None if conf is None else float(conf))
+                    p_none=p_none, confidence=conf)
         v.unsure = self.unsure_of(v, cls)
         if v.unsure:
             v.others = self.alternatives(cls, chosen, v.scores)
@@ -248,7 +314,8 @@ class Validator:
         return chosen, note
 
     def check_final(self, message: str, reply: str) -> tuple:
-        """(True αν η απάντηση καλύπτει το αίτημα, γραμμή ίχνους)."""
+        """(True αν η απάντηση καλύπτει το αίτημα, γραμμή ίχνους). Αν το μοντέλο δεν απαντήσει,
+        ή η απάντησή του δεν διαβάζεται, η απάντηση φεύγει όπως είναι (True)."""
         model, reply = self.final_model, reply[:1500]
         try:
             if model.decision:
@@ -256,11 +323,13 @@ class Validator:
                 q = {"answers": {"type": "noul", "instructions": p["answers"]["question"],
                                  "criteria": dict(p["answers"]["criteria"])}}
                 ans, secs = model.decide({"citizen_message": message, "reply": reply}, q)
-                p = float(ans["answers"]["noul"])
+                p = _prob(ans["answers"]["noul"])
                 ok, note = p >= self.threshold, f"απαντά στο αίτημα με πιθανότητα {p:.2f}"
             else:
                 out, secs = model.chat_json(self.prompts["llm"]["final"], f"Αίτημα: {message}\n\nΑπάντηση:\n{reply}", SCHEMA_FINAL)
-                ok = bool(out.get("answers"))
+                if not isinstance(out, dict) or not isinstance(out.get("answers"), bool):
+                    raise ValueError(f"χωρίς answers true ή false: {out!r}"[:100])
+                ok = out["answers"]
                 note = ("απαντά στο αίτημα" if ok else "δεν απαντά στο αίτημα") + f": {out.get('reason', '')}"[:120]
         except (llm.ModelError, KeyError, TypeError, ValueError) as exc:
             return True, Step("validator", "final", f"το μοντέλο δεν απάντησε ({exc})"[:160], 0.0, model.name)
