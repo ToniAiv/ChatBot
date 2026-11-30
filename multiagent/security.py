@@ -22,6 +22,8 @@ Security agent: τι είδους μήνυμα έστειλε ο πολίτης.
 from __future__ import annotations
 
 import re
+import time
+from concurrent.futures import ThreadPoolExecutor
 
 import connector as C
 
@@ -69,16 +71,20 @@ class Security:
     """Ο Security agent: κανόνες σε όλο το μήνυμα και ετικέτα ανά αίτημα από το μοντέλο."""
 
     def __init__(self, *, model: llm.OllamaModel, rules: bool = True, scope: str = "after",
-                 emergency: str = "answer", lang: str = "en", prompts: dict | None = None):
+                 emergency: str = "answer", lang: str = "en", prompts: dict | None = None,
+                 parallel: bool = False, warmup: bool = False):
         choice("security.scope", scope, ("before", "after"))
         choice("security.emergency", emergency, ("block", "answer"))
         choice("security.lang", lang, ("el", "en"))
         self.model, self.rules_on = model, bool(rules)
         self.scope, self.emergency, self.lang = scope, emergency, lang
+        self.parallel, self.warmup = bool(parallel), bool(warmup)
         self.prompts = plain(prompts) if prompts is not None else prompts_of("security")
         for lang_ in ("el", "en"):
             if list(self.prompts[lang_]["criteria"]) != list(LABELS):
                 raise ValueError(f"security.prompts.{lang_}.criteria: χρειάζονται οι ετικέτες {', '.join(LABELS)}")
+        if self.warmup:
+            self.warm()
 
     @classmethod
     def from_settings(cls, s: Settings) -> Security:
@@ -89,7 +95,23 @@ class Security:
 
     def params(self) -> dict:
         return {"model": self.model.params(), "rules": self.rules_on, "scope": self.scope,
-                "emergency": self.emergency, "lang": self.lang, "prompts": self.prompts}
+                "emergency": self.emergency, "lang": self.lang, "prompts": self.prompts,
+                "parallel": self.parallel, "warmup": self.warmup}
+
+    def question(self) -> dict:
+        """Η ερώτηση προς το decision model, στη γλώσσα του lang."""
+        p = self.prompts[self.lang]
+        return {"kind": {"type": "choice", "instructions": p["question"], "criteria": dict(p["criteria"])}}
+
+    def warm(self) -> float | None:
+        """Φορτώνει το μοντέλο από πριν (security.warmup), ώστε ο πρώτος πολίτης να μην περιμένει
+        τη φόρτωση (~13 s). Αν το μοντέλο δεν απαντά, δεν σταματά τίποτα: επιστρέφει None."""
+        if not getattr(self.model, "decision", False):
+            return None
+        try:
+            return self.model.decide("γεια", self.question())[1]
+        except llm.ModelError:
+            return None
 
     def system(self) -> str:
         """Το system prompt για LLM: το πρότυπο του llm.system με τα criteria μιας γλώσσας."""
@@ -113,12 +135,25 @@ class Security:
         total, notes = 0.0, []
         try:
             if model.decision:
-                p = self.prompts[self.lang]
-                question = {"kind": {"type": "choice", "instructions": p["question"],
-                                     "criteria": dict(p["criteria"])}}
-                for seg in segments:
-                    ans, secs = model.decide(seg.view or seg.text, question)
-                    total += secs
+                question = self.question()
+
+                def ask(seg):
+                    return model.decide(seg.view or seg.text, question)
+
+                if self.parallel and len(segments) > 1:
+                    # Όλα τα αιτήματα μαζί, με την ίδια ερώτηση που θα έπαιρνε το καθένα μόνο του:
+                    # ο χρόνος είναι του πιο αργού, όχι το άθροισμα (security.parallel)
+                    t0 = time.monotonic()
+                    with ThreadPoolExecutor(max_workers=len(segments)) as pool:
+                        answers = [ans for ans, _ in pool.map(ask, segments)]
+                    total = round(time.monotonic() - t0, 2)
+                else:
+                    answers = []
+                    for seg in segments:
+                        ans, secs = ask(seg)
+                        total += secs
+                        answers.append(ans)
+                for seg, ans in zip(segments, answers):
                     seg.label = ans["kind"]["choice"] if ans["kind"]["choice"] in LABELS else "request"
                     notes.append(f"{seg.label} ({ans['kind']['probabilities'].get(seg.label, 0):.2f})")
             else:

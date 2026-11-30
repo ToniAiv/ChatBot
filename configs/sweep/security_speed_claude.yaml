@@ -1,0 +1,14 @@
+# @package _global_
+# Ταχύτητα του Security σε όλη τη ροή: τα αιτήματα ενός μηνύματος ένα-ένα (parallel=false)
+# ή ταυτόχρονα (parallel=true), με τα prompts claude_v2. Σετ: τα σύνθετα μηνύματα (compound,
+# 2–3 αιτήματα το καθένα), όπου φαίνεται η διαφορά. Οι ετικέτες πρέπει να βγαίνουν ίδιες.
+#   venv/bin/python -m multiagent.measure -m +sweep=security_speed_claude
+# Στήλη s_security του reports/multiagent_speed_claude.csv: χρόνος του Security ανά μήνυμα.
+hydra:
+  sweeper:
+    params:
+      security.parallel: false,true
+security/prompts: claude_v2
+measure:
+  sets: [compound]
+  out: multiagent_speed_claude.csv

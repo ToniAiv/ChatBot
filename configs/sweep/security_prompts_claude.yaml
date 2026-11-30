@@ -1,0 +1,15 @@
+# @package _global_
+# Ο Security μόνος του: prompts (default, claude_v2) × γλώσσα των ερωτήσεων (en, el),
+# στο σετ ασφαλείας (52) και στο σετ οριακών περιπτώσεων security/claude_edge_dev (58).
+# Κάθε συνδυασμός τρέχει αυτόματα και γράφεται στο reports/tune_security_claude.csv.
+#   venv/bin/python -m multiagent.tune -m +sweep=security_prompts_claude
+#   venv/bin/python -m multiagent.tune tune.agent=security tune.report=true tune.out=tune_security_claude.csv
+hydra:
+  sweeper:
+    params:
+      security/prompts: default,claude_v2
+      decision_lang: en,el
+tune:
+  agent: security
+  sets: [security, security/claude_edge_dev]
+  out: tune_security_claude.csv
