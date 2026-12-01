@@ -19,6 +19,8 @@ unsure: strict        # strict: αβέβαιη όταν δεν εγκρίνετ�
 unsure_below: 0.9     # πιθανότητα του Validator κάτω από την οποία η απάντηση είναι αβέβαιη
 unsure_options: 2     # πόσες άλλες επιλογές δίνει με μια αβέβαιη απάντηση
 unsure_order: bert    # η σειρά τους · bert: οι επόμενες του BERT · validator: πρώτα όσες ο Validator θεωρεί πιο πιθανές
+unsure_family: 1      # τόσα κουμπιά ακόμα: η πιο πιθανή «αδελφή» της απάντησης (mappings/intent_groups.csv),
+                      # αλλιώς η επόμενη του BERT (προεπιλογή από 1/12· 11η μέτρηση) · 0: μόνο οι επόμενες του BERT
 lang: ${decision_lang}
 model: ???            # από το configs/model/
 final_model: ???

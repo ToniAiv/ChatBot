@@ -16,6 +16,7 @@ import sys
 import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -164,6 +165,7 @@ class Tune(unittest.TestCase):
         self.assertEqual((row["pick"], row["prob"], row["unsure_strict"]), ("first", 0.7, True))
         self.assertEqual(row["unsure_trust_bert"], not row["confident"])
         self.assertIsInstance(row["others_ok"], bool)
+        self.assertIsInstance(row["family_ok"], bool)
         self.assertEqual((row["p_none"], row["margin"], row["confidence"]), (0.0, 0.7, ""))
         self.assertIsInstance(row["rank_bert"], int)
         self.assertIsInstance(row["rank_validator"], int)
@@ -183,6 +185,14 @@ class Tune(unittest.TestCase):
         self.assertEqual(lines["unsure=strict: αβέβαιες λάθος με σωστή υπηρεσία, αυτή στις άλλες επιλογές"], "0/1")
         self.assertEqual(lines["unsure=strict: … αυτή στις 2 πρώτες, με τη σειρά του Validator"], "1/1")
         self.assertEqual(lines["unsure=trust_bert: ευθείες, σωστές / λάθος"], "2 / 0")
+
+    def test_validator_summary_counts_a_third_button(self):
+        def row(rank, family_ok):
+            return {"outcome": "λάθος επιλογή", "in_pool": True, "seconds": 0, "unsure_strict": True,
+                    "unsure_trust_bert": True, "others_ok": False, "rank_bert": rank, "family_ok": family_ok}
+        lines = dict(tune.summary("validator", [row(3, False), row(0, True)]))
+        self.assertEqual(lines["unsure=strict: … με 3ο κουμπί, την επόμενη του BERT"], "1/2")
+        self.assertEqual(lines["unsure=strict: … με 3ο κουμπί, την πιο πιθανή αδελφή"], "1/2")
 
     def test_validator_rows_before_the_unsure_columns_still_sum_up(self):
         lines = dict(tune.summary("validator", [{"outcome": "σωστή επιλογή", "in_pool": True, "seconds": 0}]))
@@ -590,6 +600,73 @@ class ValidatorSettings(unittest.TestCase):
                                     switch_min=1, unsure_options=0)
         self.assertEqual((agent.threshold, agent.unsure_below, agent.switch_min, agent.unsure_options),
                          (0.0, 1.0, 1.0, 0))
+
+
+class ValidatorFamily(unittest.TestCase):
+    """3ο κουμπί στην «αβέβαιη» απάντηση (validator.unsure_family, 11η μέτρηση): η πιο πιθανή «αδελφή» της
+    απάντησης, αλλιώς η επόμενη του BERT. Οικογένειες και προορισμοί δοσμένοι, χωρίς τους πίνακες του bot."""
+    # Οικογένεια g: a, x, d, b (με αυτή τη σειρά στο αρχείο)· οικογένεια h: c, y, x. Το e δεν έχει οικογένεια.
+    GROUPS = {"of": {"ia": ["g"], "ix": ["g", "h"], "id": ["g"], "ib": ["g"], "ic": ["h"], "iy": ["h"]},
+              "members": {"g": ["ia", "ix", "id", "ib"], "h": ["ic", "iy", "ix"]}}
+
+    @staticmethod
+    def cand(name: str, url: str = "") -> Candidate:
+        return Candidate(f"i{name}", 0.0, "link", f"Υπηρεσία {name}", url=url or f"https://x/{name}")
+
+    def cls(self) -> Classification:
+        top = [self.cand(n) for n in "abcde"]           # οι 5 του BERT, με πιθανότητες 0.4 έως 0.05
+        return Classification("κείμενο", "el", intents=[(c.intent, p) for c, p in zip(top, (.4, .2, .15, .1, .05))],
+                              confidence=0.5, confident=False, candidates=top[:3], top=top)
+
+    def setUp(self):
+        for p in (mock.patch.object(validator, "_groups", return_value=self.GROUPS),
+                  mock.patch.object(validator, "_as_candidate", side_effect=lambda i, s: self.cand(i[1:]))):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def buttons(self, chosen: str, **settings) -> list:
+        agent = validator.Validator(model=ScriptedModel({}), final=False, **settings)
+        cls = self.cls()
+        return [c.title[-1] for c in agent.alternatives(cls, next(c for c in cls.top if c.title.endswith(chosen)))]
+
+    def test_off_by_default(self):
+        self.assertEqual(self.buttons("a"), ["b", "c"])
+
+    def test_siblings_in_the_top5_come_first_by_probability(self):
+        # αδελφές του a: b (0.2) και d (0.1) στις 5 του BERT, μετά η x του αρχείου· το b είναι ήδη κουμπί
+        self.assertEqual(self.buttons("a", unsure_family=1), ["b", "c", "d"])
+
+    def test_then_the_order_of_the_file(self):
+        # αδελφές του c: y και x, καμία στις 5 του BERT
+        self.assertEqual(self.buttons("c", unsure_family=1), ["a", "b", "y"])
+        self.assertEqual(self.buttons("c", unsure_family=2), ["a", "b", "y", "x"])
+
+    def test_siblings_already_shown_are_skipped(self):
+        # αδελφές του d: a, b (ήδη κουμπιά) και x
+        self.assertEqual(self.buttons("d", unsure_family=1), ["a", "b", "x"])
+
+    def test_without_a_sibling_the_next_of_bert(self):
+        self.assertEqual(self.buttons("e", unsure_family=1), ["a", "b", "c"])
+
+    def test_never_the_same_place_as_the_answer(self):
+        same = lambda i, s: self.cand(i[1:], url="https://x/c" if i == "iy" else "")    # η y δείχνει στη σελίδα του c
+        with mock.patch.object(validator, "_as_candidate", side_effect=same):
+            self.assertEqual(self.buttons("c", unsure_family=1), ["a", "b", "x"])
+
+    def test_only_an_unsure_answer_gets_buttons(self):
+        cls = self.cls()
+        unsure = {"pick": {"choice": "c", "probabilities": {"c": 0.95}}}      # διαφωνεί με την 1η του BERT
+        v = validator.Validator(model=ScriptedModel(unsure), final=False, unsure_family=1).judge("x", cls)
+        self.assertEqual([c.title[-1] for c in v.others], ["a", "b", "y"])
+        straight = {"pick": {"choice": "a", "probabilities": {"a": 0.97}}}
+        self.assertEqual(validator.Validator(model=ScriptedModel(straight), final=False,
+                                             unsure_family=1).judge("x", cls).others, [])
+
+    def test_the_setting_is_checked(self):
+        for bad in (-1, 1.5, True):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                validator.Validator(model=ScriptedModel({}), final=False, unsure_family=bad)
+        self.assertEqual(build.pipeline(overrides=["validator.unsure_family=1"]).validator.unsure_family, 1)
 
 
 class ValidatorFinal(unittest.TestCase):

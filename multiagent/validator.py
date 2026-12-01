@@ -11,7 +11,7 @@ Validator agent: δύο έλεγχοι, όπως στο σχήμα.
 Αν το μοντέλο δεν απαντήσει, ή η απάντησή του δεν διαβάζεται (λείπει κάτι, επιλογή
 εκτός λίστας, πιθανότητα που δεν είναι αριθμός από 0 έως 1), ισχύει ό,τι θα έκανε το
 σημερινό bot: ο Validator δεν σηκώνει σφάλμα για ό,τι κι αν απαντήσει το μοντέλο. Οι
-ρυθμίσεις-αριθμοί (threshold, unsure_below, switch_min, unsure_options) ελέγχονται όταν
+ρυθμίσεις-αριθμοί (threshold, unsure_below, switch_min, unsure_options, unsure_family) ελέγχονται όταν
 φτιάχνεται ο Validator, και μια τιμή εκτός ορίων σταματά την εκτέλεση.
 
 Με mode: choose ο Validator δεν κρίνει μόνο την πρώτη υπηρεσία του
@@ -31,6 +31,11 @@ BERT: διαλέγει ανάμεσα στις 5 πρώτες, και όταν �
 
 Ο κανόνας δεν αλλάζει ποια υπηρεσία εγκρίνεται. Το check_intent δίνει ό,τι και
 πριν (προορισμός, ίχνος), οπότε το pipeline δεν αλλάζει όσο δεν καλεί το judge.
+
+Κουμπιά μιας αβέβαιης απάντησης: οι unsure_options επόμενες του BERT, και με
+unsure_family (11η μέτρηση) ακόμα τόσα, το καθένα η πιο πιθανή «αδελφή» της
+απάντησης (ίδια οικογένεια στο mappings/intent_groups.csv), αλλιώς η επόμενη του BERT.
+Η αδελφή βοηθά όταν η σωστή υπηρεσία δεν είναι στις 5 του BERT.
 
 Ο agent είναι η κλάση Validator· ρυθμίσεις στο configs/validator/default.yaml.
 Οι ερωτήσεις του (prompts) δεν είναι στον κώδικα: έρχονται από το
@@ -142,6 +147,47 @@ def _between(name: str, value, low: float = 0.0, high: float = 1.0) -> None:
         raise ValueError(f"{name}: «{value}»· γίνεται αριθμός από {low:g} έως {high:g}")
 
 
+def _count(name: str, value) -> int:
+    """Μια ρύθμιση-πλήθος: ακέραιος από 0 και πάνω, αλλιώς ValueError."""
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise ValueError(f"{name}: «{value}»· γίνεται ακέραιος από 0 και πάνω")
+    return value
+
+
+# ── «Αδελφές» υπηρεσίες για τα κουμπιά (unsure_family) ──
+_GROUPS: dict = {}
+
+
+def _groups() -> dict:
+    """Οι οικογένειες υπηρεσιών (mappings/intent_groups.csv, connector.load_groups), φορτωμένες μία φορά."""
+    if not _GROUPS:
+        _GROUPS.update(C.load_groups())
+    return _GROUPS
+
+
+def _as_candidate(intent: str, score: float) -> Candidate | None:
+    """Ο προορισμός ενός intent, όπως στις 5 του BERT (φορτώνει τους πίνακες του bot, αν δεν φορτώθηκαν)."""
+    from multiagent.classifier import _candidate
+    return _candidate(intent, score)
+
+
+def siblings(chosen: Candidate, cls: Classification) -> list:
+    """Οι «αδελφές» μιας υπηρεσίας, ως υποψήφιοι: ίδια οικογένεια, άλλος προορισμός, μία φορά ο καθένας.
+    Πρώτα όσες είναι στις 5 του BERT, κατά πιθανότητα, μετά με τη σειρά του αρχείου, όπως στο
+    «Μήπως εννοείτε;» του bot (connector.family_suggestions)."""
+    groups, top = _groups(), dict(cls.intents)
+    names: list = []
+    for g in groups["of"].get(chosen.intent, []):
+        names += [i for i in groups["members"].get(g, []) if i != chosen.intent and i not in names]
+    names.sort(key=lambda i: (0, -top[i]) if i in top else (1, 0))     # σταθερό: οι άλλες μένουν με τη σειρά τους
+    out: list = []
+    for i in names:
+        c = _as_candidate(i, top.get(i, 0.0))
+        if c and not same_place(c, chosen) and not any(same_place(c, o) for o in out):
+            out.append(c)
+    return out
+
+
 class Validator:
     """Ο Validator agent: διαλέγει την υπηρεσία μετά το BERT και ελέγχει την απάντηση πριν φύγει."""
 
@@ -150,7 +196,7 @@ class Validator:
                  final: bool = True, lang: str = "en", prompts: dict | None = None,
                  switch_min: float | None = None, none_fallback: bool = False,
                  unsure: str = "strict", unsure_below: float = 0.9, unsure_options: int = 2,
-                 unsure_order: str = "bert"):
+                 unsure_order: str = "bert", unsure_family: int = 0):
         choice("validator.mode", mode, ("fits", "choose"))
         choice("validator.text", text, ("plain", "clean"))
         choice("validator.lang", lang, ("el", "en"))
@@ -161,8 +207,8 @@ class Validator:
         _between("validator.unsure_below", unsure_below)
         if switch_min is not None:
             _between("validator.switch_min", switch_min)
-        if isinstance(unsure_options, bool) or not isinstance(unsure_options, int) or unsure_options < 0:
-            raise ValueError(f"validator.unsure_options: «{unsure_options}»· γίνεται ακέραιος από 0 και πάνω")
+        _count("validator.unsure_options", unsure_options)
+        _count("validator.unsure_family", unsure_family)
         if final and final_model is None:
             raise ValueError("validator.final_model: χρειάζεται μοντέλο όταν final: true")
         self.model, self.final_model = model, final_model
@@ -173,7 +219,7 @@ class Validator:
         self.none_fallback = bool(none_fallback)
         # «Αβέβαιη» απάντηση (judge)
         self.unsure, self.unsure_below, self.unsure_options = unsure, float(unsure_below), int(unsure_options)
-        self.unsure_order = unsure_order
+        self.unsure_order, self.unsure_family = unsure_order, int(unsure_family)
         self.prompts = plain(prompts) if prompts is not None else prompts_of("validator")
         if lang not in self.prompts or "llm" not in self.prompts:
             raise ValueError(f"validator.prompts: χρειάζονται τα «{lang}» και «llm»")
@@ -184,7 +230,8 @@ class Validator:
         return cls(model=llm.OllamaModel(name=s.model("validator"), url=s.url("validator"), timeout=s.timeout),
                    final_model=llm.OllamaModel(name=s.model("final"), url=s.url("final"), timeout=s.timeout),
                    mode=s.validator_mode, text=s.validator_text, hint=s.validator_hint,
-                   threshold=s.threshold, final=s.final, lang=s.decision_lang, prompts=prompts_of("validator"))
+                   threshold=s.threshold, final=s.final, lang=s.decision_lang, prompts=prompts_of("validator"),
+                   unsure_family=s.validator_unsure_family)
 
     def params(self) -> dict:
         return {"model": self.model.params(),
@@ -193,7 +240,7 @@ class Validator:
                 "final": self.final_on, "lang": self.lang, "prompts": self.prompts,
                 "switch_min": self.switch_min, "none_fallback": self.none_fallback,
                 "unsure": self.unsure, "unsure_below": self.unsure_below, "unsure_options": self.unsure_options,
-                "unsure_order": self.unsure_order}
+                "unsure_order": self.unsure_order, "unsure_family": self.unsure_family}
 
     def pool(self, cls: Classification) -> list:
         """Οι υποψήφιοι που κρίνει: του bot (fits), ή οι 5 πρώτες του BERT (choose).
@@ -289,8 +336,10 @@ class Validator:
         return ""
 
     def alternatives(self, cls: Classification, chosen: Candidate, scores: list | None = None,
-                     order: str | None = None, n: int | None = None) -> list:
-        """Οι άλλες επιλογές για μια «αβέβαιη» απάντηση, χωρίς αυτή που δόθηκε (το πολύ unsure_options, ή n).
+                     order: str | None = None, n: int | None = None, family: int | None = None) -> list:
+        """Οι άλλες επιλογές για μια «αβέβαιη» απάντηση, χωρίς αυτή που δόθηκε: το πολύ unsure_options (ή n)
+        του BERT, και μετά family (αλλιώς unsure_family) ακόμα, το καθένα η πιο πιθανή «αδελφή» της
+        απάντησης (siblings) που δεν δόθηκε ήδη, αλλιώς η επόμενη του BERT.
         order (αλλιώς unsure_order): bert, με τη σειρά του BERT· validator, πρώτα όσες έχουν μεγαλύτερη
         πιθανότητα στο scores του Validator (στις ισοπαλίες, και χωρίς scores, μένει η σειρά του BERT)."""
         rest = [c for c in (cls.top or self.pool(cls)) if not same_place(c, chosen)]
@@ -298,7 +347,15 @@ class Validator:
             def p_of(c: Candidate) -> float:
                 return next((p for d, p in scores if same_place(c, d)), -1.0)
             rest.sort(key=p_of, reverse=True)
-        return rest[:self.unsure_options if n is None else n]
+        k = self.unsure_options if n is None else n
+        out, extra = rest[:k], self.unsure_family if family is None else family
+        if extra:
+            for c in siblings(chosen, cls) + rest[k:]:          # πρώτα οι αδελφές, μετά οι επόμενες του BERT
+                if len(out) >= k + extra:
+                    break
+                if not same_place(c, chosen) and not any(same_place(c, o) for o in out):
+                    out.append(c)
+        return out
 
     def _rules(self, cls: Classification, chosen, prob: float | None, note: str) -> tuple:
         """Όταν το BERT είναι σίγουρο: switch_min, από την πρώτη του φεύγει μόνο με τόση
@@ -355,7 +412,7 @@ class FixedValidator(Validator):
         self.mode, self.text, self.hint, self.threshold, self.lang = mode, "plain", False, 0.5, "en"
         self.final_on, self.final_ok, self.pick, self.prompts = bool(final), bool(final_ok), pick, {}
         self.always_unsure, self.unsure, self.unsure_below, self.unsure_options = bool(unsure), "off", 0.9, 2
-        self.unsure_order = "bert"
+        self.unsure_order, self.unsure_family = "bert", 0
 
     def params(self) -> dict:
         return {"pick": self.pick, "mode": self.mode, "final": self.final_on, "final_ok": self.final_ok,

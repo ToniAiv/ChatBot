@@ -72,8 +72,8 @@ FIELDS = {
     "security": ["config", "set", "id", "type", "expect", "got", "right", "blocked", "seconds", "detail", "text"],
     "validator": ["config", "set", "id", "probe", "variant", "of", "type", "bert", "confident", "in_pool",
                   "bert_right", "outcome", "chosen", "prob", "pick", "unsure"] + [f"unsure_{r}" for r in UNSURE_COMPARE]
-                 + ["others_ok", "confidence", "p_none", "margin", "rank_bert", "rank_validator", "seconds", "detail",
-                    "text"],
+                 + ["others_ok", "family_ok", "confidence", "p_none", "margin", "rank_bert", "rank_validator", "seconds",
+                    "detail", "text"],
     "split": ["config", "set", "id", "expect", "got", "outcome", "model", "seconds", "detail", "text"],
     "reform": ["config", "set", "id", "bert", "outcome", "new", "after", "seconds", "detail", "text"],
     "final": ["config", "set", "id", "of", "type", "expect", "service", "got", "right", "outcome", "seconds", "detail",
@@ -170,7 +170,7 @@ def _validator(E, pipe, q: dict, probe: str | None = None) -> dict | None:
         του BERT ή του Validator· κενό όταν δεν δόθηκε απάντηση."""
         if not chosen:
             return ""
-        return next((i + 1 for i, c in enumerate(agent.alternatives(cls, chosen, v.scores, order, n=99))
+        return next((i + 1 for i, c in enumerate(agent.alternatives(cls, chosen, v.scores, order, n=99, family=0))
                      if right(c)), 0)
 
     probs = sorted([p for _c, p in v.scores] + ([] if v.p_none is None else [v.p_none]), reverse=True)
@@ -181,6 +181,8 @@ def _validator(E, pipe, q: dict, probe: str | None = None) -> dict | None:
             "prob": "" if v.prob is None else round(v.prob, 3), "pick": v.pick, "unsure": v.unsure,
             **{f"unsure_{r}": bool(agent.unsure_of(v, cls, r)) for r in UNSURE_COMPARE},
             "others_ok": any(right(c) for c in others) if chosen else "",
+            # με ένα κουμπί ακόμα, την πιο πιθανή «αδελφή» (validator.unsure_family=1), όποια κι αν είναι η ρύθμιση
+            "family_ok": any(right(c) for c in agent.alternatives(cls, chosen, v.scores, family=1)) if chosen else "",
             "confidence": "" if v.confidence is None else round(v.confidence, 3),
             "p_none": "" if v.p_none is None else round(v.p_none, 3),
             "margin": round(probs[0] - probs[1], 3) if len(probs) >= 2 else "",
@@ -277,6 +279,13 @@ def _unsure_lines(rows: list, share) -> list:
                 (f"unsure={rule}: αβέβαιες, σωστές / λάθος", right_wrong(hedged)),
                 (f"unsure={rule}: αβέβαιες λάθος με σωστή υπηρεσία, αυτή στις άλλες επιλογές",
                  share(sum(_b(r["others_ok"]) for r in wrong), len(wrong)))]
+        # 11η μέτρηση: με ένα κουμπί ακόμα, την επόμενη του BERT (rank_bert) ή την πιο πιθανή «αδελφή» (family_ok)
+        if wrong and all(str(r.get("rank_bert", "")) != "" for r in wrong):
+            out.append((f"unsure={rule}: … με 3ο κουμπί, την επόμενη του BERT",
+                        share(sum(str(r["rank_bert"]) in ("1", "2", "3") for r in wrong), len(wrong))))
+        if wrong and all(r.get("family_ok") not in (None, "") for r in wrong):
+            out.append((f"unsure={rule}: … με 3ο κουμπί, την πιο πιθανή αδελφή",
+                        share(sum(_b(r["family_ok"]) for r in wrong), len(wrong))))
         # Από την 9η μέτρηση: η θέση της σωστής στις άλλες επιλογές, με τη σειρά του Validator
         if wrong and all(str(r.get("rank_validator", "")) != "" for r in wrong):
             out.append((f"unsure={rule}: … αυτή στις 2 πρώτες, με τη σειρά του Validator",
