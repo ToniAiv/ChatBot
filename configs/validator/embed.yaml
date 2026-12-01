@@ -1,0 +1,7 @@
+# Βάση σύγκρισης, μόνο για μέτρηση (multiagent.tune): ο Validator χωρίς decision model. Διαλέγει την
+# υποψήφια με τίτλο και περιγραφή πιο κοντά στο μήνυμα (bge-m3, συνημίτονο). Δεν έχει «αβέβαιη» απάντηση
+# ούτε τελικό έλεγχο (multiagent/baselines.py).
+#   venv/bin/python -m multiagent.tune tune.agent=validator validator=embed
+_target_: multiagent.baselines.EmbeddingValidator
+embed_model: bge-m3
+min_sim: 0.0          # κάτω από αυτό το συνημίτονο: «καμία» (0: διαλέγει πάντα μία)

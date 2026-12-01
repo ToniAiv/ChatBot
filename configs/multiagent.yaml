@@ -57,9 +57,18 @@ measure:
 
 # Ένας agent μόνος του σε σετ ερωτήσεων, για να τον βελτιώσουμε (multiagent.tune)
 tune:
-  agent: security     # security · validator · split · reform
+  agent: security     # security · validator · split · reform · final (ο τελικός έλεγχος του Validator)
   sets: null          # αν λείπει: security → [security] · validator → [bakeoff] · split → [compound] · reform → [holdout]
+                      # · final → [final/claude_dev]
+  probe: null         # μόνο για τον Validator: η ίδια ερώτηση με αλλαγμένη λίστα υποψήφιων (multiagent/probes.py):
+                      # remove · right_first · right_last · sibling · top10
   limit: null         # μόνο οι πρώτες N ερωτήσεις κάθε σετ (για δοκιμή)
   name: null          # η στήλη config· αν λείπει, οι αλλαγές της εκτέλεσης
   out: null           # αρχείο στο reports/· αν λείπει, tune_<agent>.csv
   report: false       # μόνο ο πίνακας με όλες τις ρυθμίσεις που έχουν μετρηθεί για τον agent
+  compare: null       # ρυθμίσεις (στήλη config) στις ίδιες ερωτήσεις, π.χ. '["default","validator.hint=False"]'·
+                      # η 1η είναι η βάση: κέρδη, απώλειες, McNemar, και σε πόσες ερωτήσεις όλες απαντούν ίδια
+  costs:              # «κόστος» κάθε λάθους του Validator στον πίνακα. Πρόταση: τα βάρη τα αποφασίζει η ομάδα
+    straight_wrong: 5 # λάθος που δίνεται ως σίγουρο
+    hedged_wrong: 1   # λάθος που δίνεται ως «αβέβαιο», με άλλες επιλογές για κουμπιά
+    none_missed: 1    # «καμία» ενώ η σωστή ήταν στις υποψήφιες: αναδιατύπωση και κουμπιά

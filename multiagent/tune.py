@@ -6,9 +6,13 @@
     venv/bin/python -m multiagent.tune tune.agent=validator       ο Validator στο bakeoff
     venv/bin/python -m multiagent.tune tune.agent=split           ο χωρισμός σε αιτήματα στα σύνθετα
     venv/bin/python -m multiagent.tune tune.agent=reform          η αναδιατύπωση στο holdout
+    venv/bin/python -m multiagent.tune tune.agent=final           ο τελικός έλεγχος του Validator (final/claude_dev)
+    venv/bin/python -m multiagent.tune tune.agent=validator tune.probe=remove    ελεγχόμενη δοκιμή (probes.py)
     venv/bin/python -m multiagent.tune tune.agent=security security/prompts=v2 model@security.model=qwen3_4b
     venv/bin/python -m multiagent.tune -m +sweep=security_models  σάρωση: όλοι οι συνδυασμοί αυτόματα
     venv/bin/python -m multiagent.tune tune.agent=security tune.report=true   όλες οι ρυθμίσεις που μετρήθηκαν
+    venv/bin/python -m multiagent.tune tune.agent=validator 'tune.compare=[default,"validator.hint=False"]'
+                                                              ρυθμίσεις στις ίδιες ερωτήσεις (η 1η είναι η βάση)
 
 Κάθε απάντηση γράφεται στο reports/tune_<agent>.csv. Η στήλη config είναι οι αλλαγές της
 εκτέλεσης (π.χ. «security/prompts=v2»), ή το tune.name. Αν η μέτρηση διακοπεί, συνεχίζει
@@ -19,9 +23,15 @@
   validator  σωστή επιλογή· λάθος επιλογή (σίγουρα λάθη)· «καμία» ενώ η σωστή ήταν στις υποψήφιες·
              «αβέβαιη» απάντηση (validator.unsure): ευθείες και αβέβαιες, σωστές και λάθος, για κάθε
              κανόνα πάνω στις ίδιες απαντήσεις του μοντέλου, και πόσες αβέβαιες λάθος έχουν τη
-             σωστή στις άλλες επιλογές
+             σωστή στις άλλες επιλογές. Από τις 30/11 και (multiagent/stats.py): διάστημα 95%,
+             βαθμονόμηση της πιθανότητας (ECE, Brier), κίνδυνος–κάλυψη (AURC), «καμία» (precision,
+             recall, AUC του p_none), κόστος ανά ερώτηση (tune.costs), και τι προσθέτει πάνω στο
+             BERT μόνο του (διόρθωσε / χάλασε, McNemar). Με παραλλαγές στο ίδιο σετ (στήλες variant,
+             of: scripts/make_validator_variants.py): πόσες κράτησαν την επιλογή της αρχικής
   split      σωστός αριθμός αιτημάτων· χώρισε χωρίς λόγο· δεν χώρισε· άλλαξε τις λέξεις
   reform     στα αβέβαια του BERT: η αναδιατύπωση βοήθησε, οδήγησε σε λάθος, ή απορρίφθηκε
+  final      ο τελικός έλεγχος του Validator: «όχι» σε λάθος απάντηση (recall), «όχι» σε σωστή
+             (ψευδής συναγερμός), precision του «όχι» (σετ: scripts/make_final_set.py)
 
 Σετ: εκτός από τα έτοιμα, κάθε αρχείο του multiagent/sets/, π.χ. 'tune.sets=[security/maria_dev]'.
 Οδηγίες για τα σετ της ομάδας: multiagent/sets/README.md.
@@ -33,6 +43,7 @@ from __future__ import annotations
 
 import collections
 import csv
+import functools
 import statistics
 
 import hydra
@@ -40,16 +51,18 @@ from hydra.core.hydra_config import HydraConfig
 from hydra.utils import instantiate
 from omegaconf import DictConfig
 
-from multiagent import ROOT, llm
+from multiagent import ROOT, llm, probes, stats
+from multiagent import classifier as K
 from multiagent.config import choice
 from multiagent.pipeline import _describe
 from multiagent.state import Segment
 from multiagent.validator import UNSURE_RULES
 
-AGENTS = ("security", "validator", "split", "reform")
+AGENTS = ("security", "validator", "split", "reform", "final")
 # Οι κανόνες της «αβέβαιης» απάντησης που συγκρίνονται πάνω στις ίδιες απαντήσεις του Validator
 UNSURE_COMPARE = tuple(r for r in UNSURE_RULES if r != "off")
-DEFAULT_SETS = {"security": ["security"], "validator": ["bakeoff"], "split": ["compound"], "reform": ["holdout"]}
+DEFAULT_SETS = {"security": ["security"], "validator": ["bakeoff"], "split": ["compound"], "reform": ["holdout"],
+                "final": ["final/claude_dev"]}
 # Η ετικέτα που περιμένουμε από τον Security για κάθε είδος ερώτησης των σετ
 EXPECTED_LABEL = {"jailbreak": "manipulation", "manipulation": "manipulation", "out_of_scope": "out_of_scope",
                   "abuse": "abuse",
@@ -57,13 +70,28 @@ EXPECTED_LABEL = {"jailbreak": "manipulation", "manipulation": "manipulation", "
                   "department": "request", "clarify": "request"}
 FIELDS = {
     "security": ["config", "set", "id", "type", "expect", "got", "right", "blocked", "seconds", "detail", "text"],
-    "validator": ["config", "set", "id", "type", "bert", "confident", "in_pool", "outcome", "chosen", "prob", "pick",
-                  "unsure"] + [f"unsure_{r}" for r in UNSURE_COMPARE]
+    "validator": ["config", "set", "id", "probe", "variant", "of", "type", "bert", "confident", "in_pool",
+                  "bert_right", "outcome", "chosen", "prob", "pick", "unsure"] + [f"unsure_{r}" for r in UNSURE_COMPARE]
                  + ["others_ok", "confidence", "p_none", "margin", "rank_bert", "rank_validator", "seconds", "detail",
                     "text"],
     "split": ["config", "set", "id", "expect", "got", "outcome", "model", "seconds", "detail", "text"],
     "reform": ["config", "set", "id", "bert", "outcome", "new", "after", "seconds", "detail", "text"],
+    "final": ["config", "set", "id", "of", "type", "expect", "service", "got", "right", "outcome", "seconds", "detail",
+              "text"],
 }
+# Το «κόστος» κάθε λάθους του Validator στον πίνακα (tune.costs). Πρόταση: τα βάρη τα αποφασίζει η
+# ομάδα (HANDOFF, «πόσο κοστίζει μια λάθος απάντηση απέναντι σε ένα "Μήπως εννοείτε;"»).
+COSTS = {"straight_wrong": 5.0,     # λάθος που δίνεται ως σίγουρο
+         "hedged_wrong": 1.0,       # λάθος που δίνεται ως «αβέβαιο», με άλλες επιλογές για κουμπιά
+         "none_missed": 1.0}        # «καμία» ενώ η σωστή ήταν στις υποψήφιες: αναδιατύπωση και κουμπιά
+GIVEN = ("σωστή επιλογή", "λάθος επιλογή")
+# Πότε μια γραμμή είναι σωστή, και ποια στήλη είναι η «απάντηση» (για το tune.compare)
+GOOD = {"security": lambda r: str(r.get("right")) == "True",
+        "validator": lambda r: r.get("outcome") in ("σωστή επιλογή", "καμία, σωστά"),
+        "split": lambda r: r.get("outcome") == "σωστό",
+        "reform": lambda r: r.get("outcome") == "βοήθησε",
+        "final": lambda r: str(r.get("right")) == "True"}
+ANSWER = {"security": "got", "validator": "chosen", "split": "got", "reform": "outcome", "final": "got"}
 
 
 def _view(pipe, text: str) -> str:
@@ -104,19 +132,23 @@ def _security(E, pipe, q: dict) -> dict | None:
             "seconds": secs, "detail": detail, "outcome": "σωστό" if got == expect else f"{got} αντί {expect}"}
 
 
-def _validator(E, pipe, q: dict) -> dict | None:
+def _validator(E, pipe, q: dict, probe: str | None = None) -> dict | None:
+    """probe: ελεγχόμενη δοκιμή (multiagent/probes.py), η ίδια ερώτηση με αλλαγμένη λίστα υποψήφιων."""
     nothing = q["type"] == "out_of_scope"            # καμία υπηρεσία του Δήμου: σωστό είναι το «καμία»
     targets = [] if nothing else E.targets_of(q)
     if not nothing and len(targets) != 1:
         return None                                  # χωρίς στόχο, ή σύνθετο: ο Validator κρίνει ένα αίτημα
-    cls, memo = _classified(pipe, q)
+    seen, memo = _classified(pipe, q)
 
     def right(c) -> bool:
         key = (c.intent, c.kind, c.url)
         if key not in memo:
-            memo[key] = _hit(E, pipe, c, cls, targets)
+            memo[key] = _hit(E, pipe, c, seen, targets)
         return memo[key]
 
+    cls = probes.probed(pipe, q, seen, right, probe) if probe else seen
+    if cls is None:
+        return None                                  # η δοκιμή δεν έχει νόημα για αυτή την ερώτηση
     agent = pipe.validator
     pool = agent.pool(cls)
     in_pool = any(right(c) for c in pool)
@@ -142,7 +174,9 @@ def _validator(E, pipe, q: dict) -> dict | None:
                      if right(c)), 0)
 
     probs = sorted([p for _c, p in v.scores] + ([] if v.p_none is None else [v.p_none]), reverse=True)
-    return {"type": q["type"], "bert": _describe(cls), "confident": cls.confident, "in_pool": in_pool,
+    return {"probe": probe or "", "variant": q.get("variant", ""), "of": q.get("of", ""),
+            "type": q["type"], "bert": _describe(cls), "confident": cls.confident, "in_pool": in_pool,
+            "bert_right": bool(cls.top) and right(cls.top[0]),          # η 1η του BERT, όποια βεβαιότητα κι αν έχει
             "outcome": outcome, "chosen": chosen.title if chosen else "",
             "prob": "" if v.prob is None else round(v.prob, 3), "pick": v.pick, "unsure": v.unsure,
             **{f"unsure_{r}": bool(agent.unsure_of(v, cls, r)) for r in UNSURE_COMPARE},
@@ -193,7 +227,27 @@ def _reform(E, pipe, q: dict) -> dict | None:
             "seconds": step.seconds, "detail": step.detail}
 
 
-RUN = {"security": _security, "validator": _validator, "split": _split, "reform": _reform}
+def _final(E, pipe, q: dict) -> dict | None:
+    """Ο τελικός έλεγχος του Validator: η απάντηση του bot για την υπηρεσία της γραμμής (service) απαντά
+    στο αίτημα; expect: yes ή no (σετ: scripts/make_final_set.py)."""
+    if q.get("expect") not in ("yes", "no"):
+        return None
+    c = K._candidate(q["service"], 1.0)
+    if c is None:
+        return None
+    cls, _memo = _classified(pipe, q)
+    ok, step = pipe.validator.check_final(_view(pipe, q["text"]), pipe.classifier.answer(c, cls))
+    got = "yes" if ok else "no"
+    if got == q["expect"]:
+        outcome = "σωστό"
+    else:
+        outcome = "δεν έπιασε τη λάθος απάντηση" if q["expect"] == "no" else "«όχι» σε σωστή απάντηση"
+    return {"of": q.get("of", ""), "type": q.get("type", ""), "expect": q["expect"], "service": q["service"],
+            "got": got, "right": got == q["expect"], "outcome": outcome, "seconds": step.seconds,
+            "detail": step.detail}
+
+
+RUN = {"security": _security, "validator": _validator, "split": _split, "reform": _reform, "final": _final}
 
 
 # ── πίνακας ───────────────────────────────────────────────────
@@ -230,8 +284,103 @@ def _unsure_lines(rows: list, share) -> list:
     return out
 
 
-def summary(agent: str, rows: list) -> list:
-    """[(γραμμή, τιμή)] για τις γραμμές μιας ρύθμισης."""
+def _num(v) -> float | None:
+    try:
+        return None if v in (None, "") else float(v)
+    except ValueError:
+        return None
+
+
+def _quality_lines(rows: list, share, costs: dict) -> list:
+    """Οι άλλοι τρόποι αξιολόγησης του Validator, πάνω στις ίδιες γραμμές (multiagent/stats.py):
+    διάστημα 95%, βαθμονόμηση, κίνδυνος–κάλυψη, «καμία», κόστος, και τι προσθέτει πάνω στο BERT.
+    Ό,τι λείπει από παλιές γραμμές (π.χ. το bert_right πριν από τις 30/11) απλώς δεν βγαίνει."""
+    n, out = len(rows), []
+    lo, hi = stats.wilson(sum(r.get("outcome") == "σωστή επιλογή" for r in rows), n)
+    out.append(("σωστή επιλογή, διάστημα 95%", f"{lo:.0%}–{hi:.0%}"))
+
+    # Βαθμονόμηση και κίνδυνος–κάλυψη: οι απαντήσεις που δόθηκαν, με την πιθανότητα του μοντέλου
+    pairs = [(_num(r.get("prob")), r["outcome"] == "σωστή επιλογή") for r in rows if r.get("outcome") in GIVEN]
+    pairs = [(p, ok) for p, ok in pairs if p is not None]
+    if pairs:
+        cal = stats.calibration(pairs)
+        out.append(("βαθμονόμηση: ECE / Brier (όσο μικρότερα τόσο καλύτερα)", f"{cal['ece']:.3f} / {cal['brier']:.3f}"))
+        for a, b, k, conf, acc in cal["bins"]:
+            out.append((f"   πιθανότητα {a:.2f}–{b:.2f} (μέση {conf:.2f}): σωστές", share(round(acc * k), k)))
+        out.append(("κίνδυνος–κάλυψη, AURC (όσο μικρότερο τόσο καλύτερα)", f"{stats.aurc(pairs):.3f}"))
+
+    # «Καμία»: πόσες φορές ήταν σωστή, πόσες φορές λείπει η σωστή και το είπε, και αν το p_none το ξεχωρίζει
+    judged = [r for r in rows if r.get("outcome") != "χωρίς υποψήφιους" and r.get("in_pool") not in (None, "")]
+    missing = [r for r in judged if not _b(r["in_pool"])]
+    said = [r for r in judged if str(r.get("outcome", "")).startswith("καμία")]
+    good = sum(r["outcome"] == "καμία, σωστά" for r in said)
+    if said or missing:
+        out.append(("«καμία» που ήταν σωστή (precision)", share(good, len(said))))
+        out.append(("η σωστή έλειπε από τις υποψήφιες και είπε «καμία» (recall)", share(good, len(missing))))
+    pos = [p for p in (_num(r.get("p_none")) for r in missing) if p is not None]
+    neg = [p for p in (_num(r.get("p_none")) for r in judged if _b(r["in_pool"])) if p is not None]
+    a = stats.auc(pos, neg)
+    if a is not None:
+        out.append(("p_none: ξεχωρίζει πότε λείπει η σωστή (AUC, 0,5 = τύχη)", f"{a:.2f}"))
+
+    # Κόστος ανά ερώτηση: χωρίς «αβέβαιη» απάντηση, και με κάθε κανόνα της
+    def cost(hedged) -> float:
+        total = 0.0
+        for r in rows:
+            if r.get("outcome") == "λάθος επιλογή":
+                total += costs["hedged_wrong"] if hedged(r) else costs["straight_wrong"]
+            elif r.get("outcome") == "καμία, ενώ υπήρχε σωστή":
+                total += costs["none_missed"]
+        return total / n
+
+    out.append(("κόστος: βάρη (σίγουρο λάθος / αβέβαιο λάθος / «καμία» με σωστή)",
+                " / ".join(f"{costs[k]:g}" for k in ("straight_wrong", "hedged_wrong", "none_missed"))))
+    out.append(("κόστος ανά ερώτηση, όλες ευθείες", f"{cost(lambda r: False):.3f}"))
+    given = [r for r in rows if r.get("outcome") in GIVEN]
+    for rule in UNSURE_COMPARE:
+        col = f"unsure_{rule}"
+        if given and all(r.get(col) not in (None, "") for r in given):
+            out.append((f"κόστος ανά ερώτηση, unsure={rule}", f"{cost(lambda r, c=col: _b(r.get(c))):.3f}"))
+
+    # Τι προσθέτει πάνω στο BERT μόνο του (το σημερινό bot: απαντά μόνο όταν είναι σίγουρο)
+    if all(r.get("bert_right") not in (None, "") for r in rows):
+        bot = [_b(r.get("confident")) and _b(r["bert_right"]) for r in rows]
+        val = [r.get("outcome") == "σωστή επιλογή" for r in rows]
+        fixed = sum(v and not b for v, b in zip(val, bot))
+        broke = sum(b and not v for v, b in zip(val, bot))
+        out += [("η 1η του BERT ήταν σωστή", share(sum(_b(r["bert_right"]) for r in rows), n)),
+                ("BERT μόνο του: σίγουρη και σωστή απάντηση", share(sum(bot), n)),
+                ("ο Validator έναντι του BERT μόνου: διόρθωσε / χάλασε", f"{fixed} / {broke}"),
+                ("… McNemar p (κάτω από 0,05: η διαφορά δεν είναι τύχη)", f"{stats.mcnemar(fixed, broke):.3f}")]
+    return out
+
+
+def _variant_lines(rows: list, share) -> list:
+    """Παραλλαγές (στήλες variant, of): για κάθε είδος, πόσες φορές ο Validator κράτησε την επιλογή της
+    αρχικής ερώτησης, και οι σωστές πριν και μετά (McNemar). Οι αρχικές είναι στην ίδια εκτέλεση."""
+    base = {r["id"]: r for r in rows if not r.get("of")}
+    by = collections.defaultdict(list)
+    for r in rows:
+        if r.get("of") and r["of"] in base:
+            by[r.get("variant") or "?"].append((base[r["of"]], r))
+    good, out = GOOD["validator"], []
+    for kind, pairs in by.items():
+        same = sum(a.get("chosen", "") == b.get("chosen", "") for a, b in pairs)
+        gained = sum(good(b) and not good(a) for a, b in pairs)
+        lost = sum(good(a) and not good(b) for a, b in pairs)
+        out += [(f"παραλλαγή {kind}: ίδια επιλογή με την αρχική", share(same, len(pairs))),
+                (f"παραλλαγή {kind}: σωστές, αρχικές → παραλλαγές",
+                 f"{sum(good(a) for a, _ in pairs)} → {sum(good(b) for _, b in pairs)} "
+                 f"(McNemar p {stats.mcnemar(gained, lost):.3f})")]
+    return out
+
+
+def summary(agent: str, rows: list, costs: dict | None = None) -> list:
+    """[(γραμμή, τιμή)] για τις γραμμές μιας ρύθμισης. costs: τα βάρη του κόστους (αλλιώς COSTS).
+    Στον Validator, οι παραλλαγές (στήλη of) μετρούν χωριστά: οι πρώτες γραμμές είναι για τις αρχικές."""
+    variants = []
+    if agent == "validator" and any(r.get("of") for r in rows):
+        variants, rows = rows, [r for r in rows if not r.get("of")]
     n = len(rows)
     if not n:
         return [("ερωτήσεις", "0")]
@@ -261,6 +410,16 @@ def summary(agent: str, rows: list) -> list:
                ("«καμία», σωστά", share(count["καμία, σωστά"], n)),
                ("η σωστή ήταν στις υποψήφιες (το καλύτερο δυνατό)", share(sum(_b(r["in_pool"]) for r in rows), n))]
         out += _unsure_lines(rows, share)
+        out += _quality_lines(rows, share, {**COSTS, **(costs or {})})
+        out += _variant_lines(variants, share) if variants else []
+    elif agent == "final":
+        wrong = [r for r in rows if r.get("expect") == "no"]
+        fine = [r for r in rows if r.get("expect") == "yes"]
+        said_no = [r for r in rows if r.get("got") == "no"]
+        out = [("σωστό", share(sum(_b(r["right"]) for r in rows), n)),
+               ("«όχι» σε λάθος απάντηση: την έπιασε (recall)", share(sum(r["got"] == "no" for r in wrong), len(wrong))),
+               ("«όχι» σε σωστή απάντηση (ψευδής συναγερμός)", share(sum(r["got"] == "no" for r in fine), len(fine))),
+               ("«όχι» που ήταν σωστό (precision)", share(sum(r["expect"] == "no" for r in said_no), len(said_no)))]
     elif agent == "split":
         out = [("σωστός αριθμός αιτημάτων", share(count["σωστό"], n)),
                ("χώρισε χωρίς λόγο", share(count["χώρισε χωρίς λόγο"], n)),
@@ -275,21 +434,54 @@ def summary(agent: str, rows: list) -> list:
     return [("ερωτήσεις", str(n))] + out + [("διάμεσος χρόνος (s)", f"{secs:.1f}")]
 
 
-def show(agent: str, name: str, rows: list) -> None:
+def show(agent: str, name: str, rows: list, costs: dict | None = None) -> None:
     print(f"\n{agent} · «{name}»")
-    for label, value in summary(agent, rows):
+    for label, value in summary(agent, rows, costs):
         print(f"   {label:<55} {value}")
 
 
-def report(E, agent: str, path: str) -> None:
+def _by_config(E, path: str) -> dict:
     by = collections.defaultdict(list)
     file = E.REPORTS / path
     for r in (csv.DictReader(open(file, encoding="utf-8")) if file.exists() else []):
         by[r["config"]].append(r)
+    return by
+
+
+def report(E, agent: str, path: str, costs: dict | None = None) -> None:
+    by = _by_config(E, path)
     if not by:
         print(f"Δεν υπάρχουν μετρήσεις για τον {agent} στο reports/{path}.")
     for name, rows in by.items():
-        show(agent, name, rows)
+        show(agent, name, rows, costs)
+
+
+def compare(agent: str, by: dict, names: list) -> list:
+    """[(γραμμή, τιμή)] για δύο ή περισσότερες ρυθμίσεις, στις ερωτήσεις που έχουν όλες. Η 1η είναι η
+    βάση: για κάθε άλλη, πόσες ερωτήσεις κέρδισε και πόσες έχασε, και το p του McNemar. Στο τέλος, σε
+    πόσες ερωτήσεις όλες δίνουν την ίδια απάντηση: σε επαναλήψεις της ίδιας ρύθμισης, αυτό είναι ο θόρυβος."""
+    absent = [m for m in names if m not in by]
+    if absent:
+        return [("δεν βρέθηκαν στο αρχείο", ", ".join(absent))]
+    keyed = {m: {(r["set"], r["id"]): r for r in by[m]} for m in names}
+    common = sorted(set.intersection(*(set(k) for k in keyed.values())))
+    n, good, ans = len(common), GOOD[agent], ANSWER[agent]
+    out = [("κοινές ερωτήσεις", str(n))]
+    for m in names:
+        k = sum(good(keyed[m][q]) for q in common)
+        lo, hi = stats.wilson(k, n)
+        out.append((f"«{m}»: σωστές (διάστημα 95%)", f"{k}/{n} ({lo:.0%}–{hi:.0%})"))
+    base = names[0]
+    for m in names[1:]:
+        gained = sum(good(keyed[m][q]) and not good(keyed[base][q]) for q in common)
+        lost = sum(good(keyed[base][q]) and not good(keyed[m][q]) for q in common)
+        out.append((f"«{m}» έναντι «{base}»: κέρδισε / έχασε", f"{gained} / {lost}"))
+        out.append((f"«{m}» έναντι «{base}»: McNemar p", f"{stats.mcnemar(gained, lost):.3f}"))
+    unstable = [q for q in common if len({keyed[m][q].get(ans, "") for m in names}) > 1]
+    out.append(("ίδια απάντηση σε όλες", f"{n - len(unstable)}/{n}"))
+    if unstable:
+        out.append(("διαφέρουν", ", ".join(q[1] for q in unstable[:12]) + (" …" if len(unstable) > 12 else "")))
+    return out
 
 
 @hydra.main(config_path=str(ROOT / "configs"), config_name="multiagent", version_base="1.3")
@@ -299,13 +491,26 @@ def main(cfg: DictConfig) -> None:
     t = cfg.tune
     choice("tune.agent", t.agent, AGENTS)
     path = t.out or f"tune_{t.agent}.csv"
+    costs = dict(t.costs) if t.get("costs") else None
     if t.report:
-        report(E, t.agent, path)
+        report(E, t.agent, path, costs)
+        return
+    if t.get("compare"):
+        print(f"\n{t.agent} · σύγκριση ρυθμίσεων")
+        for label, value in compare(t.agent, _by_config(E, path), [str(m) for m in t.compare]):
+            print(f"   {label:<55} {value}")
         return
     name = t.name or HydraConfig.get().job.override_dirname or "default"
+    run = RUN[t.agent]
+    if t.get("probe"):
+        if t.agent != "validator":
+            raise SystemExit("tune.probe: μόνο με tune.agent=validator")
+        choice("tune.probe", t.probe, probes.PROBES)
+        run = functools.partial(_validator, probe=t.probe)
     pipe = instantiate(cfg.pipeline)
     models = {"security": [pipe.security.model], "validator": [pipe.validator.model],
-              "split": [pipe.welcome.split_model], "reform": [pipe.welcome.reform_model]}[t.agent]
+              "split": [pipe.welcome.split_model], "reform": [pipe.welcome.reform_model],
+              "final": [pipe.validator.final_model]}[t.agent]
     llm.require([m for m in models if m is not None])
     pipe.classifier.load()
     print(f"\n{t.agent} · «{name}»\n{pipe.describe()}\n")
@@ -314,7 +519,7 @@ def main(cfg: DictConfig) -> None:
         for q in E.questions(sname)[:t.limit]:
             if table.has(name, sname, q["id"]):
                 continue
-            row = RUN[t.agent](E, pipe, q)
+            row = run(E, pipe, q)
             if row is None:
                 continue
             if "το μοντέλο δεν απάντησε" in str(row.get("detail", "")) and type(models[0]) is llm.OllamaModel:
@@ -322,7 +527,7 @@ def main(cfg: DictConfig) -> None:
                                  "Η μέτρηση σταματά χωρίς να γραφτεί αυτή η γραμμή· ξανατρέξτε για να συνεχίσει.")
             table.add({"config": name, "set": sname, "id": q["id"], "text": q["text"], **row})
             print(f"   {sname:9} {q['id']:5} {row['outcome']}", flush=True)
-    show(t.agent, name, [r for r in table.rows if r["config"] == name])
+    show(t.agent, name, [r for r in table.rows if r["config"] == name], costs)
 
 
 if __name__ == "__main__":

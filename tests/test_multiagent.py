@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from multiagent import build, config, llm, security, tune, validator, welcome      # noqa: E402
+from multiagent import build, config, llm, security, stats, tune, validator, welcome      # noqa: E402
 from multiagent.pipeline import Pipeline                                           # noqa: E402
 from multiagent.state import Candidate, Classification                             # noqa: E402
 
@@ -167,6 +167,7 @@ class Tune(unittest.TestCase):
         self.assertEqual((row["p_none"], row["margin"], row["confidence"]), (0.0, 0.7, ""))
         self.assertIsInstance(row["rank_bert"], int)
         self.assertIsInstance(row["rank_validator"], int)
+        self.assertIsInstance(row["bert_right"], bool)
 
     def test_validator_summary_compares_the_unsure_rules(self):
         def row(outcome, strict, trust_bert, others_ok, rank=""):
@@ -192,6 +193,178 @@ class Tune(unittest.TestCase):
         lines = dict(tune.summary("validator", [old]))
         self.assertIn("unsure=strict: αβέβαιες, σωστές / λάθος", lines)
         self.assertFalse(any("σειρά του Validator" in k for k in lines))
+
+    def test_validator_quality_lines(self):
+        def row(outcome, prob, in_pool=True, p_none=0.1, strict=False, bert=True, confident=True):
+            return {"outcome": outcome, "prob": prob, "in_pool": in_pool, "p_none": p_none, "seconds": 0,
+                    "unsure_strict": strict, "unsure_trust_bert": strict, "others_ok": False, "rank_validator": "",
+                    "bert_right": bert, "confident": confident}
+        rows = [row("σωστή επιλογή", 0.97), row("σωστή επιλογή", 0.6, strict=True, bert=False, confident=False),
+                row("λάθος επιλογή", 0.55, strict=True),
+                row("καμία, σωστά", "", in_pool=False, p_none=0.9, bert=False),
+                row("καμία, ενώ υπήρχε σωστή", "", p_none=0.6, bert=False, confident=False)]
+        lines = dict(tune.summary("validator", rows))
+        self.assertEqual(lines["   πιθανότητα 0.95–1.00 (μέση 0.97): σωστές"], "1/1")
+        self.assertEqual(lines["«καμία» που ήταν σωστή (precision)"], "1/2")
+        self.assertEqual(lines["η σωστή έλειπε από τις υποψήφιες και είπε «καμία» (recall)"], "1/1")
+        self.assertEqual(lines["p_none: ξεχωρίζει πότε λείπει η σωστή (AUC, 0,5 = τύχη)"], "1.00")
+        self.assertEqual(lines["κόστος ανά ερώτηση, όλες ευθείες"], "1.200")         # (5 + 1) / 5
+        self.assertEqual(lines["κόστος ανά ερώτηση, unsure=strict"], "0.400")        # (1 + 1) / 5
+        self.assertEqual(lines["ο Validator έναντι του BERT μόνου: διόρθωσε / χάλασε"], "1 / 1")
+        lines = dict(tune.summary("validator", rows, {"straight_wrong": 10}))
+        self.assertEqual(lines["κόστος ανά ερώτηση, όλες ευθείες"], "2.200")
+
+    def test_compare_counts_gains_losses_and_changes(self):
+        def r(qid, outcome, chosen):
+            return {"set": "s", "id": qid, "outcome": outcome, "chosen": chosen}
+        by = {"a": [r("1", "σωστή επιλογή", "X"), r("2", "λάθος επιλογή", "Y"), r("3", "καμία, σωστά", "")],
+              "b": [r("1", "σωστή επιλογή", "X"), r("2", "σωστή επιλογή", "Z"), r("3", "λάθος επιλογή", "W")]}
+        lines = dict(tune.compare("validator", by, ["a", "b"]))
+        self.assertEqual(lines["κοινές ερωτήσεις"], "3")
+        self.assertEqual(lines["«b» έναντι «a»: κέρδισε / έχασε"], "1 / 1")
+        self.assertEqual(lines["ίδια απάντηση σε όλες"], "1/3")
+        self.assertEqual(lines["διαφέρουν"], "2, 3")
+        self.assertEqual(dict(tune.compare("validator", by, ["a", "c"]))["δεν βρέθηκαν στο αρχείο"], "c")
+
+    def test_variants_are_counted_against_their_original(self):
+        def r(qid, outcome, chosen, of="", variant=""):
+            return {"id": qid, "of": of, "variant": variant, "outcome": outcome, "chosen": chosen, "in_pool": True,
+                    "seconds": 0}
+        rows = [r("1", "σωστή επιλογή", "X"), r("2", "σωστή επιλογή", "Y"),
+                r("1_typo", "σωστή επιλογή", "X", "1", "typo"), r("2_typo", "λάθος επιλογή", "Z", "2", "typo")]
+        lines = dict(tune.summary("validator", rows))
+        self.assertEqual(lines["ερωτήσεις"], "2")                                  # μόνο οι αρχικές
+        self.assertEqual(lines["παραλλαγή typo: ίδια επιλογή με την αρχική"], "1/2")
+        self.assertEqual(lines["παραλλαγή typo: σωστές, αρχικές → παραλλαγές"], "2 → 1 (McNemar p 1.000)")
+
+    def test_validator_probe_removes_the_right_service(self):
+        from multiagent import evaluate
+        pipe = build.pipeline(overrides=NO_OLLAMA)
+        pipe.validator.model = ScriptedModel({"pick": {"choice": "none", "probabilities": {"none": 0.9}}})
+        q = evaluate.questions("validator/_template")[0]               # ex1: βεβαίωση κατοικίας
+        self.assertTrue(tune._validator(evaluate, pipe, q)["in_pool"])
+        row = tune._validator(evaluate, pipe, q, probe="remove")
+        self.assertEqual((row["probe"], row["in_pool"], row["outcome"]), ("remove", False, "καμία, σωστά"))
+
+    def test_final_row_and_summary(self):
+        from multiagent import evaluate
+        pipe = build.pipeline(overrides=NO_OLLAMA)
+        pipe.validator.final_model = ScriptedModel({"answers": {"noul": 0.2}})          # λέει πάντα «όχι»
+        q = {"id": "x_no", "text": CLEAR, "type": "service", "expect": "no", "service": "βεβαιωση_κατοικιας",
+             "of": "x"}
+        no = tune._final(evaluate, pipe, q)
+        yes = tune._final(evaluate, pipe, dict(q, id="x_yes", expect="yes"))
+        self.assertEqual((no["got"], no["right"], no["outcome"]), ("no", True, "σωστό"))
+        self.assertEqual((yes["right"], yes["outcome"]), (False, "«όχι» σε σωστή απάντηση"))
+        lines = dict(tune.summary("final", [no, yes]))
+        self.assertEqual(lines["«όχι» σε λάθος απάντηση: την έπιασε (recall)"], "1/1")
+        self.assertEqual(lines["«όχι» σε σωστή απάντηση (ψευδής συναγερμός)"], "1/1")
+        self.assertEqual(lines["«όχι» που ήταν σωστό (precision)"], "1/2")
+
+
+class Probes(unittest.TestCase):
+    """Ελεγχόμενες δοκιμές του Validator (multiagent/probes.py): ίδια ερώτηση, αλλαγμένη λίστα υποψήφιων."""
+
+    @staticmethod
+    def cls():
+        a, b, c = (Candidate(f"i{n}", 0.9, "link", f"Υπηρεσία {n}", url=f"https://x/{n}") for n in "abc")
+        return Classification("κείμενο", "el", confidence=0.9, confident=True, candidates=[b], top=[a, b, c])
+
+    def test_the_list_changes_and_the_original_stays(self):
+        from multiagent import probes
+        cls, right = self.cls(), (lambda c: c.title == "Υπηρεσία b")
+        titles = {p: [c.title for c in probes.probed(None, {}, cls, right, p).top]
+                  for p in ("remove", "right_first", "right_last")}
+        self.assertEqual(titles, {"remove": ["Υπηρεσία a", "Υπηρεσία c"],
+                                  "right_first": ["Υπηρεσία b", "Υπηρεσία a", "Υπηρεσία c"],
+                                  "right_last": ["Υπηρεσία a", "Υπηρεσία c", "Υπηρεσία b"]})
+        self.assertEqual(probes.probed(None, {}, cls, right, "remove").candidates, [])
+        self.assertEqual([c.title for c in cls.top], ["Υπηρεσία a", "Υπηρεσία b", "Υπηρεσία c"])
+        self.assertIsNone(probes.probed(None, {}, cls, lambda c: False, "remove"))     # χωρίς σωστή: δεν τρέχει
+        with self.assertRaises(ValueError):
+            probes.probed(None, {}, cls, right, "shuffle")
+
+    def test_top10_starts_with_the_top5_of_the_classifier(self):
+        from multiagent import probes
+        pipe = build.pipeline(overrides=NO_OLLAMA)
+        cls = pipe.classifier.classify(CLEAR)
+        ten = probes.top_k(pipe, cls, 10)
+        self.assertGreater(len(ten), len(cls.top))
+        self.assertEqual([c.url for c in ten[:len(cls.top)]], [c.url for c in cls.top])
+
+    def test_sibling_is_from_the_same_family(self):
+        from multiagent import probes
+        pipe = build.pipeline(overrides=NO_OLLAMA)
+        q = {"expect": "πιστοποιητικο_γεννησης"}
+        sib = probes.sibling_of(pipe, q, [], lambda c: False)
+        groups = pipe.classifier.load()["groups"]
+        family = {i for g in groups["of"]["πιστοποιητικο_γεννησης"] for i in groups["members"][g]}
+        self.assertIn(sib.intent, family - {"πιστοποιητικο_γεννησης"})
+
+
+class Baselines(unittest.TestCase):
+    """Βάσεις σύγκρισης για τον Validator (multiagent/baselines.py), χωρίς Ollama."""
+
+    def test_embedding_validator_picks_the_closest(self):
+        agent = build.pipeline(overrides=NO_OLLAMA + ["validator=embed"]).validator
+        self.assertEqual(type(agent).__name__, "EmbeddingValidator")
+        agent._embed = lambda texts: [[1.0, 0.0], [0.0, 1.0], [0.9, 0.1], [0.5, 0.5]]   # μήνυμα, a, b, c
+        v = agent.judge("x", ValidatorRules.bert())
+        self.assertEqual((v.chosen.title, v.pick, v.unsure), ("Υπηρεσία b", "other", ""))
+
+    def test_embedding_validator_falls_back_like_the_bot(self):
+        agent = build.pipeline(overrides=NO_OLLAMA + ["validator=embed"]).validator
+
+        def fail(texts):
+            raise llm.ModelError("bge-m3: δοκιμή αποτυχίας")
+        agent._embed = fail
+        v = agent.judge("x", ValidatorRules.bert())
+        self.assertEqual((v.chosen.title, v.pick), ("Υπηρεσία a", ""))
+        self.assertIn("δεν απάντησε", v.step.detail)
+
+
+class Variants(unittest.TestCase):
+    """Οι παραλλαγές των ερωτήσεων του Validator (scripts/make_validator_variants.py): ίδιες σε κάθε εκτέλεση."""
+
+    def test_variants(self):
+        import make_validator_variants as mv                     # scripts/
+        self.assertEqual(mv.plain("Θέλω Βεβαίωση Κατοικίας"), "θελω βεβαιωση κατοικιας")
+        self.assertEqual(mv.greeklish("Θέλω χαρτί από τον δήμο που"), "thelo xarti apo ton dimo pou")
+        once = mv.typo("Θέλω βεβαίωση μόνιμης κατοικίας", "x1")
+        self.assertEqual(once, mv.typo("Θέλω βεβαίωση μόνιμης κατοικίας", "x1"))
+        self.assertNotEqual(once, "Θέλω βεβαίωση μόνιμης κατοικίας")
+        self.assertEqual(sorted(once), sorted("Θέλω βεβαίωση μόνιμης κατοικίας"))   # μόνο αλλαγή θέσης
+        kinds = [k for k, _t, _l in mv.variants({"id": "x", "text": "Θέλω βεβαίωση κατοικίας", "lang": "el"})]
+        self.assertEqual(kinds, ["typo", "filler", "plain", "greeklish"])
+
+
+class Stats(unittest.TestCase):
+    """Τα στατιστικά της μέτρησης (multiagent/stats.py)."""
+
+    def test_wilson(self):
+        lo, hi = stats.wilson(106, 150)
+        self.assertAlmostEqual(lo, 0.63, places=2)
+        self.assertAlmostEqual(hi, 0.77, places=2)
+        self.assertEqual(stats.wilson(0, 0), (0.0, 1.0))
+
+    def test_calibration(self):
+        cal = stats.calibration([(0.6, True), (0.6, False), (0.96, True), (0.96, True)])
+        self.assertEqual([(b[2], b[4]) for b in cal["bins"]], [(2, 0.5), (2, 1.0)])
+        self.assertAlmostEqual(cal["ece"], 0.07)
+        self.assertAlmostEqual(cal["brier"], 0.1308)
+        self.assertIsNone(stats.calibration([])["ece"])
+
+    def test_risk_coverage(self):
+        self.assertAlmostEqual(stats.aurc([(0.9, True), (0.8, False)]), 0.25)    # το λάθος είναι το λιγότερο σίγουρο
+        self.assertAlmostEqual(stats.aurc([(0.8, True), (0.9, False)]), 0.75)    # το λάθος είναι το πιο σίγουρο
+        self.assertAlmostEqual(stats.aurc([(0.9, True), (0.9, False)]), 0.5)     # ισοπαλία
+
+    def test_auc_and_mcnemar(self):
+        self.assertAlmostEqual(stats.auc([0.9, 0.8], [0.1, 0.85]), 0.75)
+        self.assertIsNone(stats.auc([], [0.1]))
+        self.assertEqual(stats.mcnemar(0, 0), 1.0)
+        self.assertAlmostEqual(stats.mcnemar(10, 0), 2 / 1024)
+        self.assertEqual(stats.mcnemar(5, 5), 1.0)
 
 
 class ScriptedModel(llm.OllamaModel):

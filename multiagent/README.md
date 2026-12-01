@@ -236,14 +236,45 @@ venv/bin/python -m multiagent.tune tune.agent=reform          # στο holdout, 
 venv/bin/python -m multiagent.tune tune.agent=security security/prompts=v2 'tune.sets=[security,holdout5]'
 venv/bin/python -m multiagent.tune -m +sweep=security_models  # σάρωση: όλοι οι συνδυασμοί
 venv/bin/python -m multiagent.tune tune.agent=security tune.report=true   # όλες οι ρυθμίσεις που μετρήθηκαν
+# δύο ή περισσότερες ρυθμίσεις στις ίδιες ερωτήσεις (η 1η είναι η βάση): κέρδη, απώλειες, McNemar,
+# και σε πόσες ερωτήσεις απαντούν ίδια· για επαναλήψεις της ίδιας ρύθμισης αυτό είναι ο θόρυβος
+venv/bin/python -m multiagent.tune tune.agent=validator 'tune.compare=["9η μέτρηση: hint","validator.hint=False"]'
 ```
+
+Άλλοι τρόποι αξιολόγησης του Validator (10η μέτρηση, `reports/multiagent.md`):
+
+```bash
+# ελεγχόμενες δοκιμές: η ίδια ερώτηση με αλλαγμένη λίστα υποψήφιων (multiagent/probes.py)
+venv/bin/python -m multiagent.tune tune.agent=validator tune.probe=remove        # χωρίς τη σωστή: σωστό το «καμία»
+venv/bin/python -m multiagent.tune tune.agent=validator tune.probe=right_last validator.hint=false   # θέση
+venv/bin/python -m multiagent.tune tune.agent=validator tune.probe=sibling       # μία «αδελφή» της σωστής στις υποψήφιες
+venv/bin/python -m multiagent.tune tune.agent=validator tune.probe=top10         # 10 υποψήφιες αντί για 5
+# παραλλαγές (typo, filler, χωρίς τόνους, greeklish), μαζί με τις αρχικές στην ίδια εκτέλεση
+venv/bin/python scripts/make_validator_variants.py
+venv/bin/python -m multiagent.tune tune.agent=validator \
+    'tune.sets=[validator/claude_test,validator/claude_test2,validator/claude_variants_dev]'
+# δύσκολες περιπτώσεις (42, με το χέρι: άρνηση, πολύ σύντομες, θολές, εντολή μέσα στην ερώτηση, εκτός Δήμου, …)
+venv/bin/python -m multiagent.tune tune.agent=validator 'tune.sets=[validator/claude_hard_dev]'
+# ο τελικός έλεγχος: σωστή και λάθος απάντηση για κάθε ερώτηση
+venv/bin/python scripts/make_final_set.py
+venv/bin/python -m multiagent.tune tune.agent=final
+# βάσεις σύγκρισης στο ίδιο σετ (multiagent/baselines.py)
+venv/bin/python -m multiagent.tune tune.agent=validator validator=fixed validator.pick=bert   # το BERT μόνο του
+venv/bin/python -m multiagent.tune tune.agent=validator validator=embed                      # bge-m3
+```
+
+Μετά από κάθε αλλαγή του Validator αξίζουν τρία, γιατί βρήκαν τα αδύναμα σημεία στη 10η μέτρηση:
+- το `tune.probe=remove`: το ακριβό λάθος, μια λάθος υπηρεσία όταν λείπει η σωστή
+- το `tune.compare` με την προηγούμενη ρύθμιση, στις ίδιες ερωτήσεις: ο θόρυβος του `tev1:4b` είναι ±2 στις 150
+- οι δύσκολες περιπτώσεις
 
 | Agent | Τι μετρά |
 |---|---|
 | `security` | σωστή ετικέτα· αιτήματα που κόπηκαν· χειραγώγηση που πέρασε· επείγοντα και «εκτός αρμοδιότητας» που αναγνωρίστηκαν |
-| `validator` | σωστή επιλογή· λάθος επιλογή (σίγουρα λάθη)· «καμία» ενώ η σωστή ήταν στις υποψήφιες· πόσες φορές η σωστή ήταν στις υποψήφιες (το καλύτερο δυνατό)· ευθείες και «αβέβαιες» απαντήσεις, σωστές και λάθος, με `strict` και `trust_bert` πάνω στις ίδιες απαντήσεις, και πόσες αβέβαιες λάθος έχουν τη σωστή στις άλλες επιλογές, με τη σειρά του BERT και του Validator· στο αρχείο και τα `confidence`, `p_none`, `margin` |
+| `validator` | σωστή επιλογή· λάθος επιλογή (σίγουρα λάθη)· «καμία» ενώ η σωστή ήταν στις υποψήφιες· πόσες φορές η σωστή ήταν στις υποψήφιες (το καλύτερο δυνατό)· ευθείες και «αβέβαιες» απαντήσεις, σωστές και λάθος, με `strict` και `trust_bert` πάνω στις ίδιες απαντήσεις, και πόσες αβέβαιες λάθος έχουν τη σωστή στις άλλες επιλογές, με τη σειρά του BERT και του Validator· στο αρχείο και τα `confidence`, `p_none`, `margin`. Από 30/11 (`multiagent/stats.py`): διάστημα 95% για τις σωστές· **βαθμονόμηση** (σε κάθε ζώνη πιθανότητας πόσες ήταν σωστές, ECE, Brier)· **κίνδυνος–κάλυψη** (AURC: πόσα λάθη μένουν αν δίνονται ευθείες πρώτα οι πιο σίγουρες)· **«καμία»** (precision, recall, και πόσο καλά το `p_none` ξεχωρίζει πότε λείπει η σωστή, AUC)· **κόστος ανά ερώτηση** με τα βάρη του `tune.costs` (πρόταση: σίγουρο λάθος 5, αβέβαιο λάθος 1, «καμία» με σωστή 1)· **τι προσθέτει πάνω στο BERT μόνο του** (διόρθωσε / χάλασε, McNemar· στήλη `bert_right`) |
 | `split` | σωστός αριθμός αιτημάτων· χώρισε χωρίς λόγο· δεν χώρισε· άλλαξε τις λέξεις του πολίτη |
 | `reform` | όπου το BERT είναι αβέβαιο: η αναδιατύπωση βοήθησε, οδήγησε σε λάθος, ή απορρίφθηκε |
+| `final` | ο τελικός έλεγχος του Validator: «όχι» σε λάθος απάντηση (recall), «όχι» σε σωστή (ψευδής συναγερμός), precision του «όχι» |
 
 Κάθε απάντηση γράφεται στο `reports/tune_<agent>.csv`, με στήλη `config` τις αλλαγές της
 εκτέλεσης. Παραδείγματα σαρώσεων: `configs/sweep/security_models.yaml` (δύο μοντέλα) και
