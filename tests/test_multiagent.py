@@ -138,6 +138,21 @@ class Prompts(unittest.TestCase):
         self.assertEqual(after["el"], before["el"])
         self.assertEqual(after["en"]["criteria"], before["en"]["criteria"])
 
+    def test_validator_hint_order_drops_only_the_push(self):
+        """14η μέτρηση: validator/prompts=hint_order. Το hint κρατά τη σειρά και τη βεβαιότητα, χωρίς το
+        «διάλεξε άλλη μόνο αν ταιριάζει σαφώς καλύτερα»· όλα τα άλλα μένουν ίδια."""
+        before = build.pipeline().validator.prompts
+        after = build.pipeline(overrides=["validator/prompts=hint_order"]).validator.prompts
+        for lang in ("en", "el"):
+            old, new = before[lang]["pick"]["hint"], after[lang]["pick"]["hint"]
+            self.assertIn("{conf}", new)
+            self.assertTrue(old.startswith(new) and len(new) < len(old), lang)
+            self.assertEqual({k: v for k, v in after[lang].items() if k != "pick"},
+                             {k: v for k, v in before[lang].items() if k != "pick"})
+            self.assertEqual({k: v for k, v in after[lang]["pick"].items() if k != "hint"},
+                             {k: v for k, v in before[lang]["pick"].items() if k != "hint"})
+        self.assertEqual(after["llm"], before["llm"])
+
 
 class Tune(unittest.TestCase):
     """Η μέτρηση ενός agent μόνου του (multiagent.tune), με «δοσμένα» κομμάτια."""
@@ -294,6 +309,29 @@ class Probes(unittest.TestCase):
         with self.assertRaises(ValueError):
             probes.probed(None, {}, cls, right, "shuffle")
 
+    def test_remove_gives_the_new_first_its_own_confidence(self):
+        """12η μέτρηση: χωρίς τη σωστή, οι πιθανότητες των άλλων ξαναμοιράζονται, και η βεβαιότητα
+        είναι της νέας 1ης, όχι της υπηρεσίας που αφαιρέθηκε."""
+        from multiagent import probes
+        by = {i: Candidate(i, 0.0, "link", f"Υπηρεσία {i}", url=f"https://x/{i}") for i in ("ia", "ib", "ic")}
+        right = (lambda c: c.url == "https://x/ib")
+        tables = {"service_table": None, "no_service": None}
+        cases = {  # η σωστή 1η: η a από 0,06 γίνεται 0,6· η σωστή 2η: η a από 0,70 γίνεται 0,93, σίγουρο
+            "first": ([("ib", 0.90), ("ia", 0.06), ("ic", 0.02)], 0.6, False),
+            "second": ([("ia", 0.70), ("ib", 0.25), ("ic", 0.03)], 0.70 / 0.75, True)}
+        with mock.patch.object(probes.K, "_candidate", lambda i, s: by.get(i)), \
+                mock.patch.object(probes.K, "load", lambda: tables):
+            for name, (intents, conf, sure) in cases.items():
+                cls = Classification("κείμενο", "el", intents=intents, confidence=intents[0][1],
+                                     confident=intents[0][1] >= 0.8, top=[by[i] for i, _ in intents])
+                out = probes.probed(None, {}, cls, right, "remove")
+                kept = [i for i, _ in intents if i != "ib"]
+                self.assertEqual([c.intent for c in out.top], kept, name)
+                self.assertEqual([i for i, _ in out.intents], kept, name)
+                self.assertAlmostEqual(out.confidence, conf, places=6, msg=name)
+                self.assertEqual(out.confident, sure, name)
+                self.assertEqual((cls.confidence, len(cls.top)), (intents[0][1], 3), name)   # η αρχική μένει
+
     def test_top10_starts_with_the_top5_of_the_classifier(self):
         from multiagent import probes
         pipe = build.pipeline(overrides=NO_OLLAMA)
@@ -435,6 +473,43 @@ class ValidatorRules(unittest.TestCase):
     def test_rules_do_nothing_when_bert_is_unsure(self):
         self.assertIsNone(self.pick(self.NONE, self.bert(False), none_fallback=True))
         self.assertEqual(self.pick(self.PICK_B, self.bert(False), switch_min=0.8), "Υπηρεσία b")
+
+
+class ValidatorHint(unittest.TestCase):
+    """validator.hint_when (15η μέτρηση): confident (προεπιλογή από 2/12), το hint μόνο όταν το BERT είναι
+    σίγουρο· always, σε κάθε ερώτηση. Με αβέβαιο BERT η ερώτηση προς το μοντέλο είναι ίδια με την ερώτηση
+    χωρίς hint."""
+    PICK_A = {"pick": {"choice": "a", "probabilities": {"a": 0.95}}}
+    bert = staticmethod(ValidatorRules.bert)
+
+    def instructions(self, cls: Classification, **settings) -> str:
+        model = ScriptedModel(self.PICK_A)
+        validator.Validator(model=model, final=False, **settings).judge("x", cls)
+        return model.seen["pick"]["instructions"]
+
+    def test_confident_gives_the_hint_only_to_a_sure_bert(self):
+        sure, unsure = self.bert(), self.bert(False)
+        bare = self.instructions(sure, hint=False)
+        always = {c.confident: self.instructions(c, hint=True) for c in (sure, unsure)}
+        self.assertNotEqual(always[True], bare)
+        self.assertTrue(always[True].startswith(bare) and "0.90" in always[True])
+        self.assertTrue(always[False].startswith(bare) and "0.50" in always[False])
+        self.assertEqual(self.instructions(sure, hint=True, hint_when="confident"), always[True])
+        self.assertEqual(self.instructions(unsure, hint=True, hint_when="confident"), bare)
+        self.assertEqual(self.instructions(sure, hint=False, hint_when="confident"), bare)
+
+    def test_settings(self):
+        self.assertEqual(validator.Validator(model=ScriptedModel({}), final=False).hint_when, "always")
+        with self.assertRaises(ValueError):
+            validator.Validator(model=ScriptedModel({}), final=False, hint_when="sometimes")
+        agent = build.pipeline(overrides=NO_OLLAMA).validator          # προεπιλογή από 2/12
+        self.assertEqual((agent.hint, agent.hint_when), (True, "confident"))
+        self.assertEqual(agent.params()["hint_when"], "confident")
+        self.assertEqual(build.pipeline(overrides=NO_OLLAMA + ["validator.hint_when=always"]).validator.hint_when,
+                         "always")
+        for name in ("tev1-en-choose-gr-hint", "tev1-en-clean-hint"):    # μετρήθηκαν με hint σε κάθε ερώτηση
+            with self.subTest(experiment=name):
+                self.assertEqual(build.pipeline(name, overrides=NO_OLLAMA).validator.hint_when, "always")
 
 
 class ValidatorUnsure(unittest.TestCase):

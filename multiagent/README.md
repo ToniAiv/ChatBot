@@ -90,6 +90,7 @@ configs/
 | `pipeline.greeklish` | `MA_GREEKLISH` | `greek` (προεπιλογή): Security και Validator βλέπουν τα greeklish σε ελληνικά· `raw`: όπως γράφτηκαν |
 | `validator.text` | `MA_VALIDATOR_TEXT` | `plain`: τίτλος και αρχή της περιγραφής· `clean`: χωρίς τυποποιημένες φράσεις, θέματα για τα τμήματα |
 | `validator.hint` | `MA_VALIDATOR_HINT` | `true` (προεπιλογή από 27/11): ο Validator μαθαίνει την πρώτη επιλογή του BERT και τη βεβαιότητά της |
+| `validator.hint_when` | — | `confident` (προεπιλογή από 2/12): το hint μόνο όταν το BERT είναι σίγουρο (15η μέτρηση)· `always`: σε κάθε ερώτηση, όπως ως τις 2/12 |
 | `validator.threshold` | — | πιθανότητα από την οποία ο Validator εγκρίνει (0,5). Οι αριθμοί του Validator ελέγχονται όταν φτιάχνεται (`threshold`, `unsure_below`, `switch_min`: 0 έως 1· `unsure_options`, `unsure_family`: 0 και πάνω), και μια τιμή εκτός ορίων σταματά την εκτέλεση |
 | `validator.unsure` | — | «αβέβαιη» απάντηση (`judge`, από 30/11). `strict` (προεπιλογή): όταν ο Validator δεν εγκρίνει την 1η επιλογή του BERT, ή την εγκρίνει με πιθανότητα κάτω από `validator.unsure_below` (0,9)· `trust_bert`: όπως το `strict`, αλλά με σίγουρο BERT που συμφωνεί με τον Validator η απάντηση μένει ευθεία· `off`: πάντα ευθεία |
 | `validator.unsure_options` | — | πόσες άλλες επιλογές δίνει ο Validator μαζί με μια «αβέβαιη» απάντηση (2) |
@@ -100,7 +101,9 @@ configs/
 - Στο holdout4 (κυρίως ελληνικά και αγγλικά) το multi-agent βρήκε 35 σωστές στις 66, έναντι 30 του bot, με 6 σίγουρα λάθη έναντι 8.
 - Στο holdout5 (κυρίως greeklish), με τη μεταγραφή των greeklish, βρήκε 26 στις 58, έναντι 32 του bot.
 - Θέλει 6–12 s ανά μήνυμα.
-- Το `validator.hint` έγινε προεπιλογή στις 27/11: σε 150 νέες ερωτήσεις ο Validator μόνος του βρήκε 106 σωστές έναντι 94, με ίδια λάθη (7η και 8η μέτρηση). Η ρύθμιση με το όνομά της: `experiment=tev1-en-choose-gr-hint`.
+- Το `validator.hint` έγινε προεπιλογή στις 27/11: σε 150 νέες ερωτήσεις ο Validator μόνος του βρήκε 106 σωστές έναντι 94, με ίδια λάθη (7η και 8η μέτρηση). Η ρύθμιση με το όνομά της, με hint σε κάθε ερώτηση όπως μετρήθηκε τότε: `experiment=tev1-en-choose-gr-hint`.
+- Το hint χωρίς το «διάλεξε άλλη μόνο αν ταιριάζει σαφώς καλύτερα» (`validator/prompts=hint_order`) μετρήθηκε στις 2/12 και απάντησε σχεδόν ίδια (14η μέτρηση). Η προεπιλογή δεν άλλαξε.
+- Το `validator.hint_when=confident` (hint μόνο όταν το BERT είναι σίγουρο) πέρασε τον κανόνα απόφασης στις 2/12 (15η μέτρηση): ίδιες σωστές στις 150, και «καμία» σε 86 αντί για 72 από τις 115 όταν λείπει η σωστή. Έγινε προεπιλογή στις 2/12. Η προηγούμενη συμπεριφορά: `validator.hint_when=always`.
 
 ### «Αβέβαιη» απάντηση του Validator (για όσους φτιάχνουν το pipeline και τον Speaker)
 
@@ -247,7 +250,7 @@ venv/bin/python -m multiagent.tune tune.agent=validator 'tune.compare=["9η μέ
 
 ```bash
 # ελεγχόμενες δοκιμές: η ίδια ερώτηση με αλλαγμένη λίστα υποψήφιων (multiagent/probes.py)
-venv/bin/python -m multiagent.tune tune.agent=validator tune.probe=remove        # χωρίς τη σωστή: σωστό το «καμία»
+venv/bin/python -m multiagent.tune tune.agent=validator tune.probe=remove        # χωρίς τη σωστή: σωστό το «καμία»· το BERT όπως χωρίς αυτήν (από 2/12)
 venv/bin/python -m multiagent.tune tune.agent=validator tune.probe=right_last validator.hint=false   # θέση
 venv/bin/python -m multiagent.tune tune.agent=validator tune.probe=sibling       # μία «αδελφή» της σωστής στις υποψήφιες
 venv/bin/python -m multiagent.tune tune.agent=validator tune.probe=top10         # 10 υποψήφιες αντί για 5

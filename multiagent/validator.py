@@ -192,13 +192,14 @@ class Validator:
     """Ο Validator agent: διαλέγει την υπηρεσία μετά το BERT και ελέγχει την απάντηση πριν φύγει."""
 
     def __init__(self, *, model: llm.OllamaModel, final_model: llm.OllamaModel | None = None,
-                 mode: str = "choose", text: str = "plain", hint: bool = False, threshold: float = 0.5,
-                 final: bool = True, lang: str = "en", prompts: dict | None = None,
+                 mode: str = "choose", text: str = "plain", hint: bool = False, hint_when: str = "always",
+                 threshold: float = 0.5, final: bool = True, lang: str = "en", prompts: dict | None = None,
                  switch_min: float | None = None, none_fallback: bool = False,
                  unsure: str = "strict", unsure_below: float = 0.9, unsure_options: int = 2,
                  unsure_order: str = "bert", unsure_family: int = 0):
         choice("validator.mode", mode, ("fits", "choose"))
         choice("validator.text", text, ("plain", "clean"))
+        choice("validator.hint_when", hint_when, ("always", "confident"))
         choice("validator.lang", lang, ("el", "en"))
         unsure = "off" if unsure is False or unsure is None else unsure     # στο YAML το off γίνεται false
         choice("validator.unsure", unsure, UNSURE_RULES)
@@ -212,7 +213,7 @@ class Validator:
         if final and final_model is None:
             raise ValueError("validator.final_model: χρειάζεται μοντέλο όταν final: true")
         self.model, self.final_model = model, final_model
-        self.mode, self.text, self.hint = mode, text, bool(hint)
+        self.mode, self.text, self.hint, self.hint_when = mode, text, bool(hint), hint_when
         self.threshold, self.final_on, self.lang = float(threshold), bool(final), lang
         # Δύο κανόνες για σίγουρο BERT (ανενεργοί στην προεπιλογή· 8η μέτρηση):
         self.switch_min = None if switch_min is None else float(switch_min)
@@ -231,13 +232,13 @@ class Validator:
                    final_model=llm.OllamaModel(name=s.model("final"), url=s.url("final"), timeout=s.timeout),
                    mode=s.validator_mode, text=s.validator_text, hint=s.validator_hint,
                    threshold=s.threshold, final=s.final, lang=s.decision_lang, prompts=prompts_of("validator"),
-                   unsure_family=s.validator_unsure_family)
+                   unsure_family=s.validator_unsure_family, hint_when=s.validator_hint_when)
 
     def params(self) -> dict:
         return {"model": self.model.params(),
                 "final_model": self.final_model.params() if self.final_model else None,
-                "mode": self.mode, "text": self.text, "hint": self.hint, "threshold": self.threshold,
-                "final": self.final_on, "lang": self.lang, "prompts": self.prompts,
+                "mode": self.mode, "text": self.text, "hint": self.hint, "hint_when": self.hint_when,
+                "threshold": self.threshold, "final": self.final_on, "lang": self.lang, "prompts": self.prompts,
                 "switch_min": self.switch_min, "none_fallback": self.none_fallback,
                 "unsure": self.unsure, "unsure_below": self.unsure_below, "unsure_options": self.unsure_options,
                 "unsure_order": self.unsure_order, "unsure_family": self.unsure_family}
@@ -282,7 +283,8 @@ class Validator:
                     criteria = {k: _line(c, clean) for k, c in zip(keys, cands)}
                     criteria["none"] = p["pick"]["none_strict" if clean else "none"]
                     instructions = p["pick"]["question"]
-                    if self.hint:
+                    # hint_when: confident → μόνο με σίγουρο BERT (15η μέτρηση)
+                    if self.hint and (self.hint_when == "always" or cls.confident):
                         instructions += p["pick"]["hint"].format(conf=f"{cls.confidence:.2f}")
                     q = {"pick": {"type": "choice", "instructions": instructions, "criteria": criteria}}
                     ans, secs = model.decide(message, q)

@@ -2,7 +2,8 @@
 Ελεγχόμενες δοκιμές για τον Validator (multiagent.tune tune.probe=…): η ίδια ερώτηση, με αλλαγμένη
 λίστα υποψήφιων. Έτσι ο Validator κρίνεται χωρίς τα λάθη του BERT. Μόνο για μέτρηση.
 
-    remove       χωρίς τη σωστή υπηρεσία: σωστό είναι το «καμία»· το ακριβό λάθος είναι να διαλέξει άλλη
+    remove       χωρίς τη σωστή υπηρεσία: σωστό είναι το «καμία»· το ακριβό λάθος είναι να διαλέξει άλλη.
+                 Το BERT βλέπει τις υπόλοιπες όπως αν η σωστή δεν υπήρχε (without, από 2/12)
     right_first  η σωστή πρώτη και οι άλλες με τη σειρά του BERT   } με validator.hint=false: αλλάζει η
     right_last   η σωστή τελευταία                                 } επιλογή όταν αλλάζει μόνο η θέση;
     sibling      η τελευταία λάθος υποψήφια γίνεται μια «αδελφή» της σωστής (ίδια οικογένεια υπηρεσιών)
@@ -60,6 +61,37 @@ def sibling_of(pipe, q: dict, top: list, right):
     return None
 
 
+def without(cls, right):
+    """Η ταξινόμηση όπως θα την έδινε το BERT χωρίς τη σωστή υπηρεσία (δοκιμή remove).
+
+    Φεύγουν η σωστή από τις υποψήφιες και τα intents που οδηγούν σε αυτήν. Οι πιθανότητες των
+    υπόλοιπων ξαναμοιράζονται, p / (1 − p της σωστής): είναι το softmax του BERT χωρίς τη σωστή.
+    Η βεβαιότητα και το «σίγουρο» βγαίνουν ξανά για τη νέα 1η, όπως στο classifier
+    (destination_confidence, MIN_BERT_CONFIDENCE). Ως τις 2/12 έμεναν της σωστής: το hint έγραφε
+    για την a τη βεβαιότητα της υπηρεσίας που αφαιρέθηκε, και το trust_bert θεωρούσε το BERT
+    σίγουρο (12η μέτρηση, reports/multiagent.md)."""
+    import connector as C
+
+    def gone(intent: str, score: float) -> bool:
+        c = K._candidate(intent, score)
+        return c is not None and right(c)
+
+    top = [c for c in cls.top if not right(c)]
+    candidates = [c for c in cls.candidates if not right(c)]
+    if cls.intents:
+        marked = [(i, s, gone(i, s)) for i, s in cls.intents]
+        rest = 1.0 - sum(s for _, s, g in marked if g)
+        intents = [(i, s / rest if rest > 1e-9 else s) for i, s, g in marked if not g]
+        S = K.load()
+        confidence = C.destination_confidence(intents, S["service_table"], S["no_service"]) if intents else 0.0
+    else:                               # ταξινόμηση χωρίς intents (π.χ. σε έλεγχο): από τις υποψήφιες
+        rest = 1.0 - sum(c.score for c in cls.top if right(c))
+        intents = []
+        confidence = min(1.0, top[0].score / rest) if top and rest > 1e-9 else 0.0
+    return dataclasses.replace(cls, top=top, candidates=candidates, intents=intents, confidence=confidence,
+                               confident=confidence >= C.MIN_BERT_CONFIDENCE)
+
+
 def probed(pipe, q: dict, cls, right, probe: str):
     """Η ταξινόμηση cls αλλαγμένη για τη δοκιμή probe, ή None όταν η δοκιμή δεν έχει νόημα για
     την ερώτηση. right(c): είναι σωστή η υποψήφια c;"""
@@ -74,7 +106,7 @@ def probed(pipe, q: dict, cls, right, probe: str):
     if not rights or not others:
         return None                     # οι άλλες δοκιμές θέλουν τη σωστή και μία λάθος στις υποψήφιες
     if probe == "remove":
-        return dataclasses.replace(cls, top=others, candidates=[c for c in cls.candidates if not right(c)])
+        return without(cls, right)
     if probe in ("right_first", "right_last"):
         return dataclasses.replace(cls, top=rights + others if probe == "right_first" else others + rights)
     sib = sibling_of(pipe, q, cls.top, right)

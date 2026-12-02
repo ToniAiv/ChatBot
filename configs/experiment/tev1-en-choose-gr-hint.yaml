@@ -1,6 +1,7 @@
 # @package _global_
-# Η προεπιλογή από 27/11/2026: όπως το tev1-en-choose-gr, και ο Validator μαθαίνει την πρώτη
-# επιλογή του BERT (7η και 8η μέτρηση).
+# Η προεπιλογή από 27/11 ως 2/12/2026: όπως το tev1-en-choose-gr, και ο Validator μαθαίνει την πρώτη
+# επιλογή του BERT σε κάθε ερώτηση (7η και 8η μέτρηση). Από 2/12 η προεπιλογή το κάνει μόνο με σίγουρο
+# BERT (validator.hint_when: confident, 15η μέτρηση).
 # Γράφει όλους τους διακόπτες που μετρήσαμε, ώστε να μένει ίδια κι αν αλλάξουν οι προεπιλογές.
 decision_lang: en
 security:
@@ -12,5 +13,6 @@ validator:
   mode: choose
   text: plain
   hint: true
+  hint_when: always
 pipeline:
   greeklish: greek

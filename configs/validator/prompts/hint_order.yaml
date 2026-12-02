@@ -1,0 +1,14 @@
+# Εκδοχή του prompt του Validator: το hint χωρίς το «διάλεξε άλλη μόνο αν ταιριάζει σαφώς καλύτερα»
+# (14η μέτρηση). Κρατά τη σειρά της αναζήτησης και τη βεβαιότητα του BERT για την a. Στη 13η μέτρηση,
+# με το πλήρες hint ο Validator συμφωνούσε με την a ακόμα κι όταν το BERT δεν ήταν σίγουρο, και στο
+# remove έλεγε «καμία» σε 72 από τις 115, αντί για 89 χωρίς hint.
+#   venv/bin/python -m multiagent.tune tune.agent=validator validator/prompts=hint_order
+defaults:
+  - default
+  - _self_
+en:
+  pick:
+    hint: ' The options are in the order of a search engine; option a is its first choice, with confidence {conf}.'
+el:
+  pick:
+    hint: ' Οι επιλογές είναι με τη σειρά της αναζήτησης· η a είναι η πρώτη της επιλογή, με βεβαιότητα {conf}.'

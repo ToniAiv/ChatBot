@@ -11,5 +11,6 @@ validator:
   mode: choose
   text: clean
   hint: true
+  hint_when: always
 pipeline:
   greeklish: greek
