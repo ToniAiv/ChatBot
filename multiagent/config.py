@@ -21,7 +21,7 @@
     MA_SPLIT_LANGS=el | all           χωρισμός σε αιτήματα μόνο στα ελληνικά, ή και σε αγγλικά/greeklish
     MA_VALIDATOR_MODE=fits | choose   ο Validator κρίνει τους υποψήφιους του bot, ή διαλέγει στις 5 πρώτες του BERT
     MA_GREEKLISH=raw | greek          Security και Validator βλέπουν τα greeklish όπως γράφτηκαν, ή σε ελληνικά
-    MA_VALIDATOR_TEXT=plain | clean   περιγραφές των υπηρεσιών για τον Validator (Settings.validator_text)
+    MA_VALIDATOR_TEXT=plain | clean | dept_topics   περιγραφές των υπηρεσιών για τον Validator (Settings.validator_text)
     MA_VALIDATOR_HINT=0 | 1           ο Validator μαθαίνει την πρώτη επιλογή του BERT και τη βεβαιότητά της
 """
 from __future__ import annotations
@@ -127,9 +127,13 @@ class Settings:
     # Τι βλέπει ο Validator για κάθε υπηρεσία:
     #   plain  τίτλος και οι πρώτοι 220 χαρακτήρες της «Περιγραφής» της σελίδας· για τα
     #          τμήματα «Τηλεφωνική επικοινωνία με το τμήμα»· «καμία» και όταν το μήνυμα δεν αρκεί
+    #          (προεπιλογή ως τις 4/12)
     #   clean  περιγραφή χωρίς τυποποιημένες φράσεις· για τα τμήματα τα θέματα που
     #          εξυπηρετούν· «καμία» μόνο όταν όλες αφορούν σαφώς άλλο θέμα
-    validator_text: str = "plain"
+    #   dept_topics  όπως το plain, αλλά τα τμήματα με τα θέματα που εξυπηρετούν. Προεπιλογή από 4/12:
+    #          στις 392 σωστές επιλογές 263 αντί για 238 και κόστος 0,186 αντί για 0,253,
+    #          ίδια στις 150 και στο remove (17η μέτρηση)
+    validator_text: str = "dept_topics"
     # Ο Validator μαθαίνει ποια επιλογή θεωρεί πρώτη η αναζήτηση (BERT) και με τι βεβαιότητα.
     # Προεπιλογή από 27/11: σε 150 νέες ερωτήσεις 106 σωστές έναντι 94, ίδια λάθη (8η μέτρηση).
     validator_hint: bool = True
@@ -181,7 +185,7 @@ def load(profile: str | None = None, **overrides) -> Settings:
                                ("MA_SPLIT_LANGS", "split_langs", ("el", "all")),
                                ("MA_VALIDATOR_MODE", "validator_mode", ("fits", "choose")),
                                ("MA_GREEKLISH", "greeklish", ("raw", "greek")),
-                               ("MA_VALIDATOR_TEXT", "validator_text", ("plain", "clean"))):
+                               ("MA_VALIDATOR_TEXT", "validator_text", ("plain", "clean", "dept_topics"))):
         if getattr(s, key) not in allowed:
             raise ValueError(f"{name}: «{getattr(s, key)}»· γίνεται {' ή '.join(allowed)}")
     return s

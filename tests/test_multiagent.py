@@ -416,17 +416,18 @@ class Stats(unittest.TestCase):
 
 
 class ScriptedModel(llm.OllamaModel):
-    """Decision model χωρίς Ollama: δίνει πάντα την ίδια απάντηση (και κρατά την ερώτηση στο seen)."""
+    """Decision model χωρίς Ollama: δίνει πάντα την ίδια απάντηση (και κρατά την ερώτηση στο seen,
+    και ό,τι τη συνοδεύει στο state)."""
 
     def __init__(self, answer):
-        self.name, self.url, self.timeout, self.answer, self.seen = "scripted", "", 0, answer, None
+        self.name, self.url, self.timeout, self.answer, self.seen, self.state = "scripted", "", 0, answer, None, None
 
     @property
     def decision(self) -> bool:
         return True
 
     def decide(self, state, questions: dict) -> tuple:
-        self.seen = questions
+        self.seen, self.state = questions, state
         return self.answer, 0.0
 
 
@@ -510,6 +511,46 @@ class ValidatorHint(unittest.TestCase):
         for name in ("tev1-en-choose-gr-hint", "tev1-en-clean-hint"):    # μετρήθηκαν με hint σε κάθε ερώτηση
             with self.subTest(experiment=name):
                 self.assertEqual(build.pipeline(name, overrides=NO_OLLAMA).validator.hint_when, "always")
+
+
+class ValidatorText(unittest.TestCase):
+    """validator.text=dept_topics (17η μέτρηση· προεπιλογή από 4/12): όπως το plain, αλλά τα τμήματα με τηλέφωνο
+    γράφουν τα θέματα που εξυπηρετούν, όπως στο clean. Οι σελίδες υπηρεσιών και το «καμία» μένουν όπως στο plain."""
+    PAGE = Candidate("i1", 0.9, "link", "Υπηρεσία", url="https://x/1", description="Η αρχή της περιγραφής.",
+                     topic="καθαρή περιγραφή")
+    DEPT = Candidate("i2", 0.05, "phone", "Πολεοδομία", description="Τηλεφωνική επικοινωνία με το τμήμα «Πολεοδομία».",
+                     topic="εξυπηρετεί τηλεφωνικά: παλαιοτητα 1955, θεωρηση γραμμων")
+
+    def asked(self, text: str, top: list) -> ScriptedModel:
+        model = ScriptedModel({"pick": {"choice": "a", "probabilities": {"a": 0.95}},
+                               "fits": {"noul": 0.95}})
+        cls = Classification("κείμενο", "el", confidence=0.9, confident=True, candidates=top[:1], top=top)
+        validator.Validator(model=model, final=False, text=text).judge("x", cls)
+        return model
+
+    def test_dept_topics_changes_only_the_departments(self):
+        plain, clean, topics = (self.asked(t, [self.PAGE, self.DEPT]).seen["pick"]["criteria"]
+                                for t in ("plain", "clean", "dept_topics"))
+        self.assertEqual(plain["b"], "Πολεοδομία: Τηλεφωνική επικοινωνία με το τμήμα «Πολεοδομία».")
+        self.assertEqual(topics["b"], "Πολεοδομία: εξυπηρετεί τηλεφωνικά: παλαιοτητα 1955, θεωρηση γραμμων")
+        self.assertEqual(topics["b"], clean["b"])
+        self.assertEqual(topics["a"], "Υπηρεσία: Η αρχή της περιγραφής.")
+        self.assertEqual((topics["a"], topics["none"]), (plain["a"], plain["none"]))
+        self.assertNotEqual(clean["none"], plain["none"])              # το clean έχει αυστηρό «καμία»
+        for text, about in (("plain", self.DEPT.description), ("dept_topics", self.DEPT.topic)):
+            with self.subTest(fits=text):                               # μία μόνο επιλογή
+                self.assertEqual(self.asked(text, [self.DEPT]).state["description"], about)
+
+    def test_settings(self):
+        with self.assertRaises(ValueError):
+            validator.Validator(model=ScriptedModel({}), final=False, text="topics")
+        self.assertEqual(validator.Validator(model=ScriptedModel({}), final=False).text, "plain")
+        agent = build.pipeline(overrides=NO_OLLAMA).validator          # προεπιλογή από 4/12
+        self.assertEqual((agent.text, agent.params()["text"]), ("dept_topics", "dept_topics"))
+        self.assertEqual(build.pipeline(overrides=NO_OLLAMA + ["validator.text=plain"]).validator.text, "plain")
+        for name, text in (("tev1-en-choose-gr-hint", "plain"), ("tev1-en-clean-hint", "clean")):   # όπως μετρήθηκαν
+            with self.subTest(experiment=name):
+                self.assertEqual(build.pipeline(name, overrides=NO_OLLAMA).validator.text, text)
 
 
 class ValidatorUnsure(unittest.TestCase):

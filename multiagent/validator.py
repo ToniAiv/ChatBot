@@ -84,11 +84,18 @@ def _stems(text: str) -> set:
     return {w[:5] for w in re.findall(r"\w+", C.normalize(text)) if len(w) >= 4}
 
 
-def _line(c: Candidate, clean: bool = False) -> str:
-    """Η περιγραφή μιας επιλογής για τον Validator. Με clean: χωρίς τυποποιημένες φράσεις,
-    και για τα τμήματα τα θέματα που εξυπηρετούν (classifier._clean, _dept_topics)."""
-    text = c.topic if clean else c.description
-    return f"{c.title}: {text}" if text else c.title
+def _text(c: Candidate, text: str = "plain") -> str:
+    """Η περιγραφή μιας επιλογής για τον Validator (validator.text). plain: η αρχή της περιγραφής, και για
+    τα τμήματα «Τηλεφωνική επικοινωνία με το τμήμα»· clean: χωρίς τυποποιημένες φράσεις, και για τα τμήματα
+    τα θέματα που εξυπηρετούν (classifier._clean, _dept_topics)· dept_topics: όπως το plain, αλλά τα
+    τμήματα με τα θέματά τους, όπως στο clean (17η μέτρηση)."""
+    return c.topic if text == "clean" or (text == "dept_topics" and c.kind == "phone") else c.description
+
+
+def _line(c: Candidate, text: str = "plain") -> str:
+    """Μια επιλογή για τον Validator: ο τίτλος και η περιγραφή της (_text)."""
+    about = _text(c, text)
+    return f"{c.title}: {about}" if about else c.title
 
 
 SCHEMA_FINAL = {"type": "object", "required": ["answers", "reason"], "properties": {
@@ -198,7 +205,7 @@ class Validator:
                  unsure: str = "strict", unsure_below: float = 0.9, unsure_options: int = 2,
                  unsure_order: str = "bert", unsure_family: int = 0):
         choice("validator.mode", mode, ("fits", "choose"))
-        choice("validator.text", text, ("plain", "clean"))
+        choice("validator.text", text, ("plain", "clean", "dept_topics"))
         choice("validator.hint_when", hint_when, ("always", "confident"))
         choice("validator.lang", lang, ("el", "en"))
         unsure = "off" if unsure is False or unsure is None else unsure     # στο YAML το off γίνεται false
@@ -267,10 +274,10 @@ class Validator:
         scores, p_none, conf = [], None, None       # όλη η απάντησή του
         try:
             if model.decision:
-                p, clean = self.prompts[self.lang], self.text == "clean"
+                p = self.prompts[self.lang]
                 if len(cands) == 1:
                     state = {"citizen_message": message, "service": cands[0].title,
-                             "description": cands[0].topic if clean else cands[0].description}
+                             "description": _text(cands[0], self.text)}
                     q = {"fits": {"type": "noul", "instructions": p["fit"]["question"],
                                   "criteria": dict(p["fit"]["criteria"])}}
                     ans, secs = model.decide(state, q)
@@ -280,8 +287,8 @@ class Validator:
                     prob, scores = p, [(cands[0], p)]
                 else:
                     keys = list(LETTERS[:len(cands)])
-                    criteria = {k: _line(c, clean) for k, c in zip(keys, cands)}
-                    criteria["none"] = p["pick"]["none_strict" if clean else "none"]
+                    criteria = {k: _line(c, self.text) for k, c in zip(keys, cands)}
+                    criteria["none"] = p["pick"]["none_strict" if self.text == "clean" else "none"]
                     instructions = p["pick"]["question"]
                     # hint_when: confident → μόνο με σίγουρο BERT (15η μέτρηση)
                     if self.hint and (self.hint_when == "always" or cls.confident):
@@ -298,7 +305,7 @@ class Validator:
                     p_none = probs.get("none", 0.0)
             else:
                 user = (f"Μήνυμα: {message}\nΥπηρεσίες:\n"
-                        + "\n".join(f"{i}. {_line(c, self.text == 'clean')}" for i, c in enumerate(cands, 1)))
+                        + "\n".join(f"{i}. {_line(c, self.text)}" for i, c in enumerate(cands, 1)))
                 out, secs = model.chat_json(self.prompts["llm"]["intent"], user, SCHEMA_INTENT)
                 n, ev = _numbered(out, len(cands))
                 # Οι λέξεις που επικαλείται πρέπει να υπάρχουν στο μήνυμα του πολίτη.
