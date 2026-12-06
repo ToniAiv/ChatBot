@@ -2,6 +2,8 @@
 # Άλλες εκδοχές: validator=off (χωρίς Validator) · validator=fixed (απάντηση που δίνουμε εμείς).
 defaults:
   - prompts: default  # οι ερωτήσεις του (configs/validator/prompts/) · άλλη εκδοχή: validator/prompts=<όνομα>
+  - topics: written   # θέματα τμημάτων (configs/validator/topics/) · written: γραμμένα με το χέρι για 3 τμήματα (προεπιλογή από 6/12· 19η μέτρηση)
+                      # auto: μόνο τα αυτόματα, από τα intents τους (ως τις 6/12· validator/topics=auto)
   - _self_
 
 _target_: multiagent.validator.Validator

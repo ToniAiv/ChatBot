@@ -52,7 +52,7 @@ import greeklish
 
 from multiagent import llm
 from multiagent.classifier import same_place
-from multiagent.config import Settings, choice, plain, prompts_of
+from multiagent.config import Settings, choice, plain, prompts_of, topics_of
 from multiagent.state import Candidate, Classification, Step
 
 UNSURE_RULES = ("strict", "trust_bert", "off")
@@ -84,17 +84,22 @@ def _stems(text: str) -> set:
     return {w[:5] for w in re.findall(r"\w+", C.normalize(text)) if len(w) >= 4}
 
 
-def _text(c: Candidate, text: str = "plain") -> str:
+def _text(c: Candidate, text: str = "plain", topics: dict | None = None) -> str:
     """Η περιγραφή μιας επιλογής για τον Validator (validator.text). plain: η αρχή της περιγραφής, και για
     τα τμήματα «Τηλεφωνική επικοινωνία με το τμήμα»· clean: χωρίς τυποποιημένες φράσεις, και για τα τμήματα
     τα θέματα που εξυπηρετούν (classifier._clean, _dept_topics)· dept_topics: όπως το plain, αλλά τα
-    τμήματα με τα θέματά τους, όπως στο clean (17η μέτρηση)."""
-    return c.topic if text == "clean" or (text == "dept_topics" and c.kind == "phone") else c.description
+    τμήματα με τα θέματά τους, όπως στο clean (17η μέτρηση). topics: θέματα γραμμένα με το χέρι ανά τμήμα
+    (configs/validator/topics/, 19η μέτρηση)· όπου δείχνονται θέματα, ένα τμήμα που υπάρχει εκεί γράφει αυτά."""
+    if text == "clean" or (text == "dept_topics" and c.kind == "phone"):
+        if c.kind == "phone" and topics and c.title in topics:
+            return "εξυπηρετεί τηλεφωνικά: " + ", ".join(topics[c.title])
+        return c.topic
+    return c.description
 
 
-def _line(c: Candidate, text: str = "plain") -> str:
+def _line(c: Candidate, text: str = "plain", topics: dict | None = None) -> str:
     """Μια επιλογή για τον Validator: ο τίτλος και η περιγραφή της (_text)."""
-    about = _text(c, text)
+    about = _text(c, text, topics)
     return f"{c.title}: {about}" if about else c.title
 
 
@@ -203,7 +208,7 @@ class Validator:
                  threshold: float = 0.5, final: bool = True, lang: str = "en", prompts: dict | None = None,
                  switch_min: float | None = None, none_fallback: bool = False,
                  unsure: str = "strict", unsure_below: float = 0.9, unsure_options: int = 2,
-                 unsure_order: str = "bert", unsure_family: int = 0):
+                 unsure_order: str = "bert", unsure_family: int = 0, topics: dict | None = None):
         choice("validator.mode", mode, ("fits", "choose"))
         choice("validator.text", text, ("plain", "clean", "dept_topics"))
         choice("validator.hint_when", hint_when, ("always", "confident"))
@@ -231,6 +236,12 @@ class Validator:
         self.prompts = plain(prompts) if prompts is not None else prompts_of("validator")
         if lang not in self.prompts or "llm" not in self.prompts:
             raise ValueError(f"validator.prompts: χρειάζονται τα «{lang}» και «llm»")
+        # Θέματα τμημάτων γραμμένα με το χέρι (validator/topics=written· 19η μέτρηση). Κενό: τα αυτόματα.
+        topics = plain(topics) or {}
+        if not isinstance(topics, dict) or not all(
+                isinstance(v, list) and v and all(isinstance(t, str) and t.strip() for t in v) for v in topics.values()):
+            raise ValueError("validator.topics: για κάθε τμήμα μια λίστα με θέματα (configs/validator/topics/)")
+        self.topics = {str(k): [t.strip() for t in v] for k, v in topics.items()}
 
     @classmethod
     def from_settings(cls, s: Settings) -> Validator:
@@ -239,7 +250,8 @@ class Validator:
                    final_model=llm.OllamaModel(name=s.model("final"), url=s.url("final"), timeout=s.timeout),
                    mode=s.validator_mode, text=s.validator_text, hint=s.validator_hint,
                    threshold=s.threshold, final=s.final, lang=s.decision_lang, prompts=prompts_of("validator"),
-                   unsure_family=s.validator_unsure_family, hint_when=s.validator_hint_when)
+                   unsure_family=s.validator_unsure_family, hint_when=s.validator_hint_when,
+                   topics=topics_of(s.validator_topics))
 
     def params(self) -> dict:
         return {"model": self.model.params(),
@@ -248,7 +260,7 @@ class Validator:
                 "threshold": self.threshold, "final": self.final_on, "lang": self.lang, "prompts": self.prompts,
                 "switch_min": self.switch_min, "none_fallback": self.none_fallback,
                 "unsure": self.unsure, "unsure_below": self.unsure_below, "unsure_options": self.unsure_options,
-                "unsure_order": self.unsure_order, "unsure_family": self.unsure_family}
+                "unsure_order": self.unsure_order, "unsure_family": self.unsure_family, "topics": self.topics}
 
     def pool(self, cls: Classification) -> list:
         """Οι υποψήφιοι που κρίνει: του bot (fits), ή οι 5 πρώτες του BERT (choose).
@@ -277,7 +289,7 @@ class Validator:
                 p = self.prompts[self.lang]
                 if len(cands) == 1:
                     state = {"citizen_message": message, "service": cands[0].title,
-                             "description": _text(cands[0], self.text)}
+                             "description": _text(cands[0], self.text, self.topics)}
                     q = {"fits": {"type": "noul", "instructions": p["fit"]["question"],
                                   "criteria": dict(p["fit"]["criteria"])}}
                     ans, secs = model.decide(state, q)
@@ -287,7 +299,7 @@ class Validator:
                     prob, scores = p, [(cands[0], p)]
                 else:
                     keys = list(LETTERS[:len(cands)])
-                    criteria = {k: _line(c, self.text) for k, c in zip(keys, cands)}
+                    criteria = {k: _line(c, self.text, self.topics) for k, c in zip(keys, cands)}
                     criteria["none"] = p["pick"]["none_strict" if self.text == "clean" else "none"]
                     instructions = p["pick"]["question"]
                     # hint_when: confident → μόνο με σίγουρο BERT (15η μέτρηση)
@@ -305,7 +317,7 @@ class Validator:
                     p_none = probs.get("none", 0.0)
             else:
                 user = (f"Μήνυμα: {message}\nΥπηρεσίες:\n"
-                        + "\n".join(f"{i}. {_line(c, self.text)}" for i, c in enumerate(cands, 1)))
+                        + "\n".join(f"{i}. {_line(c, self.text, self.topics)}" for i, c in enumerate(cands, 1)))
                 out, secs = model.chat_json(self.prompts["llm"]["intent"], user, SCHEMA_INTENT)
                 n, ev = _numbered(out, len(cands))
                 # Οι λέξεις που επικαλείται πρέπει να υπάρχουν στο μήνυμα του πολίτη.

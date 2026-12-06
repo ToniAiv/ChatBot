@@ -22,6 +22,7 @@
     MA_VALIDATOR_MODE=fits | choose   ο Validator κρίνει τους υποψήφιους του bot, ή διαλέγει στις 5 πρώτες του BERT
     MA_GREEKLISH=raw | greek          Security και Validator βλέπουν τα greeklish όπως γράφτηκαν, ή σε ελληνικά
     MA_VALIDATOR_TEXT=plain | clean | dept_topics   περιγραφές των υπηρεσιών για τον Validator (Settings.validator_text)
+    MA_VALIDATOR_TOPICS=written | auto   θέματα τμημάτων γραμμένα με το χέρι, ή μόνο τα αυτόματα (Settings.validator_topics)
     MA_VALIDATOR_HINT=0 | 1           ο Validator μαθαίνει την πρώτη επιλογή του BERT και τη βεβαιότητά της
 """
 from __future__ import annotations
@@ -65,6 +66,15 @@ def prompts_of(agent: str, name: str = "default") -> dict:
     data = yaml.safe_load((ROOT / "configs" / agent / "prompts" / f"{name}.yaml").read_text(encoding="utf-8"))
     data.pop("defaults", None)
     return data
+
+
+def topics_of(name: str) -> dict:
+    """Τα θέματα τμημάτων του configs/validator/topics/<name>.yaml, για τον παλιό τρόπο χωρίς Hydra
+    (auto: κανένα, μένουν τα αυτόματα)."""
+    import yaml
+
+    from multiagent import ROOT
+    return yaml.safe_load((ROOT / "configs" / "validator" / "topics" / f"{name}.yaml").read_text(encoding="utf-8")) or {}
 
 
 def plain(value):
@@ -134,6 +144,11 @@ class Settings:
     #          στις 392 σωστές επιλογές 263 αντί για 238 και κόστος 0,186 αντί για 0,253,
     #          ίδια στις 150 και στο remove (17η μέτρηση)
     validator_text: str = "dept_topics"
+    # Θέματα τμημάτων από το configs/validator/topics/<όνομα>.yaml, όπου ο Validator δείχνει θέματα:
+    #   written  γραμμένα με το χέρι για το Ληξιαρχείο, το Δημοτολόγιο και το Μητρώο Αρρένων. Προεπιλογή από 6/12:
+    #            στις 30 νέες ερωτήσεις τους σωστές 21 αντί για 14, και ίδια απάντηση όπου δεν είναι υποψήφια (19η μέτρηση)
+    #   auto     μόνο τα αυτόματα, από τα intents κάθε τμήματος (ως τις 6/12)
+    validator_topics: str = "written"
     # Ο Validator μαθαίνει ποια επιλογή θεωρεί πρώτη η αναζήτηση (BERT) και με τι βεβαιότητα.
     # Προεπιλογή από 27/11: σε 150 νέες ερωτήσεις 106 σωστές έναντι 94, ίδια λάθη (8η μέτρηση).
     validator_hint: bool = True
@@ -169,7 +184,7 @@ def load(profile: str | None = None, **overrides) -> Settings:
     for name, key in (("MA_SCOPE", "scope"), ("MA_DECISION_LANG", "decision_lang"),
                       ("MA_EMERGENCY", "emergency"), ("MA_SPLIT_LANGS", "split_langs"),
                       ("MA_VALIDATOR_MODE", "validator_mode"), ("MA_GREEKLISH", "greeklish"),
-                      ("MA_VALIDATOR_TEXT", "validator_text")):
+                      ("MA_VALIDATOR_TEXT", "validator_text"), ("MA_VALIDATOR_TOPICS", "validator_topics")):
         if os.environ.get(name):
             setattr(s, key, os.environ[name].strip().lower())
     if os.environ.get("MA_VALIDATOR_HINT"):
@@ -185,7 +200,8 @@ def load(profile: str | None = None, **overrides) -> Settings:
                                ("MA_SPLIT_LANGS", "split_langs", ("el", "all")),
                                ("MA_VALIDATOR_MODE", "validator_mode", ("fits", "choose")),
                                ("MA_GREEKLISH", "greeklish", ("raw", "greek")),
-                               ("MA_VALIDATOR_TEXT", "validator_text", ("plain", "clean", "dept_topics"))):
+                               ("MA_VALIDATOR_TEXT", "validator_text", ("plain", "clean", "dept_topics")),
+                               ("MA_VALIDATOR_TOPICS", "validator_topics", ("written", "auto"))):
         if getattr(s, key) not in allowed:
             raise ValueError(f"{name}: «{getattr(s, key)}»· γίνεται {' ή '.join(allowed)}")
     return s

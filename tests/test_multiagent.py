@@ -521,11 +521,11 @@ class ValidatorText(unittest.TestCase):
     DEPT = Candidate("i2", 0.05, "phone", "Πολεοδομία", description="Τηλεφωνική επικοινωνία με το τμήμα «Πολεοδομία».",
                      topic="εξυπηρετεί τηλεφωνικά: παλαιοτητα 1955, θεωρηση γραμμων")
 
-    def asked(self, text: str, top: list) -> ScriptedModel:
+    def asked(self, text: str, top: list, topics: dict | None = None) -> ScriptedModel:
         model = ScriptedModel({"pick": {"choice": "a", "probabilities": {"a": 0.95}},
                                "fits": {"noul": 0.95}})
         cls = Classification("κείμενο", "el", confidence=0.9, confident=True, candidates=top[:1], top=top)
-        validator.Validator(model=model, final=False, text=text).judge("x", cls)
+        validator.Validator(model=model, final=False, text=text, topics=topics).judge("x", cls)
         return model
 
     def test_dept_topics_changes_only_the_departments(self):
@@ -551,6 +551,48 @@ class ValidatorText(unittest.TestCase):
         for name, text in (("tev1-en-choose-gr-hint", "plain"), ("tev1-en-clean-hint", "clean")):   # όπως μετρήθηκαν
             with self.subTest(experiment=name):
                 self.assertEqual(build.pipeline(name, overrides=NO_OLLAMA).validator.text, text)
+
+    def test_written_topics_change_only_the_listed_departments(self):
+        """validator/topics=written (19η μέτρηση): ένα τμήμα της λίστας γράφει τα θέματά της όπου δείχνονται θέματα
+        (dept_topics, clean). Τα άλλα τμήματα, οι σελίδες, το «καμία» και το plain μένουν ίδια."""
+        registry = Candidate("i3", 0.04, "phone", "Ληξιαρχείο",
+                             description="Τηλεφωνική επικοινωνία με το τμήμα «Ληξιαρχείο».",
+                             topic="εξυπηρετεί τηλεφωνικά: ληξιαρχειο")
+        written = {"Ληξιαρχείο": ["ραντεβού", "παλιά βιβλία"]}
+        top = [self.PAGE, self.DEPT, registry]
+        for text in ("dept_topics", "clean"):
+            with self.subTest(text=text):
+                auto = self.asked(text, top).seen["pick"]["criteria"]
+                mine = self.asked(text, top, written).seen["pick"]["criteria"]
+                self.assertEqual(auto["c"], "Ληξιαρχείο: εξυπηρετεί τηλεφωνικά: ληξιαρχειο")
+                self.assertEqual(mine["c"], "Ληξιαρχείο: εξυπηρετεί τηλεφωνικά: ραντεβού, παλιά βιβλία")
+                self.assertEqual({k: v for k, v in mine.items() if k != "c"}, {k: v for k, v in auto.items() if k != "c"})
+        plain = self.asked("plain", top, written).seen["pick"]["criteria"]
+        self.assertEqual(plain["c"], "Ληξιαρχείο: Τηλεφωνική επικοινωνία με το τμήμα «Ληξιαρχείο».")
+        self.assertEqual(self.asked("dept_topics", [registry], written).state["description"],     # μία μόνο επιλογή
+                         "εξυπηρετεί τηλεφωνικά: ραντεβού, παλιά βιβλία")
+
+    def test_topics_settings(self):
+        import csv
+        agent = build.pipeline(overrides=NO_OLLAMA).validator          # written, προεπιλογή από 6/12
+        with open(ROOT / "mappings" / "departments.csv", encoding="utf-8") as f:
+            names = {r["name"] for r in csv.DictReader(f)}
+        self.assertEqual(set(agent.topics), {"Ληξιαρχείο", "Δημοτολόγιο", "Μητρώο Αρρένων"})
+        self.assertLessEqual(set(agent.topics), names)                 # ίδια ονόματα με το departments.csv
+        self.assertTrue(all(len(v) == 6 for v in agent.topics.values()))
+        self.assertEqual(agent.params()["topics"], agent.topics)
+        self.assertEqual(build.pipeline(overrides=NO_OLLAMA + ["validator/topics=auto"]).validator.topics, {})
+        for name in ("tev1-en-clean", "tev1-en-clean-hint"):           # μετρήθηκαν με τα αυτόματα θέματα
+            with self.subTest(experiment=name):
+                self.assertEqual(build.pipeline(name, overrides=NO_OLLAMA).validator.topics, {})
+        self.assertEqual(config.load().validator_topics, "written")    # ο παλιός τρόπος, με την ίδια προεπιλογή
+        with mock.patch.dict("os.environ", {"MA_VALIDATOR_TOPICS": "auto"}):
+            self.assertEqual(validator.Validator.from_settings(config.load()).topics, {})
+        with mock.patch.dict("os.environ", {"MA_VALIDATOR_TOPICS": "some"}), self.assertRaises(ValueError):
+            config.load()
+        for bad in ({"Ληξιαρχείο": "ραντεβού"}, {"Ληξιαρχείο": []}, {"Ληξιαρχείο": [" "]}):
+            with self.subTest(topics=bad), self.assertRaises(ValueError):
+                validator.Validator(model=ScriptedModel({}), final=False, topics=bad)
 
 
 class ValidatorUnsure(unittest.TestCase):
