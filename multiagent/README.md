@@ -302,6 +302,12 @@ venv/bin/python -m unittest discover -s tests -v
 που αποτυγχάνει ή απαντά κάτι που δεν διαβάζεται), με τα κομμάτια «δοσμένα». Τρέχουν σε λίγα δευτερόλεπτα. Δεν
 μετρούν πόσο καλά απαντούν τα μοντέλα· αυτό το κάνουν τα σετ ερωτήσεων.
 
+| Αρχείο | Τι ελέγχει |
+|---|---|
+| `tests/test_validator.py` | τον Validator (μόνο αυτόν: `venv/bin/python tests/test_validator.py -v`) |
+| `tests/test_multiagent.py` | όλα τα άλλα: ρυθμίσεις, δρόμοι του pipeline, prompts, tune, στατιστικά, σετ της ομάδας |
+| `tests/support.py` | δεν είναι έλεγχοι· τα κοινά βοηθητικά (`NO_OLLAMA`, `run`, «δοσμένα» μοντέλα `ScriptedModel`/`ScriptedLLM`) |
+
 ## Τι δεν έχει γίνει ακόμα
 
 - Δεν έχει συνδεθεί με το παράθυρο ή το web demo.
