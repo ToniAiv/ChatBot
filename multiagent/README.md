@@ -64,8 +64,8 @@ configs/
   classifier/              το BERT του bot: bert · fixed (intent που δίνουμε εμείς)
   validator/               Validator: default · off (χωρίς) · fixed (απάντηση που δίνουμε εμείς)
   validator/prompts/       τα prompts του Validator
-  validator/topics/        θέματα τμημάτων: written (γραμμένα με το χέρι για 3 τμήματα) · auto (μόνο τα αυτόματα)
-                           · written_pol (το written και η Πολεοδομία· υποψήφια από 7/12)
+  validator/topics/        θέματα τμημάτων: written_pol (το written και η Πολεοδομία· προεπιλογή από 8/12)
+                           · written (γραμμένα με το χέρι για 3 τμήματα) · auto (μόνο τα αυτόματα)
   pipeline/default.yaml    η σειρά των βημάτων
   experiment/              μία ρύθμιση ανά μέτρηση (tev1 … tev1-en-clean-hint)
   sweep/                   σαρώσεις: ποιες ρυθμίσεις και ποιες τιμές τρέχουν αυτόματα
@@ -91,7 +91,7 @@ configs/
 | `validator.mode` | `MA_VALIDATOR_MODE` | `choose` (προεπιλογή): διαλέγει στις 5 πρώτες του BERT· `fits`: κρίνει μόνο τους υποψήφιους του bot |
 | `pipeline.greeklish` | `MA_GREEKLISH` | `greek` (προεπιλογή): Security και Validator βλέπουν τα greeklish σε ελληνικά· `raw`: όπως γράφτηκαν |
 | `validator.text` | `MA_VALIDATOR_TEXT` | `dept_topics` (προεπιλογή από 4/12): όπως το `plain`, αλλά τα τμήματα με τα θέματα που εξυπηρετούν (17η μέτρηση)· `plain`: τίτλος και αρχή της περιγραφής, όπως ως τις 4/12· `clean`: χωρίς τυποποιημένες φράσεις, θέματα για τα τμήματα |
-| `validator/topics` | `MA_VALIDATOR_TOPICS` | `written` (προεπιλογή από 6/12): το Ληξιαρχείο, το Δημοτολόγιο και το Μητρώο Αρρένων γράφουν τα θέματα του `configs/validator/topics/written.yaml`, όπου ο Validator δείχνει θέματα τμημάτων (`text: dept_topics` ή `clean`· 19η μέτρηση)· `auto`: μόνο τα αυτόματα θέματα, από τα intents κάθε τμήματος, όπως ως τις 6/12· `written_pol`: το `written` και επιπλέον 6 θέματα για την Πολεοδομία (υποψήφια από 7/12, όχι προεπιλογή) |
+| `validator/topics` | `MA_VALIDATOR_TOPICS` | `written_pol` (προεπιλογή από 8/12): το Ληξιαρχείο, το Δημοτολόγιο, το Μητρώο Αρρένων και η Πολεοδομία γράφουν τα θέματα του `configs/validator/topics/written_pol.yaml`, όπου ο Validator δείχνει θέματα τμημάτων (`text: dept_topics` ή `clean`· 20ή μέτρηση)· `written`: τα ίδια χωρίς την Πολεοδομία, όπως από 6/12 ως 8/12 (19η μέτρηση)· `auto`: μόνο τα αυτόματα θέματα, από τα intents κάθε τμήματος, όπως ως τις 6/12 |
 | `validator.hint` | `MA_VALIDATOR_HINT` | `true` (προεπιλογή από 27/11): ο Validator μαθαίνει την πρώτη επιλογή του BERT και τη βεβαιότητά της |
 | `validator.hint_when` | — | `confident` (προεπιλογή από 2/12): το hint μόνο όταν το BERT είναι σίγουρο (15η και 16η μέτρηση)· `always`: σε κάθε ερώτηση, όπως ως τις 2/12 |
 | `validator.threshold` | — | πιθανότητα από την οποία ο Validator εγκρίνει (0,5). Οι αριθμοί του Validator ελέγχονται όταν φτιάχνεται (`threshold`, `unsure_below`, `switch_min`: 0 έως 1· `unsure_options`, `unsure_family`: 0 και πάνω), και μια τιμή εκτός ορίων σταματά την εκτέλεση |
@@ -109,6 +109,7 @@ configs/
 - Το `validator.hint_when=confident` (hint μόνο όταν το BERT είναι σίγουρο) πέρασε τον κανόνα απόφασης στις 2/12 (15η μέτρηση): ίδιες σωστές στις 150, και «καμία» σε 86 αντί για 72 από τις 115 όταν λείπει η σωστή. Έγινε προεπιλογή στις 2/12. Επιβεβαιώθηκε και στις 392 που έχουμε δει (16η μέτρηση, 4/12): κόστος 0,253 αντί για 0,263, χωρίς ευθείες λάθος. Η προηγούμενη συμπεριφορά: `validator.hint_when=always`.
 - Το `validator.text=dept_topics` (τα τμήματα γράφουν τι εξυπηρετούν) πέρασε τον κανόνα απόφασης στις 4/12 (17η μέτρηση): στις 392 που έχουμε δει 263 σωστές επιλογές αντί για 238 και κόστος 0,186 αντί για 0,253· στις 150 και στο `remove` ίδια αποτελέσματα. Έγινε προεπιλογή στις 4/12. Η προηγούμενη συμπεριφορά: `validator.text=plain`.
 - Τα γραμμένα θέματα για 3 τμήματα (`validator/topics=written`) πέρασαν τον κανόνα απόφασης στις 6/12 (19η μέτρηση): σε 30 νέες ερωτήσεις για το Ληξιαρχείο, το Δημοτολόγιο και το Μητρώο Αρρένων σωστές 21 αντί για 14 (8 / 1, p = 0,039), και ίδια απάντηση σε 576 από τις 576 ερωτήσεις όπου κανένα από τα 3 δεν είναι υποψήφιο. Έγινε προεπιλογή στις 6/12. Η προηγούμενη συμπεριφορά: `validator/topics=auto`. Τα `tev1-en-clean` και `tev1-en-clean-hint` κρατούν το `auto`, όπως μετρήθηκαν.
+- Τα γραμμένα θέματα για την Πολεοδομία (`validator/topics=written_pol`) πέρασαν τον κανόνα απόφασης στις 8/12 (20ή μέτρηση): σε 30 νέες ερωτήσεις της Πολεοδομίας σωστές 24 αντί για 17 (7 / 0, p = 0,016), μία αβέβαιη επιλογή της Πολεοδομίας σε 34 ερωτήσεις άλλων υπηρεσιών, και ίδια απάντηση σε 643 από τις 643 ερωτήσεις όπου δεν είναι υποψήφια. Έγινε προεπιλογή στις 8/12. Η προηγούμενη συμπεριφορά: `validator/topics=written`.
 
 ### «Αβέβαιη» απάντηση του Validator (για όσους φτιάχνουν το pipeline και τον Speaker)
 
@@ -170,8 +171,8 @@ venv/bin/python -m multiagent.component component=welcome 'once="…"'      # χ
 | `configs/security/prompts/default.yaml` | η ερώτηση και τα κριτήρια κάθε ετικέτας (el, en) για το decision model· το system prompt για LLM, με τα κριτήρια στο `{criteria}` |
 | `configs/welcome/prompts/default.yaml` | τα system prompts για τον χωρισμό σε αιτήματα (`split`) και την αναδιατύπωση (`reform`) |
 | `configs/validator/prompts/default.yaml` | οι ερωτήσεις μετά το BERT (`fit`, `pick`, με τη βεβαιότητα του BERT στο `{conf}`) και του τελικού ελέγχου (`answers`)· τα system prompts για LLM |
-| `configs/validator/topics/written.yaml` | 6 θέματα για το Ληξιαρχείο, το Δημοτολόγιο και το Μητρώο Αρρένων, που ο Validator βλέπει αντί για τα αυτόματα (`validator/topics`) |
-| `configs/validator/topics/written_pol.yaml` | το `written.yaml` αυτούσιο και 6 θέματα για την Πολεοδομία (`validator/topics=written_pol`· υποψήφια από 7/12, όχι προεπιλογή) |
+| `configs/validator/topics/written_pol.yaml` | τα θέματα που ο Validator βλέπει αντί για τα αυτόματα (`validator/topics`· προεπιλογή από 8/12): το `written.yaml` αυτούσιο και 6 θέματα για την Πολεοδομία |
+| `configs/validator/topics/written.yaml` | 6 θέματα για το Ληξιαρχείο, το Δημοτολόγιο και το Μητρώο Αρρένων (`validator/topics=written`· προεπιλογή από 6/12 ως 8/12) |
 
 Μια νέα εκδοχή γράφει μόνο ό,τι αλλάζει. Για παράδειγμα, το `configs/security/prompts/v2.yaml`:
 

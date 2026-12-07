@@ -146,10 +146,10 @@ class ValidatorText(unittest.TestCase):
 
     def test_topics_settings(self):
         import csv
-        agent = build.pipeline(overrides=NO_OLLAMA).validator          # written, προεπιλογή από 6/12
+        agent = build.pipeline(overrides=NO_OLLAMA).validator          # written_pol, προεπιλογή από 8/12
         with open(ROOT / "mappings" / "departments.csv", encoding="utf-8") as f:
             names = {r["name"] for r in csv.DictReader(f)}
-        self.assertEqual(set(agent.topics), {"Ληξιαρχείο", "Δημοτολόγιο", "Μητρώο Αρρένων"})
+        self.assertEqual(set(agent.topics), {"Ληξιαρχείο", "Δημοτολόγιο", "Μητρώο Αρρένων", "Πολεοδομία"})
         self.assertLessEqual(set(agent.topics), names)                 # ίδια ονόματα με το departments.csv
         self.assertTrue(all(len(v) == 6 for v in agent.topics.values()))
         self.assertEqual(agent.params()["topics"], agent.topics)
@@ -157,7 +157,7 @@ class ValidatorText(unittest.TestCase):
         for name in ("tev1-en-clean", "tev1-en-clean-hint"):           # μετρήθηκαν με τα αυτόματα θέματα
             with self.subTest(experiment=name):
                 self.assertEqual(build.pipeline(name, overrides=NO_OLLAMA).validator.topics, {})
-        self.assertEqual(config.load().validator_topics, "written")    # ο παλιός τρόπος, με την ίδια προεπιλογή
+        self.assertEqual(config.load().validator_topics, "written_pol")    # ο παλιός τρόπος, με την ίδια προεπιλογή
         with mock.patch.dict("os.environ", {"MA_VALIDATOR_TOPICS": "auto"}):
             self.assertEqual(validator.Validator.from_settings(config.load()).topics, {})
         with mock.patch.dict("os.environ", {"MA_VALIDATOR_TOPICS": "some"}), self.assertRaises(ValueError):
@@ -167,19 +167,21 @@ class ValidatorText(unittest.TestCase):
                 validator.Validator(model=ScriptedModel({}), final=False, topics=bad)
 
     def test_written_pol_adds_only_poleodomia(self):
-        """validator/topics=written_pol (υποψήφια από 7/12, όχι προεπιλογή): τα θέματα του written για τα 3 τμήματα
-        αυτούσια, και επιπλέον 6 της Πολεοδομίας. Έτσι μια σύγκριση written–written_pol αλλάζει μόνο την Πολεοδομία."""
+        """validator/topics=written_pol (προεπιλογή από 8/12· 20ή μέτρηση): τα θέματα του written για τα 3 τμήματα
+        αυτούσια, και επιπλέον 6 της Πολεοδομίας. Έτσι η επιστροφή στο written αλλάζει μόνο την Πολεοδομία."""
         import csv
-        written = build.pipeline(overrides=NO_OLLAMA).validator.topics
-        pol = build.pipeline(overrides=NO_OLLAMA + ["validator/topics=written_pol"]).validator.topics
-        self.assertNotIn("Πολεοδομία", written)                        # η προεπιλογή μένει written
+        pol = build.pipeline(overrides=NO_OLLAMA).validator.topics                     # η προεπιλογή
+        self.assertEqual(build.pipeline(overrides=NO_OLLAMA + ["validator/topics=written_pol"]).validator.topics, pol)
+        written = build.pipeline(overrides=NO_OLLAMA + ["validator/topics=written"]).validator.topics   # η επιστροφή
+        self.assertNotIn("Πολεοδομία", written)
         self.assertEqual({k: v for k, v in pol.items() if k != "Πολεοδομία"}, written)
         self.assertEqual(len(pol["Πολεοδομία"]), 6)
         with open(ROOT / "mappings" / "departments.csv", encoding="utf-8") as f:
             self.assertLessEqual(set(pol), {r["name"] for r in csv.DictReader(f)})   # ίδια ονόματα με το departments.csv
         self.assertEqual(config.topics_of("written_pol"), pol)        # ο παλιός τρόπος διαβάζει το ίδιο αρχείο
-        with mock.patch.dict("os.environ", {"MA_VALIDATOR_TOPICS": "written_pol"}):
-            self.assertEqual(validator.Validator.from_settings(config.load()).topics, pol)
+        self.assertEqual(validator.Validator.from_settings(config.load()).topics, pol)
+        with mock.patch.dict("os.environ", {"MA_VALIDATOR_TOPICS": "written"}):
+            self.assertEqual(validator.Validator.from_settings(config.load()).topics, written)
 
 
 class ValidatorUnsure(unittest.TestCase):
