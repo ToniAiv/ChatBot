@@ -65,6 +65,7 @@ configs/
   validator/               Validator: default · off (χωρίς) · fixed (απάντηση που δίνουμε εμείς)
   validator/prompts/       τα prompts του Validator
   validator/topics/        θέματα τμημάτων: written (γραμμένα με το χέρι για 3 τμήματα) · auto (μόνο τα αυτόματα)
+                           · written_pol (το written και η Πολεοδομία· υποψήφια από 7/12)
   pipeline/default.yaml    η σειρά των βημάτων
   experiment/              μία ρύθμιση ανά μέτρηση (tev1 … tev1-en-clean-hint)
   sweep/                   σαρώσεις: ποιες ρυθμίσεις και ποιες τιμές τρέχουν αυτόματα
@@ -90,7 +91,7 @@ configs/
 | `validator.mode` | `MA_VALIDATOR_MODE` | `choose` (προεπιλογή): διαλέγει στις 5 πρώτες του BERT· `fits`: κρίνει μόνο τους υποψήφιους του bot |
 | `pipeline.greeklish` | `MA_GREEKLISH` | `greek` (προεπιλογή): Security και Validator βλέπουν τα greeklish σε ελληνικά· `raw`: όπως γράφτηκαν |
 | `validator.text` | `MA_VALIDATOR_TEXT` | `dept_topics` (προεπιλογή από 4/12): όπως το `plain`, αλλά τα τμήματα με τα θέματα που εξυπηρετούν (17η μέτρηση)· `plain`: τίτλος και αρχή της περιγραφής, όπως ως τις 4/12· `clean`: χωρίς τυποποιημένες φράσεις, θέματα για τα τμήματα |
-| `validator/topics` | `MA_VALIDATOR_TOPICS` | `written` (προεπιλογή από 6/12): το Ληξιαρχείο, το Δημοτολόγιο και το Μητρώο Αρρένων γράφουν τα θέματα του `configs/validator/topics/written.yaml`, όπου ο Validator δείχνει θέματα τμημάτων (`text: dept_topics` ή `clean`· 19η μέτρηση)· `auto`: μόνο τα αυτόματα θέματα, από τα intents κάθε τμήματος, όπως ως τις 6/12 |
+| `validator/topics` | `MA_VALIDATOR_TOPICS` | `written` (προεπιλογή από 6/12): το Ληξιαρχείο, το Δημοτολόγιο και το Μητρώο Αρρένων γράφουν τα θέματα του `configs/validator/topics/written.yaml`, όπου ο Validator δείχνει θέματα τμημάτων (`text: dept_topics` ή `clean`· 19η μέτρηση)· `auto`: μόνο τα αυτόματα θέματα, από τα intents κάθε τμήματος, όπως ως τις 6/12· `written_pol`: το `written` και επιπλέον 6 θέματα για την Πολεοδομία (υποψήφια από 7/12, όχι προεπιλογή) |
 | `validator.hint` | `MA_VALIDATOR_HINT` | `true` (προεπιλογή από 27/11): ο Validator μαθαίνει την πρώτη επιλογή του BERT και τη βεβαιότητά της |
 | `validator.hint_when` | — | `confident` (προεπιλογή από 2/12): το hint μόνο όταν το BERT είναι σίγουρο (15η και 16η μέτρηση)· `always`: σε κάθε ερώτηση, όπως ως τις 2/12 |
 | `validator.threshold` | — | πιθανότητα από την οποία ο Validator εγκρίνει (0,5). Οι αριθμοί του Validator ελέγχονται όταν φτιάχνεται (`threshold`, `unsure_below`, `switch_min`: 0 έως 1· `unsure_options`, `unsure_family`: 0 και πάνω), και μια τιμή εκτός ορίων σταματά την εκτέλεση |
@@ -170,6 +171,7 @@ venv/bin/python -m multiagent.component component=welcome 'once="…"'      # χ
 | `configs/welcome/prompts/default.yaml` | τα system prompts για τον χωρισμό σε αιτήματα (`split`) και την αναδιατύπωση (`reform`) |
 | `configs/validator/prompts/default.yaml` | οι ερωτήσεις μετά το BERT (`fit`, `pick`, με τη βεβαιότητα του BERT στο `{conf}`) και του τελικού ελέγχου (`answers`)· τα system prompts για LLM |
 | `configs/validator/topics/written.yaml` | 6 θέματα για το Ληξιαρχείο, το Δημοτολόγιο και το Μητρώο Αρρένων, που ο Validator βλέπει αντί για τα αυτόματα (`validator/topics`) |
+| `configs/validator/topics/written_pol.yaml` | το `written.yaml` αυτούσιο και 6 θέματα για την Πολεοδομία (`validator/topics=written_pol`· υποψήφια από 7/12, όχι προεπιλογή) |
 
 Μια νέα εκδοχή γράφει μόνο ό,τι αλλάζει. Για παράδειγμα, το `configs/security/prompts/v2.yaml`:
 

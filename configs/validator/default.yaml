@@ -4,6 +4,7 @@ defaults:
   - prompts: default  # οι ερωτήσεις του (configs/validator/prompts/) · άλλη εκδοχή: validator/prompts=<όνομα>
   - topics: written   # θέματα τμημάτων (configs/validator/topics/) · written: γραμμένα με το χέρι για 3 τμήματα (προεπιλογή από 6/12· 19η μέτρηση)
                       # auto: μόνο τα αυτόματα, από τα intents τους (ως τις 6/12· validator/topics=auto)
+                      # written_pol: το written και η Πολεοδομία (υποψήφια από 7/12, όχι προεπιλογή· validator/topics=written_pol)
   - _self_
 
 _target_: multiagent.validator.Validator

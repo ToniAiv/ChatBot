@@ -22,7 +22,8 @@
     MA_VALIDATOR_MODE=fits | choose   ο Validator κρίνει τους υποψήφιους του bot, ή διαλέγει στις 5 πρώτες του BERT
     MA_GREEKLISH=raw | greek          Security και Validator βλέπουν τα greeklish όπως γράφτηκαν, ή σε ελληνικά
     MA_VALIDATOR_TEXT=plain | clean | dept_topics   περιγραφές των υπηρεσιών για τον Validator (Settings.validator_text)
-    MA_VALIDATOR_TOPICS=written | auto   θέματα τμημάτων γραμμένα με το χέρι, ή μόνο τα αυτόματα (Settings.validator_topics)
+    MA_VALIDATOR_TOPICS=written | written_pol | auto   θέματα τμημάτων γραμμένα με το χέρι (written_pol: και της
+                                      Πολεοδομίας), ή μόνο τα αυτόματα (Settings.validator_topics)
     MA_VALIDATOR_HINT=0 | 1           ο Validator μαθαίνει την πρώτη επιλογή του BERT και τη βεβαιότητά της
 """
 from __future__ import annotations
@@ -147,6 +148,8 @@ class Settings:
     # Θέματα τμημάτων από το configs/validator/topics/<όνομα>.yaml, όπου ο Validator δείχνει θέματα:
     #   written  γραμμένα με το χέρι για το Ληξιαρχείο, το Δημοτολόγιο και το Μητρώο Αρρένων. Προεπιλογή από 6/12:
     #            στις 30 νέες ερωτήσεις τους σωστές 21 αντί για 14, και ίδια απάντηση όπου δεν είναι υποψήφια (19η μέτρηση)
+    #   written_pol  το written και επιπλέον η Πολεοδομία. Υποψήφια από 7/12, όχι προεπιλογή: στον πιλότο, στις 79
+    #            ερωτήσεις με την Πολεοδομία υποψήφια, 72 σωστές αντί για 64 (ερωτήσεις που είχαμε δει)
     #   auto     μόνο τα αυτόματα, από τα intents κάθε τμήματος (ως τις 6/12)
     validator_topics: str = "written"
     # Ο Validator μαθαίνει ποια επιλογή θεωρεί πρώτη η αναζήτηση (BERT) και με τι βεβαιότητα.
@@ -201,7 +204,7 @@ def load(profile: str | None = None, **overrides) -> Settings:
                                ("MA_VALIDATOR_MODE", "validator_mode", ("fits", "choose")),
                                ("MA_GREEKLISH", "greeklish", ("raw", "greek")),
                                ("MA_VALIDATOR_TEXT", "validator_text", ("plain", "clean", "dept_topics")),
-                               ("MA_VALIDATOR_TOPICS", "validator_topics", ("written", "auto"))):
+                               ("MA_VALIDATOR_TOPICS", "validator_topics", ("written", "written_pol", "auto"))):
         if getattr(s, key) not in allowed:
             raise ValueError(f"{name}: «{getattr(s, key)}»· γίνεται {' ή '.join(allowed)}")
     return s

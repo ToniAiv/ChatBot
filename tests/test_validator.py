@@ -166,6 +166,21 @@ class ValidatorText(unittest.TestCase):
             with self.subTest(topics=bad), self.assertRaises(ValueError):
                 validator.Validator(model=ScriptedModel({}), final=False, topics=bad)
 
+    def test_written_pol_adds_only_poleodomia(self):
+        """validator/topics=written_pol (υποψήφια από 7/12, όχι προεπιλογή): τα θέματα του written για τα 3 τμήματα
+        αυτούσια, και επιπλέον 6 της Πολεοδομίας. Έτσι μια σύγκριση written–written_pol αλλάζει μόνο την Πολεοδομία."""
+        import csv
+        written = build.pipeline(overrides=NO_OLLAMA).validator.topics
+        pol = build.pipeline(overrides=NO_OLLAMA + ["validator/topics=written_pol"]).validator.topics
+        self.assertNotIn("Πολεοδομία", written)                        # η προεπιλογή μένει written
+        self.assertEqual({k: v for k, v in pol.items() if k != "Πολεοδομία"}, written)
+        self.assertEqual(len(pol["Πολεοδομία"]), 6)
+        with open(ROOT / "mappings" / "departments.csv", encoding="utf-8") as f:
+            self.assertLessEqual(set(pol), {r["name"] for r in csv.DictReader(f)})   # ίδια ονόματα με το departments.csv
+        self.assertEqual(config.topics_of("written_pol"), pol)        # ο παλιός τρόπος διαβάζει το ίδιο αρχείο
+        with mock.patch.dict("os.environ", {"MA_VALIDATOR_TOPICS": "written_pol"}):
+            self.assertEqual(validator.Validator.from_settings(config.load()).topics, pol)
+
 
 class ValidatorUnsure(unittest.TestCase):
     """«Αβέβαιη» απάντηση (judge, validator.unsure: strict · trust_bert · off). Το check_intent δεν αλλάζει."""
