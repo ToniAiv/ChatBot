@@ -1,0 +1,15 @@
+# @package _global_
+# Δίχτυ ασφαλείας για τα επείγοντα: κανόνες στον κώδικα μετά το μοντέλο (security.emergency_rules),
+# με τα prompts default και claude_v2. Σετ ανάπτυξης: το σετ ασφαλείας (52), οι οριακές
+# περιπτώσεις (58) και τα επείγοντα με τις παγίδες τους (40). 4 εκτελέσεις.
+#   venv/bin/python -m multiagent.tune -m +sweep=security_emergency_claude
+#   venv/bin/python -m multiagent.tune tune.agent=security tune.report=true tune.out=tune_security_emergency.csv
+hydra:
+  sweeper:
+    params:
+      security/prompts: default,claude_v2
+      security.emergency_rules: false,true
+tune:
+  agent: security
+  sets: [security, security/claude_edge_dev, security/claude_emerg_dev]
+  out: tune_security_emergency.csv

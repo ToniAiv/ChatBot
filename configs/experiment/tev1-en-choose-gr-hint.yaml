@@ -3,6 +3,8 @@
 # επιλογή του BERT σε κάθε ερώτηση (7η και 8η μέτρηση). Από 2/12 η προεπιλογή το κάνει μόνο με σίγουρο
 # BERT (validator.hint_when: confident, 15η μέτρηση).
 # Γράφει όλους τους διακόπτες που μετρήσαμε, ώστε να μένει ίδια κι αν αλλάξουν οι προεπιλογές.
+defaults:
+  - override /security/prompts: default   # τα prompts του Security όπως μετρήθηκε (προεπιλογή ως τις 9/12)
 decision_lang: en
 security:
   scope: after

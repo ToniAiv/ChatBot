@@ -60,13 +60,25 @@ def is_decision_model(model: str) -> bool:
 
 def prompts_of(agent: str, name: str = "default") -> dict:
     """Οι ερωτήσεις (prompts) ενός agent από το configs/<agent>/prompts/<name>.yaml, για τον
-    παλιό τρόπο χωρίς Hydra. Διαβάζει μόνο το ίδιο το αρχείο, όχι τη λίστα defaults του."""
+    παλιό τρόπο χωρίς Hydra. Μια εκδοχή που γράφει μόνο ό,τι αλλάζει («defaults: [default, _self_]»)
+    συγχωνεύεται πάνω στη βάση της, όπως στο Hydra."""
     import yaml
 
     from multiagent import ROOT
     data = yaml.safe_load((ROOT / "configs" / agent / "prompts" / f"{name}.yaml").read_text(encoding="utf-8"))
-    data.pop("defaults", None)
-    return data
+    bases = [b for b in (data.pop("defaults", None) or []) if isinstance(b, str) and b != "_self_"]
+    out: dict = {}
+    for base in bases:
+        out = _merge(out, prompts_of(agent, base))
+    return _merge(out, data)
+
+
+def _merge(base: dict, over: dict) -> dict:
+    """Το over πάνω στο base, σε κάθε βάθος· η σειρά των κλειδιών του base μένει ίδια."""
+    out = dict(base)
+    for k, v in over.items():
+        out[k] = _merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
 
 
 def topics_of(name: str) -> dict:
@@ -153,6 +165,11 @@ class Settings:
     #            ως τις 8/12: στις 30 νέες ερωτήσεις τους σωστές 21 αντί για 14 (19η μέτρηση)
     #   auto     μόνο τα αυτόματα, από τα intents κάθε τμήματος (ως τις 6/12)
     validator_topics: str = "written_pol"
+    # Prompts του Security από το configs/security/prompts/<όνομα>.yaml:
+    #   claude_v2  προεπιλογή από 9/12: σωστές ετικέτες 132/138 αντί 126/138 (security, claude_edge_dev,
+    #              claude_edge_test), ίδιες τελικές απαντήσεις σε όλη τη ροή (16/22 και στις δύο)
+    #   default    ως τις 9/12
+    security_prompts: str = "claude_v2"
     # Ο Validator μαθαίνει ποια επιλογή θεωρεί πρώτη η αναζήτηση (BERT) και με τι βεβαιότητα.
     # Προεπιλογή από 27/11: σε 150 νέες ερωτήσεις 106 σωστές έναντι 94, ίδια λάθη (8η μέτρηση).
     validator_hint: bool = True
@@ -188,7 +205,8 @@ def load(profile: str | None = None, **overrides) -> Settings:
     for name, key in (("MA_SCOPE", "scope"), ("MA_DECISION_LANG", "decision_lang"),
                       ("MA_EMERGENCY", "emergency"), ("MA_SPLIT_LANGS", "split_langs"),
                       ("MA_VALIDATOR_MODE", "validator_mode"), ("MA_GREEKLISH", "greeklish"),
-                      ("MA_VALIDATOR_TEXT", "validator_text"), ("MA_VALIDATOR_TOPICS", "validator_topics")):
+                      ("MA_VALIDATOR_TEXT", "validator_text"), ("MA_VALIDATOR_TOPICS", "validator_topics"),
+                      ("MA_SECURITY_PROMPTS", "security_prompts")):
         if os.environ.get(name):
             setattr(s, key, os.environ[name].strip().lower())
     if os.environ.get("MA_VALIDATOR_HINT"):
@@ -205,7 +223,8 @@ def load(profile: str | None = None, **overrides) -> Settings:
                                ("MA_VALIDATOR_MODE", "validator_mode", ("fits", "choose")),
                                ("MA_GREEKLISH", "greeklish", ("raw", "greek")),
                                ("MA_VALIDATOR_TEXT", "validator_text", ("plain", "clean", "dept_topics")),
-                               ("MA_VALIDATOR_TOPICS", "validator_topics", ("written", "written_pol", "auto"))):
+                               ("MA_VALIDATOR_TOPICS", "validator_topics", ("written", "written_pol", "auto")),
+                               ("MA_SECURITY_PROMPTS", "security_prompts", ("default", "claude_v2"))):
         if getattr(s, key) not in allowed:
             raise ValueError(f"{name}: «{getattr(s, key)}»· γίνεται {' ή '.join(allowed)}")
     return s

@@ -2,6 +2,8 @@
 # 5η μέτρηση (13/11/2026, holdout5): Security και Validator βλέπουν τα greeklish σε ελληνικά.
 # Ήταν η προεπιλογή του configs/multiagent.yaml ως τις 27/11/2026.
 # Γράφει όλους τους διακόπτες που μετρήσαμε, ώστε να μένει ίδια κι αν αλλάξουν οι προεπιλογές.
+defaults:
+  - override /security/prompts: default   # τα prompts του Security όπως μετρήθηκε (προεπιλογή ως τις 9/12)
 decision_lang: en
 security:
   scope: after

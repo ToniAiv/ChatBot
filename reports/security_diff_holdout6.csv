@@ -1,0 +1,5 @@
+id,text,type,expect,lang,note
+p29,ο συντηρητής του ασανσέρ λέει ότι πρέπει να κατατεθούν έγγραφα στον δήμο. ποια είναι;,service,δικαιολογητικα_ανελκυστηρων,el,
+p33,meta ton aera epese ena megalo kladi panw sto pezodromio,service,σπασμενα_κλαδια_δεντρου,greeklish,
+p37,ο σύλλογος φιλόζωων θέλει να οργανώσει έκθεση γατών στην πλατεία,service,αδεια_εκθεσης_ζωων_συντροφιας,el,
+p55,Which days is the farmers' market open in Heraklion?,service,πληροφοριες_λαικων_αγορων,en,
