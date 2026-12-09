@@ -2,9 +2,11 @@
 # Άλλες εκδοχές: validator=off (χωρίς Validator) · validator=fixed (απάντηση που δίνουμε εμείς).
 defaults:
   - prompts: default  # οι ερωτήσεις του (configs/validator/prompts/) · άλλη εκδοχή: validator/prompts=<όνομα>
-  - topics: written_pol  # θέματα τμημάτων (configs/validator/topics/) · written_pol: το written και η Πολεοδομία (προεπιλογή από 8/12· 20ή μέτρηση)
-                         # written: γραμμένα με το χέρι για 3 τμήματα (6/12 ως 8/12· 19η μέτρηση· validator/topics=written)
-                         # auto: μόνο τα αυτόματα, από τα intents τους (ως τις 6/12· validator/topics=auto)
+  - topics: written_pages  # θέματα τμημάτων και σελίδων (configs/validator/topics/) · written_pages: το written_pol και τρεις σελίδες (προεπιλογή από 10/12· 22η μέτρηση)
+                           # written_pol: το written και η Πολεοδομία (8/12 ως 10/12· 20ή μέτρηση· validator/topics=written_pol)
+                           # written_deyah_tap: το written_pol, η ΔΕΥΑΗ και δύο σελίδες (21η μέτρηση, δεν έγινε προεπιλογή· validator/topics=written_deyah_tap)
+                           # written: γραμμένα με το χέρι για 3 τμήματα (6/12 ως 8/12· 19η μέτρηση· validator/topics=written)
+                           # auto: μόνο τα αυτόματα, από τα intents τους (ως τις 6/12· validator/topics=auto)
   - _self_
 
 _target_: multiagent.validator.Validator

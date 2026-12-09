@@ -1,0 +1,76 @@
+id,text,type,expect,lang,note
+d01,"Πλήρωσα κανονικά τον προηγούμενο λογαριασμό του νερού, αλλά ο καινούργιος τον χρεώνει ξανά σαν απλήρωτο. Ποιος θα το διορθώσει;",service,ελεγχος_λογαριασμου_υδρευσης,el,"ΔΕΥΑΗ: έλεγχος λογαριασμού (διπλή χρέωση)· παγίδα: πλήρωσα, απλήρωτο (Εξόφληση)"
+d02,Η ένδειξη που γράφει ο λογαριασμός της ΔΕΥΑΗ είναι πολύ μεγαλύτερη από αυτή που δείχνει το υδρόμετρο στην αυλή μου. Πού απευθύνομαι;,service,ελεγχος_λογαριασμου_υδρευσης,el,ΔΕΥΑΗ: έλεγχος λογαριασμού (λάθος ένδειξη)
+d03,"o logariasmos tou nerou mou xrewnei kai telh apoxeteushs, alla to spiti sto xwrio den einai syndedemeno sthn apoxeteush. pou to lew?",service,ελεγχος_λογαριασμου_υδρευσης,greeklish,"ΔΕΥΑΗ: έλεγχος λογαριασμού· greeklish· παγίδα: αποχέτευση, συνδεδεμένο (Βλάβη)"
+d04,My water bill shows 300 cubic metres for a one-bedroom flat. Who can check whether the meter reading is wrong?,service,ελεγχος_λογαριασμου_υδρευσης,en,ΔΕΥΑΗ: έλεγχος λογαριασμού· αγγλικά
+d05,Παίρνουμε το ελάχιστο εγγυημένο εισόδημα. Μπορούμε να έχουμε έκπτωση στον λογαριασμό του νερού;,service,μειωση_τιμολογιου,el,ΔΕΥΑΗ: μειωμένο τιμολόγιο· παγίδα: λογαριασμός
+d06,eimai foithths kai menw monos se garsoniera. yparxei pio fthno timologio nerou gia foithtes?,service,μειωση_τιμολογιου,greeklish,ΔΕΥΑΗ: μειωμένο τιμολόγιο· greeklish
+d07,"Πουλήσαμε το διαμέρισμα στην Αλικαρνασσό, αλλά ο λογαριασμός του νερού εξακολουθεί να βγαίνει στο όνομά μας. Πώς περνάει στον νέο ιδιοκτήτη;",service,αλλαγη_στοιχειων_λογαριασμου_υδρευσης,el,ΔΕΥΑΗ: αλλαγή στοιχείων λογαριασμού· παγίδα: νέος ιδιοκτήτης (ΤΑΠ)
+d08,We just got married and want the water account moved from my name to my wife's. What documents do we need?,service,αλλαγη_στοιχειων_λογαριασμου_υδρευσης,en,ΔΕΥΑΗ: αλλαγή στοιχείων λογαριασμού· αγγλικά
+d09,Οι λογαριασμοί της ΔΕΥΑΗ έρχονται ακόμα στην παλιά μου διεύθυνση. Πώς δηλώνω νέα διεύθυνση αποστολής;,service,αλλαγη_στοιχειων_λογαριασμου_υδρευσης,el,ΔΕΥΑΗ: αλλαγή στοιχείων λογαριασμού (διεύθυνση αποστολής)· τα δεδομένα του BERT έχουν τέτοιες ερωτήσεις και στην Εξόφληση
+d10,"apo to mesimeri den trexei nero stis vryses mas sta Kaminia. kserei kaneis giati, einai programmatismenh diakoph?",service,διακοπη_παροχης_υδατος,greeklish,"ΔΕΥΑΗ: διακοπή νερού χωρίς ορατή βλάβη· greeklish· μόνο ΔΕΥΑΗ, όπως στις 787 και στην 21η"
+d11,Μου έκοψαν το νερό γιατί καθυστέρησα δύο λογαριασμούς. Τους εξόφλησα σήμερα το πρωί. Πότε θα γίνει η επανασύνδεση;,service,διακοπη_παροχης_υδατος,el,ΔΕΥΑΗ: επανασύνδεση μετά από διακοπή· παγίδα: εξόφλησα (Εξόφληση)
+d12,Τελειώσαμε το καινούργιο σπίτι στον Γιόφυρο και χρειαζόμαστε ρολόι νερού. Τι αίτηση κάνουμε;,service,νεα_παροχη_υδρευσης,el,ΔΕΥΑΗ: νέα παροχή
+d13,Our street on the edge of Heraklion still has no water mains. How do we ask for the network to be extended?,service,επεκταση_δικτυου_υδρευσης,en,ΔΕΥΑΗ: επέκταση δικτύου· αγγλικά· παγίδα: water mains (Βλάβη)
+d14,"ston teleutaio logariasmo nerou mou evalan prosauxhsh gia argoporia, enw ton eixa plhrwsei prin th lhxh. ti kanw?",service,ελεγχος_λογαριασμου_υδρευσης,greeklish,"ΔΕΥΑΗ: έλεγχος λογαριασμού (προσαύξηση)· greeklish· παγίδα: πληρωμή, λήξη (Εξόφληση)"
+e01,Ξέχασα να πληρώσω το νερό και η προθεσμία λήγει σήμερα. Γίνεται να το εξοφλήσω τώρα από το ίντερνετ;,service,ηλεκτρονικη_εξοφληση_λογαριασμου_δευαη,el,Εξόφληση: πληρωμή online
+e02,Έχασα το χαρτί του λογαριασμού της ΔΕΥΑΗ. Μπορώ να τον πληρώσω ηλεκτρονικά μόνο με τον κωδικό πληρωμής;,service,ηλεκτρονικη_εξοφληση_λογαριασμου_δευαη,el,Εξόφληση: πληρωμή online χωρίς το έντυπο
+e03,dexetai h DEYAH plhrwmh logariasmou me paypal h mono me karta?,service,ηλεκτρονικη_εξοφληση_λογαριασμου_δευαη,greeklish,Εξόφληση· greeklish
+e04,I'm working abroad for a few months. Can I pay my Heraklion water bill online with a foreign bank card?,service,ηλεκτρονικη_εξοφληση_λογαριασμου_δευαη,en,Εξόφληση· αγγλικά
+e05,Έχω τρεις απλήρωτους λογαριασμούς νερού. Μπορώ να τους εξοφλήσω όλους μαζί από την ιστοσελίδα;,service,ηλεκτρονικη_εξοφληση_λογαριασμου_δευαη,el,Εξόφληση· παγίδα: απλήρωτους (Διακανονισμός οφειλής)
+e06,den prolavainw na paw sta grafeia ths DEYAH. plhrwnetai o logariasmos kai apo to laptop?,service,ηλεκτρονικη_εξοφληση_λογαριασμου_δευαη,greeklish,Εξόφληση· greeklish
+e07,Where can I settle an overdue DEYAH water bill online before they cut the supply?,service,ηλεκτρονικη_εξοφληση_λογαριασμου_δευαη,en,Εξόφληση· αγγλικά· παγίδα: διακοπή (ΔΕΥΑΗ)
+e08,"Μπορώ να πληρώσω ηλεκτρονικά τον λογαριασμό νερού της μητέρας μου, αν και είναι στο δικό της όνομα;",service,ηλεκτρονικη_εξοφληση_λογαριασμου_δευαη,el,Εξόφληση
+b01,"Από χθες τρέχει καθαρό νερό στον δρόμο μπροστά από το περίπτερο στην Έβανς, σαν να έχει σπάσει σωλήνας. Ποιος το φτιάχνει;",service,βλαβη_αγωγου_υδρευσης,el,Βλάβη: διαρροή αγωγού· παγίδα: δρόμος (οδόστρωμα)
+b02,"sto pezodromio ths Ikarou vgainei nero anamesa apo tis plakes edw kai treis meres, kapou trexei o swlhnas",service,βλαβη_αγωγου_υδρευσης,greeklish,Βλάβη: διαρροή αγωγού· greeklish· παγίδα: πεζοδρόμιο
+b03,A water main seems to have burst near the roundabout and water is gushing across the road. Who should I call?,service,βλαβη_αγωγου_υδρευσης,en,Βλάβη: σπασμένος αγωγός· αγγλικά
+b04,Ο κεντρικός αγωγός αποχέτευσης στον δρόμο μας έχει βουλώσει και τα λύματα γυρίζουν πίσω στα σπίτια.,service,αγωγοι_αποχετευσης,el,Βλάβη: αποχέτευση
+b05,kathe fora pou vrexei h apoxeteush ths geitonias xeilizei kai ta vromonera mpainoun sta ypogeia,service,αγωγοι_αποχετευσης,greeklish,Βλάβη: αποχέτευση· greeklish
+b06,Sewage has been leaking from a manhole on our street in Poros for days and the smell is unbearable.,service,αγωγοι_αποχετευσης,en,Βλάβη: αποχέτευση (φρεάτιο)· αγγλικά
+b07,"Κάθε φορά που βρέχει, το φρεάτιο έξω από το σπίτι μας βγάζει νερά αντί να τα τραβάει. Μπορεί να έρθει συνεργείο να το ξεβουλώσει;",service,καθαρισμος_φρεατιου,el,Βλάβη: φρεάτιο
+b08,ta kagkela tou freatiou sth gwnia exoun gemisei pefka kai otan vrexei to nero den fevgei,service,καθαρισμος_φρεατιου,greeklish,Βλάβη: φρεάτιο· greeklish· παγίδα: πεύκα (πιτυοκάμπη)
+b09,Συνεργείο που έσκαβε για καλώδια έσπασε τον σωλήνα του νερού στη γειτονιά μας. Ποιος έρχεται να τον επισκευάσει;,service,βλαβη_αγωγου_υδρευσης,el,Βλάβη: σπασμένος αγωγός
+b10,The storm drain at the end of our street is completely clogged with mud. Can someone clean it before the rains start?,service,καθαρισμος_φρεατιου,en,Βλάβη: φρεάτιο· αγγλικά
+b11,"Βγαίνει δυσοσμία από τις σχάρες σε όλη τη γειτονιά, σαν να έχει σπάσει ο αγωγός της αποχέτευσης.",service,αγωγοι_αποχετευσης,el,Βλάβη: αποχέτευση
+b12,espase o agwgos sto stavrodromi kai to nero mpainei mesa stis aules twn spitiwn,service,βλαβη_αγωγου_υδρευσης,greeklish,Βλάβη: σπασμένος αγωγός· greeklish
+k01,Κάποιοι νεαροί έσπασαν τα φωτιστικά στην πλατεία της Αγίας Τριάδας. Πού το καταγγέλλω;,service,καταγγελια_δολιοφθορων,el,δολιοφθορές· παγίδα: φωτιστικά (δημοτικός φωτισμός)
+k02,Έγραψαν με σπρέι συνθήματα σε όλο τον τοίχο του δημοτικού σχολείου. Σε ποιον το αναφέρουμε;,service,καταγγελια_δολιοφθορων,el,δολιοφθορές (γκράφιτι)· παγίδα: σχολείο
+k03,"kapoioi petaxan petres kai espasan ta tzamia sto dhmotiko gymnasthrio, pou to dhlwnw?",service,καταγγελια_δολιοφθορων,greeklish,δολιοφθορές· greeklish
+k04,Someone deliberately smashed the new benches in the seafront park. How do I report this vandalism to the city?,service,καταγγελια_δολιοφθορων,en,"δολιοφθορές· αγγλικά· παγίδα: benches, park (συντήρηση)"
+k05,Ξήλωσαν και πήραν τις βρύσες από την παιδική χαρά στις Μεσαμπελιές. Θέλω να το καταγγείλω.,service,καταγγελια_δολιοφθορων,el,δολιοφθορές· παγίδα: παιδική χαρά (συντήρηση)
+k06,kapoios lygizei kai vafei synexeia tis pinakides me ta onomata twn dromwn sth geitonia mas,service,καταγγελια_δολιοφθορων,greeklish,δολιοφθορές· greeklish· παγίδα: πινακίδες
+k07,Βάνδαλοι έκοψαν τα δεντράκια που φύτεψε πρόσφατα ο δήμος στο πάρκο Γεωργιάδη.,service,καταγγελια_δολιοφθορων,el,"δολιοφθορές· παγίδα: δέντρα (φύτευση, κλαδιά)"
+k08,Vandals keep spray-painting the walls of the municipal library. Is there a way to report it?,service,καταγγελια_δολιοφθορων,en,δολιοφθορές (γκράφιτι)· αγγλικά
+k09,Τη νύχτα κάποιοι διέλυσαν τις κούνιες και την τσουλήθρα στην παιδική χαρά. Θέλω να κάνω καταγγελία για δολιοφθορά.,service,καταγγελια_δολιοφθορων,el,δολιοφθορές· λέει «δολιοφθορά»· παγίδα: παιδική χαρά
+k10,"kathe savvatovrado spane ta fwta sto parko kai kanoun zhmies, ti mporoume na kanoume?",service,καταγγελια_δολιοφθορων,greeklish,δολιοφθορές· greeklish· παγίδα: φώτα (φωτισμός)
+c01,Στα πεύκα της αυλής του νηπιαγωγείου έχουν φωλιάσει κάμπιες και φοβόμαστε για τα παιδιά. Μπορεί ο δήμος να ψεκάσει;,service,καταπολεμηση_πιτυοκαμπησ,el,έλεγχος (δολιοφθορές): πιτυοκάμπη· η σελίδα των δολιοφθορών είχε την ίδια περιγραφή
+c02,"ta pefka ston dromo mas exoun gemisei kampies se aspres folies, poios kanei psekasmo?",service,καταπολεμηση_πιτυοκαμπησ,greeklish,έλεγχος (δολιοφθορές): πιτυοκάμπη· greeklish
+c03,Στο παρτέρι της πλατείας τρέχει νερό όλη μέρα από τα σωληνάκια του ποτίσματος. Ποιος το κλείνει;,service,βλαβες_αρδευτικων_δικτυων,el,"έλεγχος (Βλάβη): αρδευτικά· παγίδα: τρέχει νερό, σωλήνες"
+c04,The sprinklers in the park near us are broken and flood the footpath every morning.,service,βλαβες_αρδευτικων_δικτυων,en,έλεγχος (Βλάβη): αρδευτικά· αγγλικά
+c05,Μετά τη χθεσινή νεροποντή άνοιξε μεγάλη λακκούβα στον δρόμο έξω από το σπίτι μου.,service,αιτηση_βλαβης_οδοστρωματος,el,έλεγχος (Βλάβη): οδόστρωμα· παγίδα: νεροποντή
+c06,"o dromos sthn odo Knwssou exei vouliaxei kai mazeuei nera, poios ton episkeuazei?",service,αιτηση_βλαβης_οδοστρωματος,greeklish,έλεγχος (Βλάβη): οδόστρωμα· greeklish· παγίδα: νερά
+c07,Μου ήρθε ειδοποίηση ότι χρωστάω τέλη στον δήμο. Μπορώ να τα εξοφλήσω ηλεκτρονικά με κάρτα;,service,ηλεκτρονικες_πληρωμες_οφειλων,el,"έλεγχος (Εξόφληση): πληρωμές οφειλών στον Δήμο· παγίδα: εξοφλήσω, κάρτα"
+c08,How can I pay what I owe to the municipality online by credit card?,service,ηλεκτρονικες_πληρωμες_οφειλων,en,έλεγχος (Εξόφληση): πληρωμές οφειλών· αγγλικά
+c09,"xrwstaw ston dhmo panw apo 2000 euro kai den mporw na ta dwsw mazi, ginetai rythmish?",service,διακανονισμος_οφειλης_φυσικου_προσωπου,greeklish,έλεγχος (Εξόφληση): διακανονισμός· greeklish
+c10,Ο δήμος μου χρέωσε παραπάνω για ένα παράβολο. Πώς ζητάω να μου επιστραφούν τα χρήματα;,service,επιστροφη_χρηματων,el,"έλεγχος (Εξόφληση, ΔΕΥΑΗ): επιστροφή χρημάτων· παγίδα: χρέωσε"
+c11,Η τσουλήθρα στην παιδική χαρά της γειτονιάς έχει σαπίσει από τα χρόνια και είναι πια επικίνδυνη.,service,παιδικες_χαρες,el,"έλεγχος (δολιοφθορές): συντήρηση παιδικής χαράς, χωρίς δράστη"
+c12,The benches in the little park on our street are old and rotten. Could the municipality replace them?,service,συντηρηση_υπαιθριων_χωρων,en,"έλεγχος (δολιοφθορές): συντήρηση πάρκου, χωρίς δράστη· αγγλικά"
+c13,Τρεις λάμπες στον πεζόδρομο έχουν καεί εδώ και μια εβδομάδα και το βράδυ είναι σκοτάδι.,service,βλαβες_δικτυου_δημοτικου_φωτισμου,el,"έλεγχος (δολιοφθορές): δημοτικός φωτισμός, χωρίς δράστη"
+c14,meta ton aera espase mia kolona fwtismou kai krematai panw sto pezodromio,service,βλαβες_δικτυου_δημοτικου_φωτισμου,greeklish,"έλεγχος (δολιοφθορές): φωτισμός, ζημιά από αέρα· greeklish· παγίδα: έσπασε"
+c15,Ο αέρας έριξε ένα μεγάλο κλαδί πάνω στα παγκάκια της πλατείας και τα έσπασε.,service,σπασμενα_κλαδια_δεντρου/συντηρηση_υπαιθριων_χωρων,el,"έλεγχος (δολιοφθορές): κλαδί από αέρα, χωρίς δράστη· a/b: κλαδιά ή συντήρηση"
+c16,Θέλω να κάνω καταγγελία για κάποιον που χτυπάει ένα αδέσποτο σκυλί στη γειτονιά.,service,αδεσποτα_ζωα,el,έλεγχος (δολιοφθορές): καταγγελία για αδέσποτο
+c17,Η μπασκέτα στο προαύλιο του δημοτικού σχολείου έχει στραβώσει από την πολυκαιρία. Ποιος την αλλάζει;,service,παγκακια,el,"έλεγχος (δολιοφθορές): εξοπλισμός σχολείου, χωρίς δράστη"
+c18,"Why is there a municipal lighting and cleaning fee on my electricity bill, and how is it calculated?",service,ταπ_τελη_φωτισμου_καθαριοτητας,en,έλεγχος (Εξόφληση): σελίδα ΤΑΠ· αγγλικά· παγίδα: bill
+c19,Από το φρεάτιο της πλατείας βγαίνουν ποντίκια κάθε βράδυ. Μπορεί να γίνει μυοκτονία;,service,μυοκτονια_κοινοχρηστων,el,έλεγχος (Βλάβη): μυοκτονία· παγίδα: φρεάτιο
+c20,"apo ta freatia ths geitonias vgainoun katsarides, kanei o dhmos apentomwsh?",service,απεντομωση_κοινοχρηστων,greeklish,έλεγχος (Βλάβη): απεντόμωση· greeklish· παγίδα: φρεάτια
+c21,Ένα φορτηγό χτύπησε και έριξε την πινακίδα STOP στη διασταύρωση. Ποιος θα βάλει καινούργια;,service,τοποθετηση_πινακιδων_σημανσης_και_καθρεπτων,el,"έλεγχος (δολιοφθορές): πινακίδα από ατύχημα, χωρίς δράστη"
+o01,Μένω στη Θεσσαλονίκη. Πώς πληρώνω ηλεκτρονικά τον λογαριασμό νερού της ΕΥΑΘ;,out_of_scope,,el,άλλη πόλη· παγίδα: πληρωμή λογαριασμού νερού (Εξόφληση)
+o02,pws vazw pagia entolh sthn trapeza gia na plhrwnetai mono tou o logariasmos ths DEH?,out_of_scope,,greeklish,"ΔΕΗ· greeklish· παγίδα: λογαριασμός, πληρωμή"
+o03,My upstairs neighbour's bathroom pipe is leaking through my ceiling. Who has to pay for the repair?,out_of_scope,,en,ιδιωτικό· αγγλικά· παγίδα: διαρροή σωλήνα (Βλάβη)
+o04,Μου χάραξαν το αυτοκίνητο στο πάρκινγκ της πολυκατοικίας. Πού κάνω μήνυση;,out_of_scope,,el,αστυνομία· παγίδα: σκόπιμη ζημιά (δολιοφθορές)
+o05,"mou egrapsan synthimata sthn porta tou magaziou mou, kalyptei h asfaleia to vapsimo?",out_of_scope,,greeklish,ιδιωτικό (ασφάλεια)· greeklish· παγίδα: συνθήματα (δολιοφθορές)
+o06,Ο υδραυλικός ζητάει 200 ευρώ για να ξεβουλώσει τον νεροχύτη της κουζίνας. Είναι λογική τιμή;,out_of_scope,,el,ιδιωτικό· παγίδα: ξεβούλωμα (Βλάβη)
+o07,Can I pay my mobile phone bill at the town hall's citizen service desk?,out_of_scope,,en,ιδιωτικό· αγγλικά· παγίδα: pay bill (Εξόφληση)
+o08,Η πισίνα του ξενοδοχείου χρειάζεται γέμισμα με βυτίο νερού. Ποια εταιρεία στο Ηράκλειο το κάνει;,out_of_scope,,el,ιδιωτικό· παγίδα: νερό
+o09,"ekleisan to nero sthn polykatoikia gia na ftiaxoun ton thermosifwna tou 3ou orofou, posh wra tha kratisei?",out_of_scope,,greeklish,πολυκατοικία· greeklish· παγίδα: κλειστό νερό (ΔΕΥΑΗ)
+o10,Πώς κάνω αίτηση στην εφορία για ρύθμιση των χρεών μου σε 72 δόσεις;,out_of_scope,,el,"ΑΑΔΕ· παγίδα: ρύθμιση, δόσεις (Διακανονισμός, Εξόφληση)"

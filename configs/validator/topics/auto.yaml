@@ -1,4 +1,5 @@
 # Θέματα τμημάτων: τα αυτόματα (προεπιλογή ως τις 6/12). Ένα τμήμα γράφει το intent και ως 5 άλλα intents που τα
 # mappings/intent_to_service.csv στέλνουν στο ίδιο τμήμα (classifier._dept_topics, 17η μέτρηση).
 # Άλλες εκδοχές: validator/topics=written, θέματα γραμμένα με το χέρι για 3 τμήματα (προεπιλογή από 6/12 ως τις
-# 8/12· 19η μέτρηση) · validator/topics=written_pol, το written και η Πολεοδομία (προεπιλογή από 8/12· 20ή μέτρηση).
+# 8/12· 19η μέτρηση) · validator/topics=written_pol, το written και η Πολεοδομία (προεπιλογή από 8/12 ως τις 10/12·
+# 20ή μέτρηση) · validator/topics=written_pages, το written_pol και τρεις σελίδες (προεπιλογή από 10/12· 22η μέτρηση).

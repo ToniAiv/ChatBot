@@ -22,8 +22,10 @@
     MA_VALIDATOR_MODE=fits | choose   ο Validator κρίνει τους υποψήφιους του bot, ή διαλέγει στις 5 πρώτες του BERT
     MA_GREEKLISH=raw | greek          Security και Validator βλέπουν τα greeklish όπως γράφτηκαν, ή σε ελληνικά
     MA_VALIDATOR_TEXT=plain | clean | dept_topics   περιγραφές των υπηρεσιών για τον Validator (Settings.validator_text)
-    MA_VALIDATOR_TOPICS=written | written_pol | auto   θέματα τμημάτων γραμμένα με το χέρι (written_pol: και της
-                                      Πολεοδομίας), ή μόνο τα αυτόματα (Settings.validator_topics)
+    MA_VALIDATOR_TOPICS=written | written_pol | written_deyah_tap | written_pages | auto   θέματα γραμμένα με το
+                                      χέρι (written_pol: και της Πολεοδομίας· written_deyah_tap: και της ΔΕΥΑΗ και
+                                      δύο σελίδων· written_pages: και τριών σελίδων), ή μόνο τα αυτόματα
+                                      (Settings.validator_topics)
     MA_VALIDATOR_HINT=0 | 1           ο Validator μαθαίνει την πρώτη επιλογή του BERT και τη βεβαιότητά της
 """
 from __future__ import annotations
@@ -157,14 +159,21 @@ class Settings:
     #          στις 392 σωστές επιλογές 263 αντί για 238 και κόστος 0,186 αντί για 0,253,
     #          ίδια στις 150 και στο remove (17η μέτρηση)
     validator_text: str = "dept_topics"
-    # Θέματα τμημάτων από το configs/validator/topics/<όνομα>.yaml, όπου ο Validator δείχνει θέματα:
-    #   written_pol  το written και επιπλέον η Πολεοδομία. Προεπιλογή από 8/12: στις 30 νέες ερωτήσεις της
+    # Θέματα τμημάτων και σελίδων από το configs/validator/topics/<όνομα>.yaml, όπου ο Validator δείχνει θέματα:
+    #   written_pages  το written_pol και επιπλέον τρεις σελίδες: «Δήλωση Βλάβης ΔΕΥΑΗ», «Ηλεκτρονική Εξόφληση
+    #            Λογαριασμού ΔΕΥΑΗ» και «Καταγγελία δολιοφθορών». Προεπιλογή από 10/12: στις 44 νέες ερωτήσεις
+    #            τους σωστές 36 αντί για 23 (13 / 0), ίδια απάντηση στις 31 ελέγχου και εκτός, χωρίς ευθεία λάθος
+    #            (22η μέτρηση)
+    #   written_deyah_tap  το written_pol και επιπλέον η ΔΕΥΑΗ, η σελίδα του ΤΑΠ και η «Δήλωση Βλάβης ΔΕΥΑΗ».
+    #            Δεν έγινε προεπιλογή: στις 32 νέες ερωτήσεις τους σωστές 23 αντί για 20 (4 / 1, μόνο στη Βλάβη),
+    #            και μία ευθεία λάθος επιλογή της σελίδας ΤΑΠ (21η μέτρηση)
+    #   written_pol  το written και επιπλέον η Πολεοδομία. Προεπιλογή από 8/12 ως τις 10/12: στις 30 νέες ερωτήσεις της
     #            Πολεοδομίας σωστές 24 αντί για 17, μία αβέβαιη επιλογή της σε 34 ερωτήσεις άλλων υπηρεσιών,
     #            και ίδια απάντηση όπου δεν είναι υποψήφια (20ή μέτρηση)
     #   written  γραμμένα με το χέρι για το Ληξιαρχείο, το Δημοτολόγιο και το Μητρώο Αρρένων. Προεπιλογή από 6/12
     #            ως τις 8/12: στις 30 νέες ερωτήσεις τους σωστές 21 αντί για 14 (19η μέτρηση)
     #   auto     μόνο τα αυτόματα, από τα intents κάθε τμήματος (ως τις 6/12)
-    validator_topics: str = "written_pol"
+    validator_topics: str = "written_pages"
     # Prompts του Security από το configs/security/prompts/<όνομα>.yaml:
     #   claude_v2  προεπιλογή από 9/12: σωστές ετικέτες 132/138 αντί 126/138 (security, claude_edge_dev,
     #              claude_edge_test), ίδιες τελικές απαντήσεις σε όλη τη ροή (16/22 και στις δύο)
@@ -223,7 +232,8 @@ def load(profile: str | None = None, **overrides) -> Settings:
                                ("MA_VALIDATOR_MODE", "validator_mode", ("fits", "choose")),
                                ("MA_GREEKLISH", "greeklish", ("raw", "greek")),
                                ("MA_VALIDATOR_TEXT", "validator_text", ("plain", "clean", "dept_topics")),
-                               ("MA_VALIDATOR_TOPICS", "validator_topics", ("written", "written_pol", "auto")),
+                               ("MA_VALIDATOR_TOPICS", "validator_topics",
+                                ("written", "written_pol", "written_deyah_tap", "written_pages", "auto")),
                                ("MA_SECURITY_PROMPTS", "security_prompts", ("default", "claude_v2"))):
         if getattr(s, key) not in allowed:
             raise ValueError(f"{name}: «{getattr(s, key)}»· γίνεται {' ή '.join(allowed)}")

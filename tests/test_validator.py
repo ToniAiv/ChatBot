@@ -1,6 +1,6 @@
 """
 Έλεγχοι του Validator (multiagent/validator.py) χωρίς Ollama: οι κανόνες για σίγουρο BERT, το hint, το κείμενο
-των επιλογών και τα θέματα τμημάτων, η «αβέβαιη» απάντηση και το 3ο κουμπί, απαντήσεις που δεν διαβάζονται,
+των επιλογών και τα θέματα τμημάτων και σελίδων, η «αβέβαιη» απάντηση και το 3ο κουμπί, απαντήσεις που δεν διαβάζονται,
 τα όρια των ρυθμίσεων, ο τελικός έλεγχος και ο Validator με LLM. Το μοντέλο είναι «δοσμένο» (ScriptedModel,
 ScriptedLLM στο tests/support.py) ή αποτυγχάνει. Οι υπόλοιποι έλεγχοι του multi-agent είναι στο
 tests/test_multiagent.py.
@@ -87,7 +87,8 @@ class ValidatorHint(unittest.TestCase):
 
 class ValidatorText(unittest.TestCase):
     """validator.text=dept_topics (17η μέτρηση· προεπιλογή από 4/12): όπως το plain, αλλά τα τμήματα με τηλέφωνο
-    γράφουν τα θέματα που εξυπηρετούν, όπως στο clean. Οι σελίδες υπηρεσιών και το «καμία» μένουν όπως στο plain."""
+    γράφουν τα θέματα που εξυπηρετούν, όπως στο clean. Οι σελίδες υπηρεσιών (εκτός από όσες έχουν γραμμένα θέματα
+    στο validator/topics) και το «καμία» μένουν όπως στο plain."""
     PAGE = Candidate("i1", 0.9, "link", "Υπηρεσία", url="https://x/1", description="Η αρχή της περιγραφής.",
                      topic="καθαρή περιγραφή")
     DEPT = Candidate("i2", 0.05, "phone", "Πολεοδομία", description="Τηλεφωνική επικοινωνία με το τμήμα «Πολεοδομία».",
@@ -146,18 +147,21 @@ class ValidatorText(unittest.TestCase):
 
     def test_topics_settings(self):
         import csv
-        agent = build.pipeline(overrides=NO_OLLAMA).validator          # written_pol, προεπιλογή από 8/12
+        agent = build.pipeline(overrides=NO_OLLAMA).validator          # written_pages, προεπιλογή από 10/12
+        self.assertEqual(agent.topics, config.topics_of("written_pages"))
+        pol = build.pipeline(overrides=NO_OLLAMA + ["validator/topics=written_pol"]).validator.topics   # τα τμήματα
         with open(ROOT / "mappings" / "departments.csv", encoding="utf-8") as f:
             names = {r["name"] for r in csv.DictReader(f)}
-        self.assertEqual(set(agent.topics), {"Ληξιαρχείο", "Δημοτολόγιο", "Μητρώο Αρρένων", "Πολεοδομία"})
-        self.assertLessEqual(set(agent.topics), names)                 # ίδια ονόματα με το departments.csv
-        self.assertTrue(all(len(v) == 6 for v in agent.topics.values()))
+        self.assertEqual(set(pol), {"Ληξιαρχείο", "Δημοτολόγιο", "Μητρώο Αρρένων", "Πολεοδομία"})
+        self.assertLessEqual(set(pol), names)                          # ίδια ονόματα με το departments.csv
+        self.assertTrue(all(len(v) == 6 for v in pol.values()))
         self.assertEqual(agent.params()["topics"], agent.topics)
         self.assertEqual(build.pipeline(overrides=NO_OLLAMA + ["validator/topics=auto"]).validator.topics, {})
         for name in ("tev1-en-clean", "tev1-en-clean-hint"):           # μετρήθηκαν με τα αυτόματα θέματα
             with self.subTest(experiment=name):
                 self.assertEqual(build.pipeline(name, overrides=NO_OLLAMA).validator.topics, {})
-        self.assertEqual(config.load().validator_topics, "written_pol")    # ο παλιός τρόπος, με την ίδια προεπιλογή
+        self.assertEqual(config.load().validator_topics, "written_pages")  # ο παλιός τρόπος, με την ίδια προεπιλογή
+        self.assertEqual(validator.Validator.from_settings(config.load()).topics, agent.topics)
         with mock.patch.dict("os.environ", {"MA_VALIDATOR_TOPICS": "auto"}):
             self.assertEqual(validator.Validator.from_settings(config.load()).topics, {})
         with mock.patch.dict("os.environ", {"MA_VALIDATOR_TOPICS": "some"}), self.assertRaises(ValueError):
@@ -167,11 +171,10 @@ class ValidatorText(unittest.TestCase):
                 validator.Validator(model=ScriptedModel({}), final=False, topics=bad)
 
     def test_written_pol_adds_only_poleodomia(self):
-        """validator/topics=written_pol (προεπιλογή από 8/12· 20ή μέτρηση): τα θέματα του written για τα 3 τμήματα
-        αυτούσια, και επιπλέον 6 της Πολεοδομίας. Έτσι η επιστροφή στο written αλλάζει μόνο την Πολεοδομία."""
+        """validator/topics=written_pol (προεπιλογή από 8/12 ως 10/12· 20ή μέτρηση): τα θέματα του written για τα 3
+        τμήματα αυτούσια, και επιπλέον 6 της Πολεοδομίας. Έτσι η επιστροφή στο written αλλάζει μόνο την Πολεοδομία."""
         import csv
-        pol = build.pipeline(overrides=NO_OLLAMA).validator.topics                     # η προεπιλογή
-        self.assertEqual(build.pipeline(overrides=NO_OLLAMA + ["validator/topics=written_pol"]).validator.topics, pol)
+        pol = build.pipeline(overrides=NO_OLLAMA + ["validator/topics=written_pol"]).validator.topics
         written = build.pipeline(overrides=NO_OLLAMA + ["validator/topics=written"]).validator.topics   # η επιστροφή
         self.assertNotIn("Πολεοδομία", written)
         self.assertEqual({k: v for k, v in pol.items() if k != "Πολεοδομία"}, written)
@@ -179,9 +182,88 @@ class ValidatorText(unittest.TestCase):
         with open(ROOT / "mappings" / "departments.csv", encoding="utf-8") as f:
             self.assertLessEqual(set(pol), {r["name"] for r in csv.DictReader(f)})   # ίδια ονόματα με το departments.csv
         self.assertEqual(config.topics_of("written_pol"), pol)        # ο παλιός τρόπος διαβάζει το ίδιο αρχείο
-        self.assertEqual(validator.Validator.from_settings(config.load()).topics, pol)
+        with mock.patch.dict("os.environ", {"MA_VALIDATOR_TOPICS": "written_pol"}):
+            self.assertEqual(validator.Validator.from_settings(config.load()).topics, pol)
         with mock.patch.dict("os.environ", {"MA_VALIDATOR_TOPICS": "written"}):
             self.assertEqual(validator.Validator.from_settings(config.load()).topics, written)
+
+    def test_page_topics_replace_the_description(self):
+        """Θέματα για σελίδα (από 9/12· validator/topics=written_deyah_tap): όπου δείχνονται θέματα (dept_topics,
+        clean), μια σελίδα της λίστας γράφει «αφορά: » και τα θέματα αντί για την περιγραφή της. Οι άλλες
+        επιλογές, το «καμία», το plain και οι ρητές ερωτήσεις για τμήμα (kind dept) μένουν ίδια."""
+        listed = {"Υπηρεσία": ["πρώτο θέμα", "δεύτερο θέμα"]}
+        other = Candidate("i4", 0.03, "link", "Άλλη υπηρεσία", url="https://x/2", description="Άλλη περιγραφή.",
+                          topic="άλλη καθαρή περιγραφή")
+        top = [self.PAGE, self.DEPT, other]
+        for text in ("dept_topics", "clean"):
+            with self.subTest(text=text):
+                before = self.asked(text, top).seen["pick"]["criteria"]
+                after = self.asked(text, top, listed).seen["pick"]["criteria"]
+                self.assertEqual(after["a"], "Υπηρεσία: αφορά: πρώτο θέμα, δεύτερο θέμα")
+                self.assertEqual({k: v for k, v in after.items() if k != "a"}, {k: v for k, v in before.items() if k != "a"})
+        self.assertEqual(self.asked("plain", top, listed).seen["pick"]["criteria"],
+                         self.asked("plain", top).seen["pick"]["criteria"])
+        self.assertEqual(self.asked("dept_topics", [self.PAGE], listed).state["description"],     # μία μόνο επιλογή
+                         "αφορά: πρώτο θέμα, δεύτερο θέμα")
+        contact = Candidate("i5", 0.9, "dept", "Υπηρεσία", description="Στοιχεία επικοινωνίας του τμήματος «Υπηρεσία».",
+                            topic="στοιχεία επικοινωνίας του τμήματος «Υπηρεσία»")
+        for text in ("plain", "clean", "dept_topics"):
+            with self.subTest(dept=text):
+                self.assertEqual(validator._text(contact, text, listed), validator._text(contact, text))
+
+    def test_topics_keys_are_departments_or_pages(self):
+        """Κάθε κλειδί κάθε αρχείου του configs/validator/topics/ είναι όνομα τμήματος (mappings/departments.csv)
+        ή τίτλος σελίδας (data/heraklion_eservices.json, απ' όπου παίρνουν τον τίτλο τους οι επιλογές), όχι και τα
+        δύο. Αλλιώς τα θέματα δεν φτάνουν ποτέ σε μια επιλογή."""
+        import csv
+        import json
+
+        import connector
+        import yaml
+        with open(ROOT / "mappings" / "departments.csv", encoding="utf-8") as f:
+            names = {r["name"] for r in csv.DictReader(f)}
+        pages = {r["title"] for r in json.loads(connector.JSON_PATH.read_text(encoding="utf-8"))} - connector.EXCLUDED_TITLES
+        files = sorted((ROOT / "configs" / "validator" / "topics").glob("*.yaml"))
+        self.assertGreaterEqual(len(files), 4)
+        for path in files:
+            with self.subTest(file=path.name):
+                keys = set(yaml.safe_load(path.read_text(encoding="utf-8")) or {})
+                self.assertLessEqual(keys, names | pages)
+                self.assertFalse(keys & names & pages)
+
+    def test_written_deyah_tap_adds_only_three_options(self):
+        """validator/topics=written_deyah_tap (21η μέτρηση, δεν έγινε προεπιλογή): τα θέματα του written_pol αυτούσια,
+        και επιπλέον της ΔΕΥΑΗ (τηλέφωνο), της σελίδας του ΤΑΠ και της «Δήλωσης Βλάβης ΔΕΥΑΗ». Έτσι μια σύγκριση με
+        το written_pol αλλάζει μόνο αυτές τις 3 επιλογές. Το Τμήμα ΤΑΠ μένει με τα αυτόματα."""
+        pol = build.pipeline(overrides=NO_OLLAMA + ["validator/topics=written_pol"]).validator.topics
+        dt = build.pipeline(overrides=NO_OLLAMA + ["validator/topics=written_deyah_tap"]).validator.topics
+        added = {"ΔΕΥΑΗ — Δημοτική Επιχείρηση Ύδρευσης Αποχέτευσης": 6, "ΤΑΠ - Τέλη Φωτισμού και Καθαριότητας": 6,
+                 "Δήλωση Βλάβης ΔΕΥΑΗ": 3}
+        self.assertEqual(set(dt) - set(pol), set(added))
+        self.assertEqual({k: v for k, v in dt.items() if k in pol}, pol)
+        self.assertEqual({k: len(dt[k]) for k in added}, added)
+        self.assertNotIn("Τμήμα ΤΑΠ", dt)
+        self.assertEqual(config.topics_of("written_deyah_tap"), dt)    # ο παλιός τρόπος διαβάζει το ίδιο αρχείο
+        with mock.patch.dict("os.environ", {"MA_VALIDATOR_TOPICS": "written_deyah_tap"}):
+            self.assertEqual(validator.Validator.from_settings(config.load()).topics, dt)
+
+    def test_written_pages_adds_only_three_pages(self):
+        """validator/topics=written_pages (προεπιλογή από 10/12· 22η μέτρηση): τα θέματα του written_pol αυτούσια, και
+        επιπλέον τριών σελίδων. Έτσι η επιστροφή στο written_pol αλλάζει μόνο αυτές τις 3 σελίδες. Της «Δήλωσης Βλάβης
+        ΔΕΥΑΗ» ίδια με το written_deyah_tap (21η μέτρηση· ο χρήστης αποφάσισε να κρατηθούν). Η ΔΕΥΑΗ (τηλέφωνο) μένει
+        με τα αυτόματα θέματα."""
+        pol = build.pipeline(overrides=NO_OLLAMA + ["validator/topics=written_pol"]).validator.topics  # η επιστροφή
+        pages = build.pipeline(overrides=NO_OLLAMA + ["validator/topics=written_pages"]).validator.topics
+        self.assertEqual(build.pipeline(overrides=NO_OLLAMA).validator.topics, pages)  # η προεπιλογή
+        added = {"Δήλωση Βλάβης ΔΕΥΑΗ": 3, "Ηλεκτρονική Εξόφληση Λογαριασμού ΔΕΥΑΗ": 2, "Καταγγελία δολιοφθορών": 2}
+        self.assertEqual(set(pages) - set(pol), set(added))
+        self.assertEqual({k: v for k, v in pages.items() if k in pol}, pol)
+        self.assertEqual({k: len(pages[k]) for k in added}, added)
+        self.assertEqual(pages["Δήλωση Βλάβης ΔΕΥΑΗ"], config.topics_of("written_deyah_tap")["Δήλωση Βλάβης ΔΕΥΑΗ"])
+        self.assertNotIn("ΔΕΥΑΗ — Δημοτική Επιχείρηση Ύδρευσης Αποχέτευσης", pages)
+        self.assertEqual(config.topics_of("written_pages"), pages)    # ο παλιός τρόπος διαβάζει το ίδιο αρχείο
+        with mock.patch.dict("os.environ", {"MA_VALIDATOR_TOPICS": "written_pages"}):
+            self.assertEqual(validator.Validator.from_settings(config.load()).topics, pages)
 
 
 class ValidatorUnsure(unittest.TestCase):

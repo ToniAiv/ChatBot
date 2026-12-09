@@ -88,11 +88,15 @@ def _text(c: Candidate, text: str = "plain", topics: dict | None = None) -> str:
     """Η περιγραφή μιας επιλογής για τον Validator (validator.text). plain: η αρχή της περιγραφής, και για
     τα τμήματα «Τηλεφωνική επικοινωνία με το τμήμα»· clean: χωρίς τυποποιημένες φράσεις, και για τα τμήματα
     τα θέματα που εξυπηρετούν (classifier._clean, _dept_topics)· dept_topics: όπως το plain, αλλά τα
-    τμήματα με τα θέματά τους, όπως στο clean (17η μέτρηση). topics: θέματα γραμμένα με το χέρι ανά τμήμα
-    (configs/validator/topics/, 19η μέτρηση)· όπου δείχνονται θέματα, ένα τμήμα που υπάρχει εκεί γράφει αυτά."""
+    τμήματα με τα θέματά τους, όπως στο clean (17η μέτρηση). topics: θέματα γραμμένα με το χέρι
+    (configs/validator/topics/), με κλειδί το όνομα ενός τμήματος (19η μέτρηση) ή, από 9/12, τον τίτλο μιας
+    σελίδας. Όπου δείχνονται θέματα (dept_topics, clean), ένα τμήμα ή μια σελίδα που υπάρχει εκεί γράφει αυτά:
+    το τμήμα αντί για τα αυτόματα θέματα, η σελίδα («αφορά: ») αντί για την περιγραφή της. Οι ρητές ερωτήσεις
+    για τμήμα (kind dept) και το plain δεν αλλάζουν."""
+    if topics and c.title in topics and text in ("clean", "dept_topics") and c.kind in ("phone", "link"):
+        lead = "εξυπηρετεί τηλεφωνικά: " if c.kind == "phone" else "αφορά: "
+        return lead + ", ".join(topics[c.title])
     if text == "clean" or (text == "dept_topics" and c.kind == "phone"):
-        if c.kind == "phone" and topics and c.title in topics:
-            return "εξυπηρετεί τηλεφωνικά: " + ", ".join(topics[c.title])
         return c.topic
     return c.description
 
@@ -236,11 +240,11 @@ class Validator:
         self.prompts = plain(prompts) if prompts is not None else prompts_of("validator")
         if lang not in self.prompts or "llm" not in self.prompts:
             raise ValueError(f"validator.prompts: χρειάζονται τα «{lang}» και «llm»")
-        # Θέματα τμημάτων γραμμένα με το χέρι (validator/topics=written· 19η μέτρηση). Κενό: τα αυτόματα.
+        # Θέματα γραμμένα με το χέρι, ανά τμήμα (19η μέτρηση) ή σελίδα (από 9/12). Κενό: τα αυτόματα.
         topics = plain(topics) or {}
         if not isinstance(topics, dict) or not all(
                 isinstance(v, list) and v and all(isinstance(t, str) and t.strip() for t in v) for v in topics.values()):
-            raise ValueError("validator.topics: για κάθε τμήμα μια λίστα με θέματα (configs/validator/topics/)")
+            raise ValueError("validator.topics: για κάθε τμήμα ή σελίδα μια λίστα με θέματα (configs/validator/topics/)")
         self.topics = {str(k): [t.strip() for t in v] for k, v in topics.items()}
 
     @classmethod
