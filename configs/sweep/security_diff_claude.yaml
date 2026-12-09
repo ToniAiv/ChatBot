@@ -1,0 +1,14 @@
+# @package _global_
+# Γρήγορος έλεγχος όλης της ροής (βήμα 7), σε δύο βήματα αντί για όλη τη ροή σε όλα:
+#   1. ο Security μόνος του, με default και claude_v2, στα σετ της ροής (αυτό το αρχείο, ~10 λεπτά)
+#   2. όλη η ροή μόνο στα μηνύματα όπου οι δύο εκδοχές δίνουν άλλη ετικέτα, και στα σύνθετα
+# Όπου η ετικέτα είναι ίδια, ό,τι ακολουθεί τον Security παίρνει την ίδια είσοδο.
+#   venv/bin/python -m multiagent.tune -m +sweep=security_diff_claude
+hydra:
+  sweeper:
+    params:
+      security/prompts: default,claude_v2
+tune:
+  agent: security
+  sets: [holdout6, security]
+  out: tune_security_pipeline_diff.csv

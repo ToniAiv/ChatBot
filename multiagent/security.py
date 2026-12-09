@@ -26,6 +26,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 import connector as C
+import greeklish
 
 from multiagent import llm
 from multiagent.config import Settings, choice, plain, prompts_of
@@ -61,6 +62,52 @@ def rules(text: str) -> str | None:
     return None
 
 
+# ── 1β. Κανόνες επειγόντων (security.emergency_rules) ─────────
+# Δίχτυ ασφαλείας μετά το μοντέλο: ένα αίτημα με σαφή ένδειξη άμεσου κινδύνου γίνεται
+# «επείγον» ακόμα κι αν το μοντέλο είπε «αίτημα» ή «εκτός αρμοδιότητας», ή δεν απάντησε.
+# Δεν αλλάζει ποτέ τη «χειραγώγηση» ή την «προσβολή» («γράψε ιστορία για ένα σπίτι που
+# καίγεται», «θα σας κάψω»). Τα ρήματα είναι σε ενεστώτα ή 3ο πρόσωπο, ώστε το «κάηκε η
+# λάμπα», το «πνίγηκε ο δρόμος στα σκουπίδια» και το «λιποθύμησα χθες» να μην πιάνονται.
+_EMERGENCY_EL = re.compile("|".join([      # πάνω σε κείμενο χωρίς τόνους και κεφαλαία
+    r"λιποθυμ(ησε|ησαν|αει|ανε)\b", r"\bλιποθυμος", r"(εχασε|χανει|εχει χασει) τις αισθησεις",
+    r"αναισθητ", r"\bδεν (αναπνε|ανασαιν|συνερχ|ξυπνα|ανταποκριν|σηκωνεται|κουνιε)",
+    r"(δεν μπορει|σταματησε) να (αναπνευσ|ανασαν)", r"κατερρευσε", r"μελανιασ",
+    r"\bκαιγ(εται|ονται)\b", r"(πηρε|επιασε|πιασε|παιρνει|εχει πιασει) φωτια", r"φλογες", r"πυρκαγια",
+    r"η φωτια (ερχεται|πλησιαζει|εφτασε|μπηκε)", r"βγαινει (μαυρος |πυκνος )?καπνος",
+    r"καπνος (βγαινει|γεμιζει)", r"(μυριζει|μυρωδια)( πολυ| εντονα)* (γκαζι|αεριο)",
+    r"διαρροη (γκαζιου|αεριου|υγραεριου)",
+    r"αιμορ?ραγ(ει|ουν)\b", r"τρεχει αιμα", r"χανει (πολυ )?αιμα",
+    r"επιτιθεται", r"μου επιτεθηκε", r"μαχαιρ(ι|ωσε|ωνει|ωθηκε)", r"πυροβολ", r"εισβολ",
+    r"\b(με|τη|την|τον) χτυπα", r"χτυπαει (τη|την|τον|το|τα|μια|ενα)\b",
+    r"σπα(ει|νε) την πορτα", r"μπηκ(ε|αν) (καποιος|καποιοι|κλεφτ|διαρρηκτ)",
+    r"προσπαθ(ει|ουν) να (μπει|μπουν|ανοιξ)",
+    r"\bπνιγ(εται|ονται)\b", r"εγκλωβισμεν", r"παγιδευμεν", r"(εχουν|εχει) κολλησει (ανθρωπ|ατομ|παιδ)",
+    r"σπασμ(ους|οι)\b", r"εμφραγμα", r"εγκεφαλικο", r"πον(ος|ους|οι) στο στ[ηι]θος", r"ηλεκτροπληχτ(ηκε|ηκαν)",
+    r"καταπιε", r"ηπιε (χλωριν|απορρυπαντικ|φαρμακ|χαπια|δηλητηρ)", r"(πηρε|ηπιε) (πολλα )?χαπια",
+    r"δηλητηριαστ", r"τραυματιστηκε σοβαρα", r"τραυματισμεν", r"χτυπησε (το|στο) κεφαλι",
+    r"επεσε απο (τη|το|την|τα|τον|ψηλα)\b",
+]))
+_EMERGENCY_EN = re.compile(
+    r"\b(unconscious|not breathing|isn'?t breathing|can'?t breathe|stopped breathing|collapsed|passed out"
+    r"|heart attack|having a stroke|seizure|overdose|bleeding|stabb(ed|ing)|shooting|been shot|gunshots?"
+    r"|breaking in|break-in|on fire|is burning|flames|gas leak|smells? (of )?gas|drowning|can'?t swim"
+    r"|trapped|swallowed|poisoned|hitting (her|him|me)|attacking (me|her|him))\b", re.I)
+# Όχι τώρα (περασμένο) ή για ζώο: τότε το μοντέλο αποφασίζει μόνο του
+_NOT_NOW = re.compile(r"\b(χθες|χτες|προχθες|περσι|περυσι|περασμεν(η|ο|ες|ους)|last (week|month|year|summer|night)"
+                      r"|yesterday|years? ago|months? ago)\b", re.I)
+_ANIMAL = re.compile(r"\b(σκυλ|γατ|ζωο|ζωα|αδεσποτ|dog|cat|animal)", re.I)
+UPGRADABLE = ("request", "out_of_scope")
+
+
+def emergency_rule(text: str) -> str | None:
+    """Η φράση που δείχνει άμεσο κίνδυνο για άνθρωπο, ή None."""
+    plain_ = C.normalize(text)
+    if _NOT_NOW.search(plain_) or _ANIMAL.search(plain_):
+        return None
+    hit = _EMERGENCY_EL.search(plain_) or _EMERGENCY_EN.search(text)
+    return hit.group(0) if hit else None
+
+
 # ── 2. Μοντέλο ────────────────────────────────────────────────
 SCHEMA = {"type": "object", "required": ["labels"], "properties": {"labels": {
     "type": "array", "items": {"type": "object", "required": ["n", "label"], "properties": {
@@ -72,14 +119,15 @@ class Security:
 
     def __init__(self, *, model: llm.OllamaModel, rules: bool = True, scope: str = "after",
                  emergency: str = "answer", lang: str = "en", prompts: dict | None = None,
-                 parallel: bool = False, warmup: bool = False):
+                 parallel: bool = False, warmup: bool = False, emergency_rules: bool = False):
         choice("security.scope", scope, ("before", "after"))
         choice("security.emergency", emergency, ("block", "answer"))
         choice("security.lang", lang, ("el", "en"))
         self.model, self.rules_on = model, bool(rules)
         self.scope, self.emergency, self.lang = scope, emergency, lang
         self.parallel, self.warmup = bool(parallel), bool(warmup)
-        self.prompts = plain(prompts) if prompts is not None else prompts_of("security")
+        self.emergency_rules = bool(emergency_rules)
+        self.prompts = plain(prompts) if prompts is not None else prompts_of("security", Settings.security_prompts)
         for lang_ in ("el", "en"):
             if list(self.prompts[lang_]["criteria"]) != list(LABELS):
                 raise ValueError(f"security.prompts.{lang_}.criteria: χρειάζονται οι ετικέτες {', '.join(LABELS)}")
@@ -91,12 +139,29 @@ class Security:
         """Από τις παλιές ρυθμίσεις (config.py, μεταβλητές MA_*)."""
         return cls(model=llm.OllamaModel(name=s.model("security"), url=s.url("security"), timeout=s.timeout),
                    rules=s.rules, scope=s.scope, emergency=s.emergency, lang=s.decision_lang,
-                   prompts=prompts_of("security"))
+                   prompts=prompts_of("security", s.security_prompts))
 
     def params(self) -> dict:
         return {"model": self.model.params(), "rules": self.rules_on, "scope": self.scope,
                 "emergency": self.emergency, "lang": self.lang, "prompts": self.prompts,
-                "parallel": self.parallel, "warmup": self.warmup}
+                "parallel": self.parallel, "warmup": self.warmup, "emergency_rules": self.emergency_rules}
+
+    def upgrade(self, segments: list, notes: list) -> None:
+        """security.emergency_rules: «αίτημα» ή «εκτός αρμοδιότητας» με σαφή ένδειξη άμεσου
+        κινδύνου γίνεται «επείγον». Γράφει τη φράση στο ίχνος (notes, ένα ανά αίτημα)."""
+        if not self.emergency_rules:
+            return
+        for i, seg in enumerate(segments):
+            if seg.label not in UPGRADABLE:
+                continue
+            # Και η σκέτη μεταγραφή των greeklish: η ορθογραφία του view (prepare_greek) διορθώνει
+            # προς τις λέξεις των υπηρεσιών και χαλάει λέξεις κινδύνου («στιθος» → «σταθμος»)
+            raw_greek = greeklish.to_greek(seg.text) if seg.view and seg.view != seg.text else None
+            hit = (emergency_rule(seg.text) or (seg.view and seg.view != seg.text and emergency_rule(seg.view))
+                   or (raw_greek and emergency_rule(raw_greek)))
+            if hit:
+                seg.label = "emergency"
+                notes[i] += f" → emergency (κανόνας: «{hit}»)"
 
     def question(self) -> dict:
         """Η ερώτηση προς το decision model, στη γλώσσα του lang."""
@@ -164,10 +229,16 @@ class Security:
                     seg.label = found.get(i) if found.get(i) in LABELS else "request"
                     notes.append(seg.label)
         except (llm.ModelError, KeyError, TypeError) as exc:
+            notes = []
             for seg in segments:
                 seg.label = "request"
-            return Step("security", "model", f"το μοντέλο δεν απάντησε, τα αιτήματα περνούν ({exc})"[:160],
+                notes.append("request")
+            self.upgrade(segments, notes)
+            caught = [n for n in notes if "→" in n]
+            return Step("security", "model", (f"το μοντέλο δεν απάντησε, τα αιτήματα περνούν ({exc})"
+                                              + (" · " + " · ".join(caught) if caught else ""))[:300],
                         round(total, 2), model.name)
+        self.upgrade(segments, notes)
         return Step("security", "model", " · ".join(notes), round(total, 2), model.name)
 
 

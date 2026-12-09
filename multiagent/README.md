@@ -168,7 +168,8 @@ venv/bin/python -m multiagent.component component=welcome 'once="…"'      # χ
 
 | Αρχείο | Τι έχει |
 |---|---|
-| `configs/security/prompts/default.yaml` | η ερώτηση και τα κριτήρια κάθε ετικέτας (el, en) για το decision model· το system prompt για LLM, με τα κριτήρια στο `{criteria}` |
+| `configs/security/prompts/default.yaml` | η ερώτηση και τα κριτήρια κάθε ετικέτας (el, en) για το decision model· το system prompt για LLM, με τα κριτήρια στο `{criteria}`· η βάση κάθε εκδοχής (προεπιλογή ως τις 9/12) |
+| `configs/security/prompts/claude_v2.yaml` | νέα κριτήρια για request, out_of_scope, manipulation και emergency (`security/prompts`· προεπιλογή από 9/12) |
 | `configs/welcome/prompts/default.yaml` | τα system prompts για τον χωρισμό σε αιτήματα (`split`) και την αναδιατύπωση (`reform`) |
 | `configs/validator/prompts/default.yaml` | οι ερωτήσεις μετά το BERT (`fit`, `pick`, με τη βεβαιότητα του BERT στο `{conf}`) και του τελικού ελέγχου (`answers`)· τα system prompts για LLM |
 | `configs/validator/topics/written_pol.yaml` | τα θέματα που ο Validator βλέπει αντί για τα αυτόματα (`validator/topics`· προεπιλογή από 8/12): το `written.yaml` αυτούσιο και 6 θέματα για την Πολεοδομία |

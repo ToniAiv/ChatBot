@@ -1,0 +1,15 @@
+# @package _global_
+# Βήμα 7 του οδηγού (multiagent/sets/README.md): όλη η ροή με τα prompts claude_v2 του Security,
+# δίπλα στα σημερινά (default), πριν αλλάξει η προεπιλογή. Ίδια μηχανή, ίδιες υπόλοιπες ρυθμίσεις.
+# Μόνο ό,τι μπορεί να αλλάξει: τα μηνύματα όπου ο Security μόνος του δίνει άλλη ετικέτα με τις δύο
+# εκδοχές (configs/sweep/security_diff_claude.yaml → reports/security_diff_*.csv) και όλα τα σύνθετα,
+# όπου ο χωρισμός σε αιτήματα δίνει στον Security κομμάτια αντί για ολόκληρο το μήνυμα.
+# Όλη η ροή σε όλα (holdout6, compound, security) θέλει ~2,5 ώρες σε GPU 8 GB.
+#   venv/bin/python -m multiagent.measure -m +sweep=security_pipeline_claude
+hydra:
+  sweeper:
+    params:
+      security/prompts: default,claude_v2
+measure:
+  sets: [reports/security_diff_holdout6.csv, reports/security_diff_security.csv, compound]
+  out: multiagent_security_pipeline.csv
