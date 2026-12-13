@@ -40,7 +40,8 @@ reply.text, reply.options, reply.trace
 
 | Αρχείο | Κλάση | Δουλειά | Μοντέλο |
 |---|---|---|---|
-| `welcome.py` | `Welcome` | χαιρετισμοί· χωρίζει το μήνυμα σε αιτήματα· αναδιατυπώνει (case 1)· ενώνει τις απαντήσεις | LLM για χωρισμό και αναδιατύπωση |
+| `welcome.py` | `Welcome` | χαιρετισμοί· χωρίζει το μήνυμα σε αιτήματα· ενώνει τις απαντήσεις | LLM για χωρισμό |
+| `reform.py` | `Reform` | case 1: ξαναγράφει ένα αίτημα που BERT και Validator δεν αναγνώρισαν, και το BERT ξανατρέχει (ως τις 7/12 στον Welcome) | LLM |
 | `security.py` | `Security` | κανόνες σε όλο το μήνυμα, μετά ετικέτα ανά αίτημα: αίτημα, εκτός αρμοδιότητας, χειραγώγηση, προσβολή, επείγον | decision model ή LLM |
 | `classifier.py` | `Classifier` | το pipeline του σημερινού bot: υποψήφιοι προορισμοί και έτοιμα κείμενα | κανένα LLM |
 | `validator.py` | `Validator` | μετά το BERT: ποια υπηρεσία ζητά ο πολίτης; πριν τον πολίτη: απαντά το κείμενο στο αίτημα; | decision model ή LLM |
@@ -58,7 +59,9 @@ configs/
   hydra/default.yaml       φάκελος ανά εκτέλεση: outputs/<script>/<ημερομηνία_ώρα>/
   model/                   ένα αρχείο ανά μοντέλο: tev1_4b, qwen3_4b, qwen3_14b, και fail (αποτυγχάνει πάντα)
   welcome/default.yaml     Welcome
-  welcome/prompts/         τα prompts του Welcome (χωρισμός, αναδιατύπωση)
+  welcome/prompts/         τα prompts του Welcome (χωρισμός)
+  reform/                  Reform (case 1): default · off (χωρίς αναδιατύπωση)
+  reform/prompts/          το system prompt του Reform
   security/                Security: default · off (χωρίς) · fixed (ετικέτα που δίνουμε εμείς)
   security/prompts/        τα prompts του Security
   classifier/              το BERT του bot: bert · fixed (intent που δίνουμε εμείς)
@@ -82,7 +85,7 @@ configs/
 | `ollama_url`, `<agent>.model.url` | `MA_OLLAMA_URL`, `MA_URL_<ΡΟΛΟΣ>` | ο server του Ollama, για όλους ή για ένα μοντέλο |
 | `security.rules` | `MA_RULES` | κανόνες του Security πριν από το μοντέλο |
 | `welcome.split` | `MA_SPLIT` | χωρισμός σε αιτήματα |
-| `welcome.reform` | `MA_REFORM` | αναδιατύπωση (case 1) |
+| `reform.enabled` · `reform=off` | `MA_REFORM` | αναδιατύπωση (case 1) |
 | `validator.final` | `MA_FINAL` | τελικός Validator |
 | `security.scope` | `MA_SCOPE` | `after` (προεπιλογή): το αίτημα περνά στο BERT και το «εκτός αρμοδιότητας» μετρά μόνο αν ο Validator δεν εγκρίνει υπηρεσία· `before`: κόβει πριν από το BERT, όπως στο σχήμα |
 | `decision_lang` | `MA_DECISION_LANG` | `en` (προεπιλογή) ή `el`: γλώσσα των ερωτήσεων προς το decision model |
@@ -148,7 +151,7 @@ v.scores, v.p_none, v.confidence   # όλη η απάντηση του decision 
 | `validator=fixed validator.pick=none` | ο Validator δεν εγκρίνει ποτέ (`first`: πάντα την πρώτη υποψήφια· `bert`: όπως το bot) |
 | `validator=fixed validator.pick=first validator.unsure=true` | κάθε απάντηση που εγκρίνει είναι «αβέβαιη», με τις 2 επόμενες του BERT (`judge`) |
 | `classifier=fixed 'classifier.intent="βεβαιωση_κατοικιας"' classifier.confidence=0.6` | το BERT «λέει» πάντα αυτό το intent, με αυτή τη βεβαιότητα |
-| `welcome.split=false` · `welcome.reform=false` | χωρίς χωρισμό σε αιτήματα · χωρίς αναδιατύπωση |
+| `welcome.split=false` · `reform=off` | χωρίς χωρισμό σε αιτήματα · χωρίς αναδιατύπωση |
 | `model@security.model=fail` | το μοντέλο ενός agent αποτυγχάνει (εδώ του Security): τι κάνει ο agent χωρίς απάντηση |
 
 Ένα κομμάτι μόνο του, σε ένα μήνυμα, με όσα βγάζει πριν από το υπόλοιπο pipeline:
@@ -168,7 +171,8 @@ venv/bin/python -m multiagent.component component=welcome 'once="…"'      # χ
 | Αρχείο | Τι έχει |
 |---|---|
 | `configs/security/prompts/default.yaml` | η ερώτηση και τα κριτήρια κάθε ετικέτας (el, en) για το decision model· το system prompt για LLM, με τα κριτήρια στο `{criteria}` |
-| `configs/welcome/prompts/default.yaml` | τα system prompts για τον χωρισμό σε αιτήματα (`split`) και την αναδιατύπωση (`reform`) |
+| `configs/welcome/prompts/default.yaml` | το system prompt για τον χωρισμό σε αιτήματα (`split`) |
+| `configs/reform/prompts/default.yaml` | το system prompt για την αναδιατύπωση (`system`) |
 | `configs/validator/prompts/default.yaml` | οι ερωτήσεις μετά το BERT (`fit`, `pick`, με τη βεβαιότητα του BERT στο `{conf}`) και του τελικού ελέγχου (`answers`)· τα system prompts για LLM |
 | `configs/validator/topics/written.yaml` | 6 θέματα για το Ληξιαρχείο, το Δημοτολόγιο και το Μητρώο Αρρένων, που ο Validator βλέπει αντί για τα αυτόματα (`validator/topics`) |
 | `configs/validator/topics/written_pol.yaml` | το `written.yaml` αυτούσιο και 6 θέματα για την Πολεοδομία (`validator/topics=written_pol`· υποψήφια από 7/12, όχι προεπιλογή) |

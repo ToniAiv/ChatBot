@@ -2,6 +2,7 @@
 # έτοιμοι, ο καθένας από το δικό του αρχείο.
 _target_: multiagent.pipeline.Pipeline
 welcome: ${welcome}
+reform: ${reform}
 security: ${security}
 classifier: ${classifier}
 validator: ${validator}

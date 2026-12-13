@@ -1,0 +1,8 @@
+# Χωρίς αναδιατύπωση: όταν ο Validator δεν εγκρίνει υπηρεσία, κατευθείαν case 2 (κουμπιά).
+#   ./run.sh agents reform=off
+defaults:
+  - prompts: default
+  - _self_
+
+_target_: multiagent.reform.Reform
+enabled: false       # το μοντέλο (model@reform.model) μένει, αλλά δεν καλείται

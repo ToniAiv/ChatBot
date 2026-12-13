@@ -3,15 +3,16 @@ Welcome agent: παραλαμβάνει το μήνυμα και δίνει τη
 
   smalltalk  χαιρετισμοί και «ευχαριστώ», όπως στο σημερινό bot (χωρίς μοντέλο)
   split      χωρίζει το μήνυμα σε αιτήματα
-  reform     case 1 του σχήματος: ξαναγράφει ένα αίτημα που δεν αναγνωρίστηκε
   compose    ενώνει τις απαντήσεις των αιτημάτων σε ένα κείμενο
+
+Την αναδιατύπωση (case 1 του σχήματος) την κάνει από 7/12 ο Reform agent (multiagent/reform.py).
 
 Ο Welcome δεν γράφει ο ίδιος το κείμενο της απάντησης: τα κείμενα και τα
 στοιχεία επικοινωνίας έρχονται από τους πίνακες του bot. Το μοντέλο του
-χρησιμοποιείται μόνο για να κόψει και να αναδιατυπώσει.
+χρησιμοποιείται μόνο για να κόψει το μήνυμα σε αιτήματα.
 
-Ο agent είναι η κλάση Welcome· ρυθμίσεις στο configs/welcome/default.yaml. Τα system prompts
-του (χωρισμός, αναδιατύπωση) έρχονται από το configs/welcome/prompts/.
+Ο agent είναι η κλάση Welcome· ρυθμίσεις στο configs/welcome/default.yaml. Το system prompt
+του χωρισμού έρχεται από το configs/welcome/prompts/.
 """
 from __future__ import annotations
 
@@ -99,10 +100,6 @@ def verbatim(part: str, message: str) -> bool:
     return all(any(t == m for m in rest) for t in _tokens(part))
 
 
-# ── case 1: αναδιατύπωση ─────────────────────────────────────
-SCHEMA_REFORM = {"type": "object", "required": ["text"], "properties": {"text": {"type": "string"}}}
-
-
 # ── σύνθεση ───────────────────────────────────────────────────
 def _short(text: str, n: int = 70) -> str:
     text = re.sub(r"\s+", " ", text).strip()
@@ -142,34 +139,28 @@ def compose(segments: list, lang: str) -> tuple:
 
 
 class Welcome:
-    """Ο Welcome agent: παραλαβή, χωρισμός σε αιτήματα, αναδιατύπωση, σύνθεση της απάντησης."""
+    """Ο Welcome agent: παραλαβή, χωρισμός σε αιτήματα, σύνθεση της απάντησης."""
 
-    def __init__(self, *, split_model: llm.OllamaModel | None = None,
-                 reform_model: llm.OllamaModel | None = None, split: bool = True,
-                 split_langs: str = "all", reform: bool = True, prompts: dict | None = None):
+    def __init__(self, *, split_model: llm.OllamaModel | None = None, split: bool = True,
+                 split_langs: str = "all", prompts: dict | None = None):
         choice("welcome.split_langs", split_langs, ("el", "all"))
         if split and split_model is None:
             raise ValueError("welcome.split_model: χρειάζεται μοντέλο όταν split: true")
-        if reform and reform_model is None:
-            raise ValueError("welcome.reform_model: χρειάζεται μοντέλο όταν reform: true")
-        self.split_model, self.reform_model = split_model, reform_model
-        self.split_on, self.split_langs, self.reform_on = bool(split), split_langs, bool(reform)
+        self.split_model = split_model
+        self.split_on, self.split_langs = bool(split), split_langs
         self.prompts = plain(prompts) if prompts is not None else prompts_of("welcome")
-        if not {"split", "reform"} <= set(self.prompts):
-            raise ValueError("welcome.prompts: χρειάζονται τα split και reform")
+        if "split" not in self.prompts:
+            raise ValueError("welcome.prompts: χρειάζεται το split")
 
     @classmethod
     def from_settings(cls, s: Settings) -> Welcome:
         """Από τις παλιές ρυθμίσεις (config.py, μεταβλητές MA_*)."""
         return cls(split_model=llm.OllamaModel(name=s.model("split"), url=s.url("split"), timeout=s.timeout),
-                   reform_model=llm.OllamaModel(name=s.model("reform"), url=s.url("reform"), timeout=s.timeout),
-                   split=s.split, split_langs=s.split_langs, reform=s.reform, prompts=prompts_of("welcome"))
+                   split=s.split, split_langs=s.split_langs, prompts=prompts_of("welcome"))
 
     def params(self) -> dict:
         return {"split_model": self.split_model.params() if self.split_model else None,
-                "reform_model": self.reform_model.params() if self.reform_model else None,
-                "split": self.split_on, "split_langs": self.split_langs, "reform": self.reform_on,
-                "prompts": self.prompts}
+                "split": self.split_on, "split_langs": self.split_langs, "prompts": self.prompts}
 
     # Χωρίς μοντέλο: ίδια σε κάθε ρύθμιση
     language_of = staticmethod(language_of)
@@ -202,27 +193,7 @@ class Welcome:
             return [text], parts[0], Step("welcome", "split", f"1 αίτημα, απόσπασμα: {parts[0]}", secs, model.name)
         return [text], "", Step("welcome", "split", "1 αίτημα", secs, model.name)
 
-    def reform(self, text: str) -> tuple:
-        """Case 1: (νέα διατύπωση ή None, γραμμή ίχνους)."""
-        model = self.reform_model
-        try:
-            # 300 tokens: με 120 το JSON κοβόταν στη μέση στα φλύαρα μηνύματα (8 φορές στη μέτρηση 13/11).
-            out, secs = model.chat_json(self.prompts["reform"], text, SCHEMA_REFORM, num_predict=300)
-        except llm.ModelError as exc:
-            return None, Step("welcome", "reform", f"το μοντέλο δεν απάντησε ({exc})"[:160], 0.0, model.name)
-        new = re.sub(r"\s+", " ", str(out.get("text", ""))).strip()
-        words = _tokens(new)
-        # Ελληνική πρόταση, χωρίς αριθμούς και χωρίς να είναι το ίδιο το αίτημα.
-        greek = sum("α" <= c <= "ω" for c in C.normalize(new)) >= 0.6 * max(1, sum(c.isalpha() for c in new))
-        if not (2 <= len(words) <= 30) or not greek or re.search(r"\d{3,}", new) or words == _tokens(text):
-            return None, Step("welcome", "reform", f"απορρίφθηκε: {new}"[:160], secs, model.name)
-        return new, Step("welcome", "reform", new, secs, model.name)
-
 
 # Ο παλιός τρόπος (μεταβλητές MA_*): οι ίδιες μέθοδοι, με ρυθμίσεις από το config.py.
 def split(text: str, settings: Settings) -> tuple:
     return Welcome.from_settings(settings).split(text)
-
-
-def reform(text: str, settings: Settings) -> tuple:
-    return Welcome.from_settings(settings).reform(text)

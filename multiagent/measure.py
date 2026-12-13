@@ -31,7 +31,7 @@ def main(cfg: DictConfig) -> None:
 
     name = cfg.measure.name or HydraConfig.get().job.override_dirname or "default"
     pipe = instantiate(cfg.pipeline)
-    llm.require([m for m in (pipe.welcome.split_model, pipe.welcome.reform_model, pipe.security.model,
+    llm.require([m for m in (pipe.welcome.split_model, (pipe.reform.model if pipe.reform.enabled else None), pipe.security.model,
                              pipe.validator.model, pipe.validator.final_model) if m is not None])
     pipe.classifier.load()
     print(f"\n«{name}»\n{pipe.describe()}\n")

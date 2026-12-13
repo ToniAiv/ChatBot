@@ -16,7 +16,7 @@
 | `security` | βάζει ετικέτα σε κάθε αίτημα: αίτημα, εκτός αρμοδιότητας, χειραγώγηση, προσβολή, επείγον | `configs/security/prompts/`, μοντέλο, `decision_lang`, `security.rules` | σωστή ετικέτα, αιτήματα που κόπηκαν, χειραγώγηση που πέρασε, επείγοντα |
 | `validator` | διαλέγει την υπηρεσία ανάμεσα στις πρώτες του BERT, ή «καμία» | `configs/validator/prompts/`, μοντέλο, `validator.mode`, `.text`, `.hint`, `.threshold` | σωστή επιλογή, λάθος επιλογή, «καμία» ενώ η σωστή ήταν στις υποψήφιες |
 | `split` | χωρίζει το μήνυμα σε αιτήματα | το `split` του `configs/welcome/prompts/`, μοντέλο, `welcome.split_langs` | σωστός αριθμός αιτημάτων |
-| `reform` | ξαναγράφει ένα αίτημα που το BERT δεν κατάλαβε | το `reform` του `configs/welcome/prompts/`, μοντέλο | αν μετά το BERT βρίσκει τη σωστή υπηρεσία |
+| `reform` | ξαναγράφει ένα αίτημα που το BERT δεν κατάλαβε | το `system` του `configs/reform/prompts/`, μοντέλο (`model@reform.model`) | αν μετά το BERT βρίσκει τη σωστή υπηρεσία |
 
 ## 0. Προετοιμασία
 

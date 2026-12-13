@@ -8,6 +8,7 @@
 #
 # Κάθε κομμάτι μπορεί να λείπει ή να δίνει απάντηση που ορίζουμε εμείς:
 #   python -m multiagent.chat security=off                     χωρίς Security
+#   python -m multiagent.chat reform=off                       χωρίς αναδιατύπωση (case 1)
 #   python -m multiagent.chat security=fixed security.label=emergency    ο Security «λέει» επείγον
 #   python -m multiagent.chat validator=fixed validator.pick=none        ο Validator δεν εγκρίνει ποτέ
 #   python -m multiagent.chat model@validator.model=fail       το μοντέλο του Validator αποτυγχάνει
@@ -26,13 +27,14 @@ defaults:
   - _self_
   - hydra: default
   - welcome: default
+  - reform: default
   - security: default
   - classifier: bert
   - validator: default
   - pipeline: default
   # Ποιο μοντέλο παίρνει κάθε agent (ένα αρχείο ανά μοντέλο στο configs/model/)
   - model@welcome.split_model: qwen3_4b
-  - model@welcome.reform_model: qwen3_4b
+  - model@reform.model: qwen3_4b
   - model@security.model: tev1_4b
   - model@validator.model: tev1_4b
   - model@validator.final_model: tev1_4b

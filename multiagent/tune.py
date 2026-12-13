@@ -29,7 +29,8 @@
              BERT μόνο του (διόρθωσε / χάλασε, McNemar). Με παραλλαγές στο ίδιο σετ (στήλες variant,
              of: scripts/make_validator_variants.py): πόσες κράτησαν την επιλογή της αρχικής
   split      σωστός αριθμός αιτημάτων· χώρισε χωρίς λόγο· δεν χώρισε· άλλαξε τις λέξεις
-  reform     στα αβέβαια του BERT: η αναδιατύπωση βοήθησε, οδήγησε σε λάθος, ή απορρίφθηκε
+  reform     στα αβέβαια του BERT: η αναδιατύπωση βοήθησε, οδήγησε σε λάθος, ή απορρίφθηκε· και πόσες
+             φορές η σωστή είναι η 1η του BERT (το πρώτο κουμπί όταν μένει αβέβαιο), πριν και μετά
   final      ο τελικός έλεγχος του Validator: «όχι» σε λάθος απάντηση (recall), «όχι» σε σωστή
              (ψευδής συναγερμός), precision του «όχι» (σετ: scripts/make_final_set.py)
 
@@ -75,7 +76,8 @@ FIELDS = {
                  + ["others_ok", "family_ok", "confidence", "p_none", "margin", "rank_bert", "rank_validator", "seconds",
                     "detail", "text"],
     "split": ["config", "set", "id", "expect", "got", "outcome", "model", "seconds", "detail", "text"],
-    "reform": ["config", "set", "id", "bert", "outcome", "new", "after", "seconds", "detail", "text"],
+    "reform": ["config", "set", "id", "bert", "outcome", "new", "after", "first_right_before", "first_right_after",
+               "seconds", "detail", "text"],
     "final": ["config", "set", "id", "of", "type", "expect", "service", "got", "right", "outcome", "seconds", "detail",
               "text"],
 }
@@ -214,8 +216,8 @@ def _reform(E, pipe, q: dict) -> dict | None:
     cls = pipe.classifier.classify(q["text"])
     if cls.confident or cls.error:
         return None                                  # η αναδιατύπωση τρέχει μόνο όταν το BERT δεν βρίσκει
-    new, step = pipe.welcome.reform(q["text"])
-    after = ""
+    new, step = pipe.reform.rewrite(q["text"])
+    after, first_after = "", ""
     if not new:
         outcome = "απορρίφθηκε"
     else:
@@ -225,8 +227,12 @@ def _reform(E, pipe, q: dict) -> dict | None:
             outcome = "βοήθησε" if _hit(E, pipe, again.candidates[0], again, targets) else "οδήγησε σε λάθος"
         else:
             outcome = "το BERT έμεινε αβέβαιο"
+        first_after = bool(again.top) and _hit(E, pipe, again.top[0], again, targets)
+    # Η 1η του BERT, όποια βεβαιότητα κι αν έχει (όπως το bert_right του Validator): όταν μένει αβέβαιο,
+    # είναι το πρώτο που βλέπει ο πολίτης στα κουμπιά (case 2). Κενό μετά, όταν η διατύπωση απορρίφθηκε.
     return {"bert": _describe(cls), "outcome": outcome, "new": new or "", "after": after,
-            "seconds": step.seconds, "detail": step.detail}
+            "first_right_before": bool(cls.top) and _hit(E, pipe, cls.top[0], cls, targets),
+            "first_right_after": first_after, "seconds": step.seconds, "detail": step.detail}
 
 
 def _final(E, pipe, q: dict) -> dict | None:
@@ -438,9 +444,25 @@ def summary(agent: str, rows: list, costs: dict | None = None) -> list:
     else:
         out = [("βοήθησε (το BERT βρήκε τη σωστή)", share(count["βοήθησε"], n)),
                ("οδήγησε σε λάθος", share(count["οδήγησε σε λάθος"], n)),
-               ("το BERT έμεινε αβέβαιο", share(count["το BERT έμεινε αβέβαιο"], n)),
-               ("απορρίφθηκε", share(count["απορρίφθηκε"], n))]
+               ("το BERT έμεινε αβέβαιο", share(count["το BERT έμεινε αβέβαιο"], n))]
+        out += _first_right_lines(rows, share)[:1]
+        out += [("απορρίφθηκε", share(count["απορρίφθηκε"], n))]
+        out += _first_right_lines(rows, share)[1:]
     return [("ερωτήσεις", str(n))] + out + [("διάμεσος χρόνος (s)", f"{secs:.1f}")]
+
+
+def _first_right_lines(rows: list, share) -> list:
+    """Reform: πόσες φορές η σωστή υπηρεσία είναι η 1η του BERT, όποια βεβαιότητα κι αν έχει.
+    Χωρίς τον Reform μετρά η 1η πριν· με τον Reform, η 1η μετά (ή πριν, όταν η διατύπωση απορρίφθηκε,
+    γιατί τότε το bot συνεχίζει με το αρχικό). Γραμμές πριν από τις 13/12 δεν έχουν τις στήλες: τίποτα."""
+    if not rows or any(r.get("first_right_before") in (None, "") for r in rows):
+        return []
+    unsure_first = sum(r["outcome"] == "το BERT έμεινε αβέβαιο" and _b(r.get("first_right_after")) for r in rows)
+    before = sum(_b(r["first_right_before"]) for r in rows)
+    after = sum(_b(r["first_right_after"]) if r.get("first_right_after") not in (None, "") else
+                _b(r["first_right_before"]) for r in rows)
+    return [("  … αλλά η σωστή είναι πρώτη", share(unsure_first, len(rows))),
+            ("η σωστή πρώτη: χωρίς → με τον Reform", f"{before} → {after}")]
 
 
 def show(agent: str, name: str, rows: list, costs: dict | None = None) -> None:
@@ -518,7 +540,7 @@ def main(cfg: DictConfig) -> None:
         run = functools.partial(_validator, probe=t.probe)
     pipe = instantiate(cfg.pipeline)
     models = {"security": [pipe.security.model], "validator": [pipe.validator.model],
-              "split": [pipe.welcome.split_model], "reform": [pipe.welcome.reform_model],
+              "split": [pipe.welcome.split_model], "reform": [pipe.reform.model],
               "final": [pipe.validator.final_model]}[t.agent]
     llm.require([m for m in models if m is not None])
     pipe.classifier.load()

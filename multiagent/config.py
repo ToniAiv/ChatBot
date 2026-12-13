@@ -37,7 +37,7 @@ OLLAMA_URL = os.environ.get("MA_OLLAMA_URL", "http://localhost:11434").rstrip("/
 #   split      Welcome: χωρισμός του μηνύματος σε αιτήματα
 #   security   Security: εκτός αρμοδιότητας, χειραγώγηση, προσβολές, επείγον
 #   validator  Validator μετά το BERT: ταιριάζει η υπηρεσία στο αίτημα;
-#   reform     Welcome, case 1: αναδιατύπωση του αιτήματος
+#   reform     Reform, case 1: αναδιατύπωση του αιτήματος (ως τις 7/12 στον Welcome)
 #   final      Validator πριν τον πολίτη: απαντά η απάντηση στο αίτημα;
 ROLES = ("split", "security", "validator", "reform", "final")
 

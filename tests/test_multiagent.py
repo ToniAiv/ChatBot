@@ -119,7 +119,7 @@ class Prompts(unittest.TestCase):
         self.assertEqual(list(p.security.prompts["el"]["criteria"]), list(security.LABELS))
         for label in security.LABELS:
             self.assertIn(f'- "{label}":', p.security.system())
-        self.assertTrue(p.welcome.prompts["split"] and p.welcome.prompts["reform"])
+        self.assertTrue(p.welcome.prompts["split"] and p.reform.prompts["system"])
         self.assertIn("{conf}", p.validator.prompts["en"]["pick"]["hint"])
 
     def test_one_prompt_can_change_from_the_command_line(self):

@@ -14,7 +14,7 @@
     6. Validator  ταιριάζει κάποιος;
                     όχι, και ο Security είπε «εκτός αρμοδιότητας» → απάντηση «άλλος
                           φορέας», με τις επιλογές του BERT αν υπάρχουν
-                    όχι → case 1: ο Welcome αναδιατυπώνει και το BERT ξανατρέχει
+                    όχι → case 1: ο Reform αναδιατυπώνει και το BERT ξανατρέχει
                           (χωρίς Security: το αίτημα έχει ήδη εγκριθεί)
                     πάλι όχι → case 2: ερώτηση προς τον πολίτη
     7. Welcome    σύνθεση: απαντήσεις για όσα λύθηκαν + ερώτηση για όσα όχι
@@ -41,6 +41,7 @@ import connector as C
 from multiagent import classifier, config, welcome
 from multiagent.classifier import Classifier
 from multiagent.config import choice
+from multiagent.reform import Reform
 from multiagent.security import Security
 from multiagent.state import Reply, Segment, Session, Step
 from multiagent.validator import Validator
@@ -74,28 +75,29 @@ class Pipeline:
     """Η σειρά των βημάτων για ένα μήνυμα, με τους agents που του δίνονται."""
 
     def __init__(self, *, welcome: Welcome, security: Security, classifier: Classifier,
-                 validator: Validator, greeklish: str = "greek"):
+                 validator: Validator, reform: Reform, greeklish: str = "greek"):
         choice("pipeline.greeklish", greeklish, ("raw", "greek"))
         self.welcome, self.security, self.classifier, self.validator = welcome, security, classifier, validator
+        self.reform = reform
         self.greeklish = greeklish
 
     @classmethod
     def from_settings(cls, s: config.Settings) -> Pipeline:
         """Από τις παλιές ρυθμίσεις (config.py, μεταβλητές MA_*)."""
         return cls(welcome=Welcome.from_settings(s), security=Security.from_settings(s), classifier=Classifier(),
-                   validator=Validator.from_settings(s), greeklish=s.greeklish)
+                   validator=Validator.from_settings(s), reform=Reform.from_settings(s), greeklish=s.greeklish)
 
     def params(self) -> dict:
         """Όλες οι ρυθμίσεις των κομματιών (για σύγκριση δύο τρόπων κατασκευής)."""
         return {"welcome": self.welcome.params(), "security": self.security.params(),
                 "classifier": self.classifier.params(), "validator": self.validator.params(),
-                "greeklish": self.greeklish}
+                "reform": self.reform.params(), "greeklish": self.greeklish}
 
     def describe(self) -> str:
         """Ποια μοντέλα και ποιες βασικές ρυθμίσεις, σε δύο γραμμές."""
-        w, s, v = self.welcome, self.security, self.validator
+        w, s, v, r = self.welcome, self.security, self.validator, self.reform
         roles = (("split", w.split_model), ("security", s.model), ("validator", v.model),
-                 ("reform", w.reform_model), ("final", v.final_model))
+                 ("reform", r.model if r.enabled else None), ("final", v.final_model))
         return ("Μοντέλα: " + ", ".join(f"{r}={m.name}" for r, m in roles if m)
                 + f"\n«Εκτός αρμοδιότητας»: {s.scope} BERT · ερωτήσεις decision model: {s.lang}"
                 + f" · «επείγον»: {s.emergency} · χωρισμός: {w.split_langs}"
@@ -134,8 +136,8 @@ class Pipeline:
             seg.chosen, seg.how = chosen, _how(cls, chosen)
         elif outside or urgent:
             pass        # χωρίς case 1: δεν ψάχνουμε υπηρεσία με το ζόρι για ό,τι ο Security ξεχώρισε
-        elif self.welcome.reform_on and not cls.error:
-            new, step = self.welcome.reform(seg.text)                 # case 1
+        elif self.reform.enabled and not cls.error:
+            new, step = self.reform.rewrite(seg.text)                 # case 1: ο Reform agent
             trace.append(step)
             if new:
                 again = self._classify(new, None, trace, " (αναδιατύπωση)")

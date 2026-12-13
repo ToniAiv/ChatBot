@@ -1,5 +1,5 @@
 """
-Κοινά βοηθητικά των ελέγχων (tests/test_multiagent.py, tests/test_validator.py), όλα χωρίς Ollama: η ρίζα
+Κοινά βοηθητικά των ελέγχων (tests/test_multiagent.py, tests/test_validator.py, tests/test_reform.py), όλα χωρίς Ollama: η ρίζα
 του repo στο sys.path, οι ρυθμίσεις που κάνουν κάθε μοντέλο να αποτυγχάνει, ένα αποτέλεσμα του BERT με τρεις
 υποψήφιες και «δοσμένα» μοντέλα που δίνουν πάντα την ίδια απάντηση. Δεν έχει δικούς του ελέγχους
 (το unittest τρέχει μόνο τα test_*.py).
@@ -16,7 +16,7 @@ from multiagent import build, llm, welcome                  # noqa: E402
 from multiagent.state import Candidate, Classification      # noqa: E402
 
 # Χωρίς Ollama: κάθε μοντέλο αποτυγχάνει, εκτός αν το κομμάτι του είναι «δοσμένο»
-NO_OLLAMA = ["model@welcome.split_model=fail", "model@welcome.reform_model=fail",
+NO_OLLAMA = ["model@welcome.split_model=fail", "model@reform.model=fail",
              "model@security.model=fail", "model@validator.model=fail", "model@validator.final_model=fail"]
 CLEAR = "θέλω βεβαίωση μόνιμης κατοικίας"          # το BERT είναι σίγουρο (0,97)
 EL = welcome.TEXT["el"]

@@ -5,6 +5,7 @@
     venv/bin/python -m multiagent.component component=classifier 'once="θέλω βεβαίωση κατοικίας"'
     venv/bin/python -m multiagent.component component=validator 'once="…"'   πρώτα το BERT, μετά ο Validator
     venv/bin/python -m multiagent.component component=welcome 'once="…"'     χωρισμός σε αιτήματα
+    venv/bin/python -m multiagent.component component=reform 'once="…"'      αναδιατύπωση (case 1), μετά το BERT ξανά
     venv/bin/python -m multiagent.component component=pipeline 'once="…"'    όλη η ροή, όπως το chat
 
 Δέχεται τις ίδιες αλλαγές με το multiagent.chat, π.χ. model@security.model=qwen3_4b.
@@ -23,7 +24,7 @@ from multiagent.config import choice
 from multiagent.pipeline import _describe
 from multiagent.state import Segment
 
-PARTS = ("welcome", "security", "classifier", "validator", "pipeline")
+PARTS = ("welcome", "security", "classifier", "validator", "reform", "pipeline")
 
 
 def _step(step) -> None:
@@ -69,6 +70,17 @@ def main(cfg: DictConfig) -> None:
         seg = Segment(text, view=view)
         _step(pipe.security.check([seg]))
         print(f"Ετικέτα: {seg.label} · κόβεται πριν από το BERT: {'ναι' if pipe.security.blocks(seg.label) else 'όχι'}")
+
+    elif cfg.component == "reform":
+        print(f"BERT πριν: {_describe(pipe.classifier.classify(text))}")
+        if not pipe.reform.enabled:
+            print("Ο Reform είναι κλειστός (reform=off).")
+            return
+        new, step = pipe.reform.rewrite(text)
+        _step(step)
+        if new:
+            print(f"Νέα διατύπωση: {new}")
+            print(f"BERT μετά: {_describe(pipe.classifier.classify(new))}")
 
     elif cfg.component == "classifier":
         cls = pipe.classifier.classify(text)

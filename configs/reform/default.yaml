@@ -1,0 +1,10 @@
+# Reform: case 1 του σχήματος. Όταν ο Validator δεν εγκρίνει υπηρεσία, ξαναγράφει το αίτημα
+# και το BERT ξανατρέχει στη νέα διατύπωση. Ως τις 7/12 το έκανε ο Welcome.
+# Άλλη εκδοχή: reform=off (χωρίς αναδιατύπωση).
+defaults:
+  - prompts: default  # το system prompt του (configs/reform/prompts/) · άλλη εκδοχή: reform/prompts=<όνομα>
+  - _self_
+
+_target_: multiagent.reform.Reform
+enabled: true
+model: ???            # από το configs/model/ (λίστα defaults στο configs/multiagent.yaml)
