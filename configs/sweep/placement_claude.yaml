@@ -1,0 +1,11 @@
+# @package _global_
+# Πού τρέχει το qwen3:4b του Welcome: όπως αποφασίσει το Ollama (gpu) ή μόνο στη CPU (cpu), σε όλη τη ροή,
+# στα σύνθετα μηνύματα (compound, 16), όπου ο χωρισμός τρέχει πάντα. Χρόνος ανά μήνυμα και ίδιες απαντήσεις;
+#   venv/bin/python -m multiagent.measure -m +sweep=placement_claude
+hydra:
+  sweeper:
+    params:
+      +placement: gpu,cpu
+measure:
+  sets: [compound]
+  out: multiagent_placement_claude.csv

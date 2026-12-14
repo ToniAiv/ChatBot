@@ -5,6 +5,7 @@
 #   python -m multiagent.chat security.scope=before            αλλαγή μίας τιμής
 #   python -m multiagent.chat model@security.model=qwen3_4b    άλλο μοντέλο για έναν agent
 #   python -m multiagent.chat print_config=true                τύπωσε όλο το config στην αρχή
+#   python -m multiagent.chat +placement=cpu                   GPU ως 8 GB: το qwen3:4b στη CPU, χωρίς αλλαγές μοντέλων
 #
 # Κάθε κομμάτι μπορεί να λείπει ή να δίνει απάντηση που ορίζουμε εμείς:
 #   python -m multiagent.chat security=off                     χωρίς Security

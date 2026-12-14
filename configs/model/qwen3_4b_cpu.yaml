@@ -1,0 +1,9 @@
+# Το qwen3:4b μόνο στη CPU (num_gpu: 0), για μηχανές όπου δεν χωρά δίπλα στο tev1:4b στη GPU.
+# Σε GPU 8 GB (RX 7600, 14/12) το tev1:4b ξαναφορτωνόταν σε κάθε μήνυμα μετά από το qwen3:4b
+# (2,3 s → ~10 s)· με το qwen3:4b στη CPU μένουν φορτωμένα και τα δύο. Σε Mac ή GPU ≥ 12 GB δεν χρειάζεται.
+#   ./run.sh agents model@welcome.split_model=qwen3_4b_cpu model@welcome.reform_model=qwen3_4b_cpu
+_target_: multiagent.llm.OllamaModel
+name: "qwen3:4b"
+url: ${ollama_url}
+timeout: ${timeout}
+num_gpu: 0

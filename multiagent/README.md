@@ -20,7 +20,16 @@
 ./run.sh agents security.scope=before            # αλλαγή μίας τιμής
 ./run.sh agents model@security.model=qwen3_4b    # άλλο μοντέλο για τον Security
 ./run.sh agents print_config=true                # τύπωσε όλο το config στην αρχή
+./run.sh agents +placement=cpu                   # μηχανές με GPU ως 8 GB: δείτε παρακάτω
 ```
+
+**Μηχανές με GPU ως 8 GB (π.χ. RX 7600, RTX 3060 Ti/4060):** το `tev1:4b` (5,3 GB) και το `qwen3:4b`
+(3,0 GB) δεν χωρούν μαζί, και το Ollama τα αλλάζει σε κάθε μήνυμα (~10 s κάθε φορά). Με
+`+placement=cpu` το `qwen3:4b` του Welcome τρέχει στη CPU και το `tev1:4b` μένει στη GPU: σε RX 7600
+(14/12) διάμεσος 29 → 23 s ανά σύνθετο μήνυμα, κύκλος απλού μηνύματος 20 → 12 s, ίδιες απαντήσεις
+(`configs/sweep/placement_claude.yaml`). Σε Mac (κοινή μνήμη) ή GPU από 12 GB δεν χρειάζεται: εκεί τα
+δύο μοντέλα χωρούν και ο χωρισμός είναι πιο γρήγορος στη GPU. Ελέγχετε με `ollama ps`: αν μετά από
+ένα μήνυμα λείπει το `tev1:4b`, η μηχανή αλλάζει μοντέλα και το `+placement=cpu` βοηθά.
 
 Το `./run.sh agents` τρέχει το `python -m multiagent.chat`. Ελληνικό κείμενο σε
 όρισμα θέλει διπλά εισαγωγικά μέσα σε μονά (`'once="…"'`), αλλιώς το Hydra δεν
@@ -56,7 +65,8 @@ reply.text, reply.options, reply.trace
 configs/
   multiagent.yaml          ποια κομμάτια φτιάχνονται (λίστα defaults) και κοινές τιμές
   hydra/default.yaml       φάκελος ανά εκτέλεση: outputs/<script>/<ημερομηνία_ώρα>/
-  model/                   ένα αρχείο ανά μοντέλο: tev1_4b, qwen3_4b, qwen3_14b, και fail (αποτυγχάνει πάντα)
+  model/                   ένα αρχείο ανά μοντέλο: tev1_4b, qwen3_4b, qwen3_4b_cpu (μόνο CPU), qwen3_14b, και fail (αποτυγχάνει πάντα)
+  placement/               πού τρέχουν τα μοντέλα του Welcome: gpu (όπως αποφασίσει το Ollama) · cpu (για GPU ως 8 GB)
   welcome/default.yaml     Welcome
   welcome/prompts/         τα prompts του Welcome (χωρισμός, αναδιατύπωση)
   security/                Security: default · off (χωρίς) · fixed (ετικέτα που δίνουμε εμείς)
