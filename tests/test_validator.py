@@ -1,5 +1,6 @@
 """
-Έλεγχοι του Validator (multiagent/validator.py) χωρίς Ollama: οι κανόνες για σίγουρο BERT, το hint, το κείμενο
+Έλεγχοι του Validator (multiagent/validator.py) χωρίς Ollama: οι κανόνες για σίγουρο BERT, το «καμία» με χαμηλή
+πιθανότητα (none_below), το hint, το κείμενο
 των επιλογών και τα θέματα τμημάτων και σελίδων, η «αβέβαιη» απάντηση και το 3ο κουμπί, απαντήσεις που δεν διαβάζονται,
 τα όρια των ρυθμίσεων, ο τελικός έλεγχος και ο Validator με LLM. Το μοντέλο είναι «δοσμένο» (ScriptedModel,
 ScriptedLLM στο tests/support.py) ή αποτυγχάνει. Οι υπόλοιποι έλεγχοι του multi-agent είναι στο
@@ -46,6 +47,116 @@ class ValidatorRules(unittest.TestCase):
     def test_rules_do_nothing_when_bert_is_unsure(self):
         self.assertIsNone(self.pick(self.NONE, self.bert(False), none_fallback=True))
         self.assertEqual(self.pick(self.PICK_B, self.bert(False), switch_min=0.8), "Υπηρεσία b")
+
+
+class ValidatorNoneBelow(unittest.TestCase):
+    """validator.none_below (24η μέτρηση· 0.55 στην προεπιλογή από 14/12): «καμία» με πιθανότητα κάτω από το όριο →
+    η επιλογή με τη μεγαλύτερη πιθανότητα, πάντα ως αβέβαιη, ό,τι κι αν λέει το BERT. Μόνο στο judge: το
+    check_intent, που καλεί το pipeline, δίνει ό,τι και χωρίς none_below."""
+    SPLIT = {"pick": {"choice": "none", "probabilities": {"none": 0.55, "a": 0.15, "b": 0.3}}}
+    SURE_NONE = {"pick": {"choice": "none", "probabilities": {"none": 0.7, "b": 0.3}}}
+    LOW_PICK = {"pick": {"choice": "c", "probabilities": {"c": 0.47, "a": 0.39, "none": 0.14}}}   # κάτω από το 0,5
+    bert = staticmethod(bert)
+
+    @staticmethod
+    def judge(answer: dict, cls: Classification, **settings):
+        return validator.Validator(model=ScriptedModel(answer), final=False, **settings).judge("x", cls)
+
+    def test_default_is_055_and_null_turns_it_off(self):
+        for answer in (self.SPLIT, self.LOW_PICK):
+            with self.subTest(answer=answer):
+                v = self.judge(answer, self.bert())             # χωρίς none_below στον κατασκευαστή
+                self.assertEqual((v.chosen, v.rule, v.unsure), (None, "", ""))
+        self.assertEqual(build.pipeline(overrides=NO_OLLAMA).validator.none_below, 0.55)      # προεπιλογή από 14/12
+        self.assertEqual(validator.Validator.from_settings(config.load()).none_below, 0.55)   # και ο παλιός τρόπος
+        self.assertIsNone(build.pipeline(overrides=NO_OLLAMA + ["validator.none_below=null"]).validator.none_below)
+        self.assertEqual(build.pipeline(overrides=NO_OLLAMA + ["validator.none_below=0.6"]).validator.none_below, 0.6)
+
+    def test_check_intent_gives_what_it_gives_without_none_below(self):
+        """Το pipeline (check_intent) δεν αλλάζει με το none_below, και μαζί με τους άλλους κανόνες."""
+        def pick(answer, sure, **rules):
+            agent = validator.Validator(model=ScriptedModel(answer), final=False, **rules)
+            chosen, _step = agent.check_intent("x", self.bert(sure))
+            return chosen.title if chosen else None
+        for answer in (self.SPLIT, self.SURE_NONE, self.LOW_PICK, ValidatorRules.PICK_B, ValidatorRules.NONE):
+            for sure in (True, False):
+                for rules in ({}, {"none_fallback": True}, {"switch_min": 0.8}):
+                    with self.subTest(answer=answer, sure_bert=sure, rules=rules):
+                        self.assertEqual(pick(answer, sure, none_below=0.6, **rules), pick(answer, sure, **rules))
+        agent = validator.Validator(model=ScriptedModel(self.SPLIT), final=False, none_below=0.6, none_fallback=True)
+        self.assertEqual(agent.check_intent("x", self.bert())[0].title, "Υπηρεσία a")     # το none_fallback, όπως πριν
+        self.assertEqual(agent.judge("x", self.bert()).chosen.title, "Υπηρεσία b")        # το judge: το none_below
+
+    def test_low_none_gives_the_most_likely_option_as_unsure(self):
+        for sure in (True, False):                          # και με σίγουρο BERT, αντίθετα με το none_fallback
+            with self.subTest(sure_bert=sure):
+                v = self.judge(self.SPLIT, self.bert(sure), none_below=0.6)
+                self.assertEqual((v.chosen.title, v.pick, v.rule, v.p_none), ("Υπηρεσία b", "none", "none_below", 0.55))
+                self.assertIn("0.55", v.unsure)
+                self.assertEqual([c.title for c in v.others], ["Υπηρεσία a", "Υπηρεσία c"])
+        chosen, step = validator.Validator(model=ScriptedModel(self.SPLIT), final=False,
+                                           none_below=0.6).check_intent("x", self.bert())
+        self.assertIsNone(chosen)                            # το pipeline δεν δείχνει «μάλλον»: μένει «καμία»
+        self.assertIn("με «μάλλον» (judge, none_below): «Υπηρεσία b»", step.detail)
+
+    def test_a_sure_none_stays_none(self):
+        self.assertEqual((lambda v: (v.chosen, v.rule))(self.judge(self.SURE_NONE, self.bert(), none_below=0.6)),
+                         (None, ""))
+        self.assertIsNone(self.judge(self.SPLIT, self.bert(), none_below=0.55).chosen)    # ίσο με το όριο: μένει
+
+    def test_a_pick_below_the_threshold_counts_as_none(self):
+        v = self.judge(self.LOW_PICK, self.bert(), none_below=0.6)
+        self.assertEqual((v.chosen.title, v.prob, v.rule), ("Υπηρεσία c", 0.47, "none_below"))
+        self.assertTrue(v.unsure)
+
+    def test_always_unsure_except_off(self):
+        agree = {"pick": {"choice": "none", "probabilities": {"none": 0.45, "a": 0.4, "b": 0.15}}}
+        self.assertTrue(self.judge(agree, self.bert(), none_below=0.6, unsure="trust_bert").unsure)   # όχι ευθεία
+        v = self.judge(agree, self.bert(), none_below=0.6, unsure="off")
+        self.assertEqual((v.chosen.title, v.unsure), ("Υπηρεσία a", ""))
+
+    def test_ties_follow_bert_and_zero_probabilities_give_nothing(self):
+        tie = {"pick": {"choice": "none", "probabilities": {"none": 0.4, "b": 0.3, "c": 0.3}}}
+        self.assertEqual(self.judge(tie, self.bert(), none_below=0.6).chosen.title, "Υπηρεσία b")
+        empty = {"pick": {"choice": "none", "probabilities": {"none": 0.5}}}           # οι άλλες λείπουν: 0
+        self.assertIsNone(self.judge(empty, self.bert(), none_below=0.6).chosen)
+
+    def test_runs_before_none_fallback(self):
+        v = self.judge(self.SPLIT, self.bert(), none_below=0.6, none_fallback=True)
+        self.assertEqual((v.chosen.title, v.rule), ("Υπηρεσία b", "none_below"))
+        v = self.judge(self.SURE_NONE, self.bert(), none_below=0.6, none_fallback=True)    # 0,7: για το none_fallback
+        self.assertEqual((v.chosen.title, v.rule), ("Υπηρεσία a", "none_fallback"))
+
+    def test_not_with_one_option_or_an_explicit_department(self):
+        a, b = bert().top[:2]
+        one = Classification("κείμενο", "el", confidence=0.5, confident=False, candidates=[a], top=[a])
+        self.assertIsNone(self.judge({"fits": {"noul": 0.4}}, one, none_below=0.9).chosen)
+        dept = Candidate("i", 1.0, "dept", "Τμήμα")
+        explicit = Classification("κείμενο", "el", confidence=1.0, confident=True, candidates=[dept, a], top=[a, b])
+        split = {"pick": {"choice": "none", "probabilities": {"none": 0.55, "a": 0.4, "b": 0.05}}}
+        v = self.judge(split, explicit, none_below=0.6)
+        self.assertIsNone(v.chosen)
+        self.assertIsNone(validator.Validator.most_likely(explicit, v.scores, v.p_none))   # ούτε στο tune
+        v = self.judge(split, self.bert())
+        self.assertEqual(validator.Validator.most_likely(self.bert(), v.scores, v.p_none)[1], 0.4)
+
+    def test_tune_row_shows_the_most_likely_option_and_the_rule(self):
+        from multiagent import evaluate, tune
+        q = evaluate.questions("validator/_template")[0]               # ex1: βεβαίωση κατοικίας
+        rows = {}
+        for key, value in (("off", "null"), ("on", "0.6")):
+            pipe = build.pipeline(overrides=NO_OLLAMA + [f"validator.none_below={value}"])
+            pipe.validator.model = ScriptedModel(self.SPLIT)
+            rows[key] = tune._validator(evaluate, pipe, q)
+        off, on = rows["off"], rows["on"]
+        self.assertTrue(off["outcome"].startswith("καμία"))
+        self.assertEqual((off["rule"], off["chosen"], off["top_prob"]), ("", "", 0.3))
+        self.assertIsInstance(off["top_right"], bool)
+        self.assertIsInstance(off["top_family_ok"], bool)
+        self.assertEqual((on["rule"], on["chosen"], on["top"], on["unsure_strict"]),
+                         ("none_below", off["top"], off["top"], True))
+        self.assertEqual(on["outcome"], "σωστή επιλογή" if on["top_right"] else "λάθος επιλογή")
+        self.assertIn("rule", tune.FIELDS["validator"])
 
 
 class ValidatorHint(unittest.TestCase):
@@ -418,7 +529,7 @@ class ValidatorSettings(unittest.TestCase):
 
     def test_numbers_out_of_range_stop(self):
         for bad in ({"threshold": 1.2}, {"threshold": "high"}, {"unsure_below": 1.5}, {"switch_min": -0.1},
-                    {"unsure_options": -1}, {"unsure_options": 1.5}):
+                    {"none_below": 1.2}, {"none_below": -0.1}, {"unsure_options": -1}, {"unsure_options": 1.5}):
             with self.subTest(**bad), self.assertRaises(ValueError):
                 validator.Validator(model=ScriptedModel({}), final=False, **bad)
         with self.assertRaises(Exception):

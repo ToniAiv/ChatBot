@@ -16,5 +16,6 @@ validator:
   text: plain
   hint: true
   hint_when: always
+  none_below: null      # χωρίς το none_below (προεπιλογή στο judge από 14/12), όπως μετρήθηκε
 pipeline:
   greeklish: greek

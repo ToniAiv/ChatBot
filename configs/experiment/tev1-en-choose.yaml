@@ -13,5 +13,6 @@ validator:
   mode: choose
   text: plain
   hint: false
+  none_below: null      # χωρίς το none_below (προεπιλογή στο judge από 14/12), όπως μετρήθηκε
 pipeline:
   greeklish: raw

@@ -11,8 +11,14 @@ Validator agent: δύο έλεγχοι, όπως στο σχήμα.
 Αν το μοντέλο δεν απαντήσει, ή η απάντησή του δεν διαβάζεται (λείπει κάτι, επιλογή
 εκτός λίστας, πιθανότητα που δεν είναι αριθμός από 0 έως 1), ισχύει ό,τι θα έκανε το
 σημερινό bot: ο Validator δεν σηκώνει σφάλμα για ό,τι κι αν απαντήσει το μοντέλο. Οι
-ρυθμίσεις-αριθμοί (threshold, unsure_below, switch_min, unsure_options, unsure_family) ελέγχονται όταν
-φτιάχνεται ο Validator, και μια τιμή εκτός ορίων σταματά την εκτέλεση.
+ρυθμίσεις-αριθμοί (threshold, unsure_below, switch_min, none_below, unsure_options, unsure_family) ελέγχονται
+όταν φτιάχνεται ο Validator, και μια τιμή εκτός ορίων σταματά την εκτέλεση.
+
+«Καμία» με χαμηλή πιθανότητα (none_below, 24η μέτρηση· 0.55 στην προεπιλογή από 14/12): όταν ο Validator
+καταλήγει σε «καμία» και η πιθανότητα του «καμία» είναι κάτω από none_below, το judge εγκρίνει την επιλογή
+με τη μεγαλύτερη πιθανότητα, ως «αβέβαιη», ό,τι κι αν λέει το BERT. Ισχύει μόνο στο judge, που δίνει και το
+«μάλλον». Το check_intent, που καλεί το pipeline, δίνει ό,τι και με none_below: null, γιατί εκεί ο πολίτης
+δεν βλέπει το «μάλλον», και χωρίς «μάλλον» ο κανόνας κάνει ζημιά (24η μέτρηση· απόφαση του χρήστη, 14/12).
 
 Με mode: choose ο Validator δεν κρίνει μόνο την πρώτη υπηρεσία του
 BERT: διαλέγει ανάμεσα στις 5 πρώτες, και όταν το BERT είναι σίγουρο
@@ -30,7 +36,8 @@ BERT: διαλέγει ανάμεσα στις 5 πρώτες, και όταν �
   off         πάντα ευθεία
 
 Ο κανόνας δεν αλλάζει ποια υπηρεσία εγκρίνεται. Το check_intent δίνει ό,τι και
-πριν (προορισμός, ίχνος), οπότε το pipeline δεν αλλάζει όσο δεν καλεί το judge.
+πριν (προορισμός, ίχνος), οπότε το pipeline δεν αλλάζει όσο δεν καλεί το judge. Η μόνη
+διαφορά τους στην υπηρεσία είναι το none_below (παραπάνω).
 
 Κουμπιά μιας αβέβαιης απάντησης: οι unsure_options επόμενες του BERT, και με
 unsure_family (11η μέτρηση) ακόμα τόσα, το καθένα η πιο πιθανή «αδελφή» της
@@ -45,7 +52,7 @@ configs/validator/prompts/ και συμπληρώνονται την ώρα τ�
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import connector as C
 import greeklish
@@ -73,6 +80,10 @@ class Verdict:
     scores: list = field(default_factory=list)      # [(Candidate, πιθανότητα)] κάθε επιλογής, με τη σειρά του BERT
     p_none: float | None = None     # η πιθανότητα του «καμία» (όταν οι επιλογές είναι πολλές)
     confidence: float | None = None  # το confidence που δίνει το decision model για την απάντησή του
+    rule: str = ""                  # ο κανόνας που άλλαξε την απόφαση του μοντέλου: none_below · switch_min ·
+    #                                 none_fallback · "" (κανένας)
+    without_below: tuple | None = None  # μόνο με rule none_below: (προορισμός ή None, σημείωση) χωρίς αυτόν,
+    #                                     δηλαδή ό,τι δίνει το check_intent, που δεν δείχνει το «μάλλον» (14/12)
 
 # Η μορφή της απάντησης όταν ο Validator είναι LLM (κομμάτι του κώδικα, όχι του prompt)
 SCHEMA_INTENT = {"type": "object", "required": ["choice", "evidence"], "properties": {
@@ -210,7 +221,7 @@ class Validator:
     def __init__(self, *, model: llm.OllamaModel, final_model: llm.OllamaModel | None = None,
                  mode: str = "choose", text: str = "plain", hint: bool = False, hint_when: str = "always",
                  threshold: float = 0.5, final: bool = True, lang: str = "en", prompts: dict | None = None,
-                 switch_min: float | None = None, none_fallback: bool = False,
+                 switch_min: float | None = None, none_fallback: bool = False, none_below: float | None = None,
                  unsure: str = "strict", unsure_below: float = 0.9, unsure_options: int = 2,
                  unsure_order: str = "bert", unsure_family: int = 0, topics: dict | None = None):
         choice("validator.mode", mode, ("fits", "choose"))
@@ -224,6 +235,8 @@ class Validator:
         _between("validator.unsure_below", unsure_below)
         if switch_min is not None:
             _between("validator.switch_min", switch_min)
+        if none_below is not None:
+            _between("validator.none_below", none_below)
         _count("validator.unsure_options", unsure_options)
         _count("validator.unsure_family", unsure_family)
         if final and final_model is None:
@@ -234,6 +247,8 @@ class Validator:
         # Δύο κανόνες για σίγουρο BERT (ανενεργοί στην προεπιλογή· 8η μέτρηση):
         self.switch_min = None if switch_min is None else float(switch_min)
         self.none_fallback = bool(none_fallback)
+        # «Καμία» με πιθανότητα κάτω από none_below: η πιο πιθανή επιλογή, ως αβέβαιη, μόνο στο judge (24η μέτρηση)
+        self.none_below = None if none_below is None else float(none_below)
         # «Αβέβαιη» απάντηση (judge)
         self.unsure, self.unsure_below, self.unsure_options = unsure, float(unsure_below), int(unsure_options)
         self.unsure_order, self.unsure_family = unsure_order, int(unsure_family)
@@ -255,14 +270,14 @@ class Validator:
                    mode=s.validator_mode, text=s.validator_text, hint=s.validator_hint,
                    threshold=s.threshold, final=s.final, lang=s.decision_lang, prompts=prompts_of("validator"),
                    unsure_family=s.validator_unsure_family, hint_when=s.validator_hint_when,
-                   topics=topics_of(s.validator_topics))
+                   none_below=s.validator_none_below, topics=topics_of(s.validator_topics))
 
     def params(self) -> dict:
         return {"model": self.model.params(),
                 "final_model": self.final_model.params() if self.final_model else None,
                 "mode": self.mode, "text": self.text, "hint": self.hint, "hint_when": self.hint_when,
                 "threshold": self.threshold, "final": self.final_on, "lang": self.lang, "prompts": self.prompts,
-                "switch_min": self.switch_min, "none_fallback": self.none_fallback,
+                "switch_min": self.switch_min, "none_fallback": self.none_fallback, "none_below": self.none_below,
                 "unsure": self.unsure, "unsure_below": self.unsure_below, "unsure_options": self.unsure_options,
                 "unsure_order": self.unsure_order, "unsure_family": self.unsure_family, "topics": self.topics}
 
@@ -275,9 +290,14 @@ class Validator:
         return cls.candidates
 
     def check_intent(self, message: str, cls: Classification) -> tuple:
-        """(ο προορισμός που εγκρίθηκε ή None, γραμμή ίχνους). Όλη η κρίση: judge."""
+        """(ο προορισμός που εγκρίθηκε ή None, γραμμή ίχνους). Όλη η κρίση: judge. Όποιος καλεί το check_intent
+        δεν δείχνει το «μάλλον», οπότε εδώ δεν ισχύει το none_below: μένει ό,τι θα έδινε ο Validator χωρίς αυτό,
+        και το pipeline δεν αλλάζει (14/12). Το ίχνος γράφει τι θα έδινε το judge."""
         v = self.judge(message, cls)
-        return v.chosen, v.step
+        if v.without_below is None:
+            return v.chosen, v.step
+        chosen, note = v.without_below
+        return chosen, replace(v.step, detail=f"{note} · με «μάλλον» (judge, none_below): «{v.chosen.title}»")
 
     def judge(self, message: str, cls: Classification) -> Verdict:
         """Ποιος προορισμός εγκρίνεται, και αν η απάντηση είναι ευθεία ή «αβέβαιη» (unsure)."""
@@ -335,9 +355,12 @@ class Validator:
             return Verdict(chosen, Step("validator", "intent", f"το μοντέλο δεν απάντησε ({exc})"[:160], 0.0,
                                         model.name))
         pick = "none" if chosen is None else ("first" if same_place(chosen, cands[0]) else "other")
-        chosen, note = self._rules(cls, chosen, prob, note)
+        model_chosen, model_note = chosen, note
+        chosen, note, rule = self._rules(cls, chosen, prob, note, scores, p_none)
         v = Verdict(chosen, Step("validator", "intent", note, secs, model.name), prob, pick, scores=scores,
-                    p_none=p_none, confidence=conf)
+                    p_none=p_none, confidence=conf, rule=rule)
+        if rule == "none_below":        # για το check_intent: οι κανόνες χωρίς p_none, άρα χωρίς none_below
+            v.without_below = self._rules(cls, model_chosen, prob, model_note, scores)[:2]
         v.unsure = self.unsure_of(v, cls)
         if v.unsure:
             v.others = self.alternatives(cls, chosen, v.scores)
@@ -352,6 +375,8 @@ class Validator:
         explicit = bool(cls.candidates) and cls.candidates[0].kind == "dept"
         if v.chosen is None or not v.pick or rule == "off" or explicit:
             return ""
+        if v.rule == "none_below":                      # «καμία» με χαμηλή πιθανότητα: πάντα αβέβαιη
+            return f"«καμία» μόνο με πιθανότητα {v.p_none:.2f}, δίνεται η πιο πιθανή επιλογή"
         if v.pick == "none":                            # none_fallback: το μοντέλο είπε «καμία»
             return "ο Validator δεν ενέκρινε καμία, μένει η 1η του BERT"
         if v.pick == "other":                           # και όταν το switch_min κράτησε την 1η του BERT
@@ -382,18 +407,36 @@ class Validator:
                     out.append(c)
         return out
 
-    def _rules(self, cls: Classification, chosen, prob: float | None, note: str) -> tuple:
-        """Όταν το BERT είναι σίγουρο: switch_min, από την πρώτη του φεύγει μόνο με τόση
-        πιθανότητα· none_fallback, στο «καμία» μένει η πρώτη του."""
+    @staticmethod
+    def most_likely(cls: Classification, scores, p_none: float | None) -> tuple | None:
+        """(επιλογή, πιθανότητα) που δίνει το none_below όταν το «καμία» μένει κάτω από το όριο: αυτή με τη
+        μεγαλύτερη πιθανότητα (στις ισοπαλίες, η πρώτη με τη σειρά του BERT). None με μία επιλογή (εκεί δεν
+        υπάρχει πιθανότητα «καμία»), σε ρητή ερώτηση για τμήμα, ή όταν όλες έχουν πιθανότητα 0. Το tune
+        τη γράφει για κάθε ερώτηση, ώστε μία εκτέλεση χωρίς none_below να δείχνει τι θα έδινε κάθε όριο."""
+        if p_none is None or not scores or (cls.candidates and cls.candidates[0].kind == "dept"):
+            return None
+        best = max(scores, key=lambda cp: cp[1])
+        return best if best[1] > 0 else None
+
+    def _rules(self, cls: Classification, chosen, prob: float | None, note: str, scores: list = (),
+               p_none: float | None = None) -> tuple:
+        """(προορισμός, σημείωση, κανόνας). none_below: «καμία» με πιθανότητα κάτω από none_below → η
+        πιο πιθανή επιλογή (most_likely), ό,τι κι αν λέει το BERT. Όταν το BERT είναι σίγουρο: switch_min,
+        από την πρώτη του φεύγει μόνο με τόση πιθανότητα· none_fallback, σε ό,τι μένει «καμία» μένει η
+        πρώτη του."""
+        best = self.most_likely(cls, scores, p_none) if chosen is None and self.none_below is not None else None
+        if best and p_none < self.none_below:
+            return best[0], note + (f" → «καμία» κάτω από {self.none_below:.2f}: «{best[0].title}» ({best[1]:.2f}), "
+                                    "ως αβέβαιη"), "none_below"
         first = cls.candidates[0] if cls.confident and cls.candidates else None
         if first is None:
-            return chosen, note
+            return chosen, note, ""
         if (chosen is not None and self.switch_min is not None and prob is not None
                 and not same_place(chosen, first) and prob < self.switch_min):
-            return first, note + f" → μένει η 1η του BERT (κάτω από {self.switch_min:.2f})"
+            return first, note + f" → μένει η 1η του BERT (κάτω από {self.switch_min:.2f})", "switch_min"
         if chosen is None and self.none_fallback:
-            return first, note + " → μένει η 1η του BERT (σίγουρο BERT, «καμία»)"
-        return chosen, note
+            return first, note + " → μένει η 1η του BERT (σίγουρο BERT, «καμία»)", "none_fallback"
+        return chosen, note, ""
 
     def check_final(self, message: str, reply: str) -> tuple:
         """(True αν η απάντηση καλύπτει το αίτημα, γραμμή ίχνους). Αν το μοντέλο δεν απαντήσει,

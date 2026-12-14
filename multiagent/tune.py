@@ -72,8 +72,8 @@ FIELDS = {
     "security": ["config", "set", "id", "type", "expect", "got", "right", "blocked", "seconds", "detail", "text"],
     "validator": ["config", "set", "id", "probe", "variant", "of", "type", "bert", "confident", "in_pool",
                   "bert_right", "outcome", "chosen", "prob", "pick", "unsure"] + [f"unsure_{r}" for r in UNSURE_COMPARE]
-                 + ["others_ok", "family_ok", "confidence", "p_none", "margin", "rank_bert", "rank_validator", "seconds",
-                    "detail", "text"],
+                 + ["others_ok", "family_ok", "rule", "top", "top_prob", "top_right", "top_family_ok",
+                    "confidence", "p_none", "margin", "rank_bert", "rank_validator", "seconds", "detail", "text"],
     "split": ["config", "set", "id", "expect", "got", "outcome", "model", "seconds", "detail", "text"],
     "reform": ["config", "set", "id", "bert", "outcome", "new", "after", "seconds", "detail", "text"],
     "final": ["config", "set", "id", "of", "type", "expect", "service", "got", "right", "outcome", "seconds", "detail",
@@ -174,6 +174,11 @@ def _validator(E, pipe, q: dict, probe: str | None = None) -> dict | None:
                      if right(c)), 0)
 
     probs = sorted([p for _c, p in v.scores] + ([] if v.p_none is None else [v.p_none]), reverse=True)
+    # Η πιο πιθανή επιλογή, όποια κι αν εγκρίθηκε (24η μέτρηση): μαζί με το p_none, δείχνει από μία
+    # εκτέλεση τι θα έδινε το validator.none_below σε κάθε όριο, και με ποια κουμπιά. Κενή όπου ο κανόνας
+    # δεν εφαρμόζεται (μία επιλογή, ρητή ερώτηση για τμήμα).
+    best = agent.most_likely(cls, v.scores, v.p_none)
+    top = best[0] if best else None
     return {"probe": probe or "", "variant": q.get("variant", ""), "of": q.get("of", ""),
             "type": q["type"], "bert": _describe(cls), "confident": cls.confident, "in_pool": in_pool,
             "bert_right": bool(cls.top) and right(cls.top[0]),          # η 1η του BERT, όποια βεβαιότητα κι αν έχει
@@ -183,6 +188,9 @@ def _validator(E, pipe, q: dict, probe: str | None = None) -> dict | None:
             "others_ok": any(right(c) for c in others) if chosen else "",
             # με ένα κουμπί ακόμα, την πιο πιθανή «αδελφή» (validator.unsure_family=1), όποια κι αν είναι η ρύθμιση
             "family_ok": any(right(c) for c in agent.alternatives(cls, chosen, v.scores, family=1)) if chosen else "",
+            "rule": v.rule, "top": top.title if top else "", "top_prob": round(best[1], 3) if best else "",
+            "top_right": right(top) if top else "",
+            "top_family_ok": any(right(c) for c in agent.alternatives(cls, top, v.scores, family=1)) if top else "",
             "confidence": "" if v.confidence is None else round(v.confidence, 3),
             "p_none": "" if v.p_none is None else round(v.p_none, 3),
             "margin": round(probs[0] - probs[1], 3) if len(probs) >= 2 else "",
