@@ -1,0 +1,9 @@
+# @package _global_
+# Τα LLM του Welcome (qwen3:4b) μόνο στη CPU, ώστε το tev1:4b (Security, Validator) να μένει φορτωμένο στη GPU.
+# Για μηχανές όπου τα δύο δεν χωρούν μαζί στη GPU (ως 8 GB, π.χ. RX 7600). Μετρήθηκε 14/12 σε RX 7600:
+# διάμεσος 29 → 23 s ανά σύνθετο μήνυμα, Security 11,9 → 4,7 s, ίδιες απαντήσεις. Σε Mac ή GPU ≥ 12 GB δεν χρειάζεται.
+#   ./run.sh agents +placement=cpu
+#   venv/bin/python -m multiagent.measure +placement=cpu 'measure.sets=[holdout6]'
+defaults:
+  - override /model@welcome.split_model: qwen3_4b_cpu
+  - override /model@welcome.reform_model: qwen3_4b_cpu

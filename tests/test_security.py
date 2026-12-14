@@ -475,5 +475,37 @@ class FallbackRules(unittest.TestCase):
         self.assertIn("κανόνας χωρίς μοντέλο", step.detail)
 
 
+class Placement(unittest.TestCase):
+    """+placement=cpu: το qwen3:4b του Welcome μόνο στη CPU (num_gpu: 0), ώστε το tev1:4b να μένει στη GPU."""
+
+    def test_cpu_placement_pins_only_the_welcome_models(self):
+        p = build.pipeline(overrides=["+placement=cpu"])
+        self.assertEqual(p.welcome.split_model.num_gpu, 0)
+        self.assertEqual(p.welcome.reform_model.num_gpu, 0)
+        self.assertIsNone(p.security.model.num_gpu)                # το tev1:4b μένει όπως το αποφασίσει το Ollama
+        self.assertIsNone(build.pipeline().welcome.split_model.num_gpu)   # προεπιλογή: τίποτα δεν αλλάζει
+
+    def test_num_gpu_reaches_ollama_only_when_set(self):
+        sent = []
+
+        class Reply:
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return {"message": {"content": "{}"}}
+
+        with mock.patch.object(llm, "_supports_thinking", return_value=False), \
+                mock.patch.object(llm.requests, "post", side_effect=lambda url, json, timeout: sent.append(json) or Reply()):
+            llm.OllamaModel(name="qwen3:4b", num_gpu=0).chat_json("s", "u", {})
+            llm.OllamaModel(name="qwen3:4b").chat_json("s", "u", {})
+        self.assertEqual(sent[0]["options"]["num_gpu"], 0)
+        self.assertNotIn("num_gpu", sent[1]["options"])
+
+    def test_params_name_num_gpu_only_when_set(self):
+        self.assertNotIn("num_gpu", llm.OllamaModel(name="qwen3:4b").params())
+        self.assertEqual(llm.OllamaModel(name="qwen3:4b", num_gpu=0).params()["num_gpu"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

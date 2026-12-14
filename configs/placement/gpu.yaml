@@ -1,0 +1,6 @@
+# @package _global_
+# Τα LLM του Welcome (χωρισμός, αναδιατύπωση) όπως αποφασίσει το Ollama: σε GPU 8 GB αλλάζουν θέση με το
+# tev1:4b σε κάθε μήνυμα. Η σημερινή προεπιλογή, γραμμένη ρητά για σύγκριση (configs/sweep/placement_claude.yaml).
+defaults:
+  - override /model@welcome.split_model: qwen3_4b
+  - override /model@welcome.reform_model: qwen3_4b

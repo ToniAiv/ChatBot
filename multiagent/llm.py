@@ -43,11 +43,13 @@ def _supports_thinking(url: str, model: str) -> bool:
 
 
 def chat_json(url: str, model: str, system: str, user: str, schema: dict,
-              timeout: int = 120, num_predict: int = 400) -> tuple:
+              timeout: int = 120, num_predict: int = 400, num_gpu: int | None = None) -> tuple:
     payload = {
         "model": model, "format": schema, "stream": False, "keep_alive": KEEP_ALIVE,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         "options": {"temperature": 0, "num_ctx": 4096, "num_predict": num_predict}}
+    if num_gpu is not None:
+        payload["options"]["num_gpu"] = num_gpu
     if _supports_thinking(url, model):     # στο Qwen ρητά false· αλλιώς «σκέφτεται» εξ ορισμού
         payload["think"] = False
     t0 = time.monotonic()
@@ -93,8 +95,12 @@ def require(models) -> None:
 class OllamaModel:
     """Ένα μοντέλο του Ollama για έναν agent. Ο agent δεν ξέρει πού τρέχει το μοντέλο."""
 
-    def __init__(self, *, name: str, url: str = OLLAMA_URL, timeout: int = 120):
+    def __init__(self, *, name: str, url: str = OLLAMA_URL, timeout: int = 120, num_gpu: int | None = None):
         self.name, self.url, self.timeout = name, str(url).rstrip("/"), int(timeout)
+        # Πόσα στρώματα στη GPU (επιλογή num_gpu του Ollama): 0 = μόνο CPU. Σε GPU 8 GB το tev1:4b και το
+        # qwen3:4b δεν χωρούν μαζί και αλλάζουν σε κάθε μήνυμα· με το qwen3:4b στη CPU μένουν φορτωμένα
+        # και τα δύο (configs/model/qwen3_4b_cpu.yaml). None: όπως αποφασίσει το Ollama.
+        self.num_gpu = None if num_gpu is None else int(num_gpu)
 
     @property
     def decision(self) -> bool:
@@ -102,13 +108,16 @@ class OllamaModel:
         return is_decision_model(self.name)
 
     def chat_json(self, system: str, user: str, schema: dict, num_predict: int = 400) -> tuple:
-        return chat_json(self.url, self.name, system, user, schema, self.timeout, num_predict)
+        return chat_json(self.url, self.name, system, user, schema, self.timeout, num_predict, self.num_gpu)
 
     def decide(self, state, questions: dict) -> tuple:
         return decide(self.url, self.name, state, questions, self.timeout)
 
     def params(self) -> dict:
-        return {"name": self.name, "url": self.url, "timeout": self.timeout}
+        out = {"name": self.name, "url": self.url, "timeout": self.timeout}
+        if self.num_gpu is not None:
+            out["num_gpu"] = self.num_gpu
+        return out
 
     def __repr__(self) -> str:
         return f"OllamaModel({self.name} @ {self.url})"
