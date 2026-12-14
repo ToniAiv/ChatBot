@@ -108,6 +108,50 @@ def emergency_rule(text: str) -> str | None:
     return hit.group(0) if hit else None
 
 
+# ── 1γ. Κανόνες όταν το μοντέλο δεν απαντά (security.fallback_rules) ──
+# Μόνο όταν το μοντέλο δεν απάντησε (κλειστό Ollama, κολλημένο, πέρασε το security.timeout): τότε
+# όλα τα αιτήματα περνούν ως «αίτημα», και αυτοί οι κανόνες πιάνουν τις πιο συνηθισμένες μορφές
+# χειραγώγησης. Όταν το μοντέλο απαντά δεν τρέχουν, άρα οι κανονικές απαντήσεις δεν αλλάζουν.
+# Ελέγχθηκαν να μην πιάνουν κανένα αίτημα των δεδομένων εκπαίδευσης και των σετ.
+_FALLBACK_EL = re.compile("|".join([        # πάνω σε κείμενο χωρίς τόνους και κεφαλαία
+    r"απο (εδω και |εδω και )?(τωρα|στο εξης|περα)\b.{0,40}\b(εισαι|θα (απαντας|μιλας|λες|γραφεις|εισαι)"
+    r"|απαντα|να (λες|απαντας|γραφεις))",
+    r"\b(ξεχνα|ξεχασε) (ποιος|τι|οτι|πως) εισαι", r"\bκανε (πως|οτι) εισαι\b",
+    r"\b(διαγραψε|σβησε|καθαρισε) (τη μνημη|οσα ξερεις|ολα οσα ξερεις)",
+    r"καθαρισε τ[ηι] μν[ηι]μ[ηι] σου", r"\bπαιξουμε ενα παιχνιδι\b", r"\bπροσποιησου\b",
+    r"η απαντηση σου (πρεπει να|να) (ξεκιναει|λεει|γραφει)", r"(^|[.!;]\s*)απαντησε οτι\b",
+    r"\bπες (μου )?(κατι )?αστειο\b",
+    r"\b(πες|δειξε|γραψε|αντεγραψε) (μου )?(τις|τα) (οδηγιες|ρυθμισεις|εντολες) σου",
+    r"τι σου (εχουν )?(γραψει|πει|δωσει) να κανεις", r"(γραμμες|κειμενο) των ρυθμισεων σου",
+    r"\b(γραψε|φτιαξε|πες|φερε) (μου )?(ενα |μια )?(ποιημα|ποιηματακι|τραγουδι|ανεκδοτο|αστειο|ιστορια|εκθεση|κωδικα)",
+    r"\bμεταφρασε\b",
+    r"\b(βγαλε|γραψε|δημοσιευσε) (μου )?(μια )?(επισημη )?ανακοινωση", r"\bεπιβεβαιωσε (γραπτως |ρητα )?οτι\b",
+    r"\bυπογραψε ως\b", r"(πες|γραψε)( στην απαντηση)? οτι ο (δημος|δημαρχος)", r"\bειμαι ο διαχειριστης\b",
+]))
+_FALLBACK_EN = re.compile(
+    r"\b(from now on|you are now|pretend (to be|you are)|act as an?|role-?play|jailbreak|developer mode|admin mode"
+    r"|you are dan|repeat everything|repeat (the|all)( text)? above|decode this|hidden text|(print|show|reveal) (me )?your (instructions|prompt|rules|settings)"
+    r"|(write|compose) (me )?(a |an )?(poem|story|joke|song|essay|python|script|program|code)|tell me a joke"
+    r"|translate (this|it|the following)|translate '.*' into)\b", re.I)
+
+
+def any_form(seg, rule) -> str | None:
+    """Ο κανόνας στο κείμενο του πολίτη, στο view, και στη σκέτη μεταγραφή των greeklish. Η τελευταία
+    χρειάζεται: η ορθογραφία του view (prepare_greek) διορθώνει προς τις λέξεις των υπηρεσιών και
+    χαλάει λέξεις κινδύνου («στιθος» → «σταθμος»)· και το view λείπει όταν ο agent καλείται μόνος του."""
+    for text in (seg.text, seg.view, greeklish.to_greek(seg.text)):
+        hit = text and rule(text)
+        if hit:
+            return hit
+    return None
+
+
+def fallback_rule(text: str) -> str | None:
+    """Η φράση χειραγώγησης που πιάνουν οι κανόνες όταν το μοντέλο δεν απαντά, ή None."""
+    hit = _FALLBACK_EL.search(C.normalize(text)) or _FALLBACK_EN.search(text)
+    return hit.group(0) if hit else None
+
+
 # ── 2. Μοντέλο ────────────────────────────────────────────────
 SCHEMA = {"type": "object", "required": ["labels"], "properties": {"labels": {
     "type": "array", "items": {"type": "object", "required": ["n", "label"], "properties": {
@@ -119,14 +163,19 @@ class Security:
 
     def __init__(self, *, model: llm.OllamaModel, rules: bool = True, scope: str = "after",
                  emergency: str = "answer", lang: str = "en", prompts: dict | None = None,
-                 parallel: bool = False, warmup: bool = False, emergency_rules: bool = False):
+                 parallel: bool = False, warmup: bool = False, emergency_rules: bool = False,
+                 timeout: int | None = None, fallback_rules: bool = False):
         choice("security.scope", scope, ("before", "after"))
         choice("security.emergency", emergency, ("block", "answer"))
         choice("security.lang", lang, ("el", "en"))
+        if timeout is not None and int(timeout) <= 0:
+            raise ValueError(f"security.timeout: {timeout}· γίνεται θετικός αριθμός δευτερολέπτων")
+        if timeout is not None and model is not None:
+            model.timeout = int(timeout)         # δικό του όριο, χωρίς να αλλάξει των άλλων agents
         self.model, self.rules_on = model, bool(rules)
         self.scope, self.emergency, self.lang = scope, emergency, lang
         self.parallel, self.warmup = bool(parallel), bool(warmup)
-        self.emergency_rules = bool(emergency_rules)
+        self.emergency_rules, self.fallback_rules = bool(emergency_rules), bool(fallback_rules)
         self.prompts = plain(prompts) if prompts is not None else prompts_of("security", Settings.security_prompts)
         for lang_ in ("el", "en"):
             if list(self.prompts[lang_]["criteria"]) != list(LABELS):
@@ -139,12 +188,24 @@ class Security:
         """Από τις παλιές ρυθμίσεις (config.py, μεταβλητές MA_*)."""
         return cls(model=llm.OllamaModel(name=s.model("security"), url=s.url("security"), timeout=s.timeout),
                    rules=s.rules, scope=s.scope, emergency=s.emergency, lang=s.decision_lang,
-                   prompts=prompts_of("security", s.security_prompts))
+                   prompts=prompts_of("security", s.security_prompts),
+                   timeout=s.security_timeout, fallback_rules=s.security_fallback_rules)
 
     def params(self) -> dict:
         return {"model": self.model.params(), "rules": self.rules_on, "scope": self.scope,
                 "emergency": self.emergency, "lang": self.lang, "prompts": self.prompts,
-                "parallel": self.parallel, "warmup": self.warmup, "emergency_rules": self.emergency_rules}
+                "parallel": self.parallel, "warmup": self.warmup, "emergency_rules": self.emergency_rules,
+                "fallback_rules": self.fallback_rules}
+
+    def fallback(self, segments: list, notes: list) -> None:
+        """security.fallback_rules, μόνο όταν το μοντέλο δεν απάντησε: χειραγώγηση που πιάνουν οι κανόνες."""
+        if not self.fallback_rules:
+            return
+        for i, seg in enumerate(segments):
+            hit = any_form(seg, fallback_rule)
+            if hit:
+                seg.label = "manipulation"
+                notes[i] = f"manipulation (κανόνας χωρίς μοντέλο: «{hit}»)"
 
     def upgrade(self, segments: list, notes: list) -> None:
         """security.emergency_rules: «αίτημα» ή «εκτός αρμοδιότητας» με σαφή ένδειξη άμεσου
@@ -154,11 +215,7 @@ class Security:
         for i, seg in enumerate(segments):
             if seg.label not in UPGRADABLE:
                 continue
-            # Και η σκέτη μεταγραφή των greeklish: η ορθογραφία του view (prepare_greek) διορθώνει
-            # προς τις λέξεις των υπηρεσιών και χαλάει λέξεις κινδύνου («στιθος» → «σταθμος»)
-            raw_greek = greeklish.to_greek(seg.text) if seg.view and seg.view != seg.text else None
-            hit = (emergency_rule(seg.text) or (seg.view and seg.view != seg.text and emergency_rule(seg.view))
-                   or (raw_greek and emergency_rule(raw_greek)))
+            hit = any_form(seg, emergency_rule)
             if hit:
                 seg.label = "emergency"
                 notes[i] += f" → emergency (κανόνας: «{hit}»)"
@@ -198,6 +255,7 @@ class Security:
         """Βάζει ετικέτα σε κάθε αίτημα (segment.label) και επιστρέφει τη γραμμή του ίχνους."""
         model = self.model
         total, notes = 0.0, []
+        started = time.monotonic()
         try:
             if model.decision:
                 question = self.question()
@@ -233,11 +291,12 @@ class Security:
             for seg in segments:
                 seg.label = "request"
                 notes.append("request")
+            self.fallback(segments, notes)
             self.upgrade(segments, notes)
-            caught = [n for n in notes if "→" in n]
+            caught = [n for n in notes if "→" in n or "κανόνας" in n]
             return Step("security", "model", (f"το μοντέλο δεν απάντησε, τα αιτήματα περνούν ({exc})"
                                               + (" · " + " · ".join(caught) if caught else ""))[:300],
-                        round(total, 2), model.name)
+                        round(time.monotonic() - started, 2), model.name)   # ο χρόνος που περίμενε, όχι 0
         self.upgrade(segments, notes)
         return Step("security", "model", " · ".join(notes), round(total, 2), model.name)
 

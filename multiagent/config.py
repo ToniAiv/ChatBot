@@ -179,6 +179,11 @@ class Settings:
     #              claude_edge_test), ίδιες τελικές απαντήσεις σε όλη τη ροή (16/22 και στις δύο)
     #   default    ως τις 9/12
     security_prompts: str = "claude_v2"
+    # Δικό του χρονικό όριο για τον Security (δευτερόλεπτα ανά αίτημα), όπως το security.timeout του yaml:
+    # ~2× το πιο αργό κανονικό (17,7 s με αλλαγή μοντέλου σε GPU 8 GB, μέτρηση 14/12)
+    security_timeout: int = 40
+    # Κανόνες χειραγώγησης μόνο όταν το μοντέλο του Security δεν απαντά (security.fallback_rules)
+    security_fallback_rules: bool = True
     # Ο Validator μαθαίνει ποια επιλογή θεωρεί πρώτη η αναζήτηση (BERT) και με τι βεβαιότητα.
     # Προεπιλογή από 27/11: σε 150 νέες ερωτήσεις 106 σωστές έναντι 94, ίδια λάθη (8η μέτρηση).
     validator_hint: bool = True
