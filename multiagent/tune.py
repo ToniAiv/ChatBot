@@ -239,14 +239,21 @@ def _reform(E, pipe, q: dict) -> dict | None:
 
 def _final(E, pipe, q: dict) -> dict | None:
     """Ο τελικός έλεγχος του Validator: η απάντηση του bot για την υπηρεσία της γραμμής (service) απαντά
-    στο αίτημα; expect: yes ή no (σετ: scripts/make_final_set.py)."""
+    στο αίτημα; expect: yes ή no (σετ: scripts/make_final_set.py).
+
+    Η απάντηση είναι το κείμενο της στήλης reply του σετ, ίδιο σε κάθε εκτέλεση. Σε σετ χωρίς αυτή τη
+    στήλη τη φτιάχνουν οι πίνακες του bot την ώρα της μέτρησης· όσες γράφει το llama3.1 του bot
+    (intents εκτός πίνακα) αλλάζουν τότε από εκτέλεση σε εκτέλεση (26η μέτρηση)."""
     if q.get("expect") not in ("yes", "no"):
         return None
-    c = K._candidate(q["service"], 1.0)
-    if c is None:
-        return None
-    cls, _memo = _classified(pipe, q)
-    ok, step = pipe.validator.check_final(_view(pipe, q["text"]), pipe.classifier.answer(c, cls))
+    reply = q.get("reply")
+    if not reply:
+        c = K._candidate(q["service"], 1.0)
+        if c is None:
+            return None
+        cls, _memo = _classified(pipe, q)
+        reply = pipe.classifier.answer(c, cls)
+    ok, step = pipe.validator.check_final(_view(pipe, q["text"]), reply)
     got = "yes" if ok else "no"
     if got == q["expect"]:
         outcome = "σωστό"
@@ -501,6 +508,16 @@ def compare(agent: str, by: dict, names: list) -> list:
     return out
 
 
+def _one_row_per_id(sname: str, qs: list) -> list:
+    """Το tune κρατά μία γραμμή ανά (config, σετ, id): με διπλό id θα έτρεχε μόνο η πρώτη, χωρίς μήνυμα
+    (27η μέτρηση: 646 από τις 1.102 γραμμές). Ελέγχεται πριν φορτωθούν τα μοντέλα."""
+    twice = sorted(i for i, n in collections.Counter(q["id"] for q in qs).items() if n > 1)
+    if twice:
+        raise SystemExit(f"Το σετ {sname} έχει {len(twice)} id σε περισσότερες από μία γραμμές "
+                         f"(π.χ. {', '.join(twice[:3])}). Το tune κρατά μία γραμμή ανά id: δώστε μοναδικά id.")
+    return qs
+
+
 @hydra.main(config_path=str(ROOT / "configs"), config_name="multiagent", version_base="1.3")
 def main(cfg: DictConfig) -> None:
     from multiagent import evaluate as E          # σετ, βαθμολόγηση· φορτώνει και δεύτερο BERT
@@ -524,6 +541,7 @@ def main(cfg: DictConfig) -> None:
             raise SystemExit("tune.probe: μόνο με tune.agent=validator")
         choice("tune.probe", t.probe, probes.PROBES)
         run = functools.partial(_validator, probe=t.probe)
+    sets = {s: _one_row_per_id(s, E.questions(s)[:t.limit]) for s in t.sets or DEFAULT_SETS[t.agent]}
     pipe = instantiate(cfg.pipeline)
     models = {"security": [pipe.security.model], "validator": [pipe.validator.model],
               "split": [pipe.welcome.split_model], "reform": [pipe.welcome.reform_model],
@@ -532,8 +550,8 @@ def main(cfg: DictConfig) -> None:
     pipe.classifier.load()
     print(f"\n{t.agent} · «{name}»\n{pipe.describe()}\n")
     table = E.Sheet(path, FIELDS[t.agent], ("config", "set", "id"))
-    for sname in list(t.sets or DEFAULT_SETS[t.agent]):
-        for q in E.questions(sname)[:t.limit]:
+    for sname, qs in sets.items():
+        for q in qs:
             if table.has(name, sname, q["id"]):
                 continue
             row = run(E, pipe, q)

@@ -639,6 +639,120 @@ class ValidatorFinal(unittest.TestCase):
         pipe.validator.final_model = ScriptedModel({"answers": {"noul": 0.9}})
         self.assertNotIn(EL["final_note"], pipe.run(CLEAR).text)
 
+    def test_tune_shows_the_reply_kept_in_the_set(self):
+        """Σετ με στήλη reply (από 15/12): ο έλεγχος βλέπει αυτό το κείμενο, χωρίς τους πίνακες του bot."""
+        from multiagent import evaluate, tune
+        pipe = build.pipeline(overrides=NO_OLLAMA + ["security=off"])
+        pipe.validator.final_model = model = ScriptedModel({"answers": {"noul": 0.1}})
+        q = {"id": "t_no", "text": CLEAR, "type": "service", "expect": "no", "service": "οποιαδήποτε",
+             "reply": "Κείμενο από το σετ"}
+        with mock.patch.object(pipe.classifier, "answer", side_effect=AssertionError("χωρίς τους πίνακες")):
+            row = tune._final(evaluate, pipe, q)
+        self.assertEqual(model.state, {"citizen_message": CLEAR, "reply": "Κείμενο από το σετ"})
+        self.assertEqual((row["got"], row["right"], row["outcome"]), ("no", True, "σωστό"))
+
+    def test_tune_without_a_reply_builds_it_from_the_tables(self):
+        """Σετ χωρίς στήλη reply (π.χ. της 26ης μέτρησης): το κείμενο το φτιάχνουν οι πίνακες του bot."""
+        from multiagent import classifier as K
+        from multiagent import evaluate, tune
+        pipe = build.pipeline(overrides=NO_OLLAMA + ["security=off"])
+        pipe.validator.final_model = model = ScriptedModel({"answers": {"noul": 0.2}})
+        q = {"id": "t_yes", "text": CLEAR, "type": "service", "expect": "yes", "service": "βεβαιωση_κατοικιας"}
+        row = tune._final(evaluate, pipe, q)
+        reply = pipe.classifier.answer(K._candidate("βεβαιωση_κατοικιας", 1.0), pipe.classifier.classify(CLEAR))
+        self.assertEqual(model.state["reply"], reply[:1500])
+        self.assertEqual((row["got"], row["right"], row["outcome"]), ("no", False, "«όχι» σε σωστή απάντηση"))
+
+    def test_prompt_variants_change_only_the_final_question(self):
+        """Οι εκδοχές validator/prompts=final_* (15–16/12) αλλάζουν μόνο την ερώτηση του τελικού ελέγχου."""
+        base = build.pipeline(overrides=NO_OLLAMA + ["validator/prompts=default"]).validator.prompts
+        for name in ("final_exact", "final_steps", "final_outcome", "final_dept", "final_exact_dept",
+                     "final_report", "final_report_q", "final_page_q"):
+            with self.subTest(name=name):
+                p = build.pipeline(overrides=NO_OLLAMA + [f"validator/prompts={name}"]).validator.prompts
+                for lang in ("en", "el"):
+                    self.assertNotEqual(p[lang]["answers"], base[lang]["answers"])
+                    self.assertEqual(set(p[lang]["answers"]["criteria"]), {"true", "false"})
+                    self.assertEqual({k: v for k, v in p[lang].items() if k != "answers"},
+                                     {k: v for k, v in base[lang].items() if k != "answers"})
+                self.assertEqual(p["llm"], base["llm"])
+
+    DEYAH = ("Η αρμόδια υπηρεσία του Δήμου είναι:\n«Δήλωση Βλάβης ΔΕΥΑΗ»\n\n"
+             "https://eservices.heraklion.gr/e-services/deyah/deyah-blabi.html")
+    ROAD = ("Η αρμόδια υπηρεσία του Δήμου είναι:\n«Αίτηση για βλάβη στο οδόστρωμα»\n\n"
+            "https://eservices.heraklion.gr/e-services/technical-services/aitisi-gia-blabi-sto-odostroma.html")
+    DEPT = "Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.\n\nΑρμόδιο: Ληξιαρχείο\nhttps://www.heraklion.gr/citizen/contacts/thlefwna-yphresiwn.html"
+
+    def test_final_page_gives_the_page_description(self):
+        """validator.final_page=true (16/12): σε απάντηση με σελίδα της βάσης, ο τελικός έλεγχος βλέπει ό,τι
+        και η κύρια απόφαση: τα θέματα του validator.topics (Δήλωση Βλάβης ΔΕΥΑΗ), αλλιώς την περιγραφή."""
+        pipe = build.pipeline(overrides=NO_OLLAMA + ["security=off", "validator.final_page=true"])
+        pipe.validator.final_model = model = ScriptedModel({"answers": {"noul": 0.9}})
+        ok, step = pipe.validator.check_final("βούλωσε το φρεάτιο στη γειτονιά", self.DEYAH)
+        self.assertTrue(ok)
+        self.assertEqual(set(model.state), {"citizen_message", "reply", "service_description"})
+        self.assertTrue(model.state["service_description"].startswith("Δήλωση Βλάβης ΔΕΥΑΗ: αφορά: "))
+        self.assertIn("βουλωμένα φρεάτια", model.state["service_description"])
+        self.assertIn("με την περιγραφή της «Δήλωση Βλάβης ΔΕΥΑΗ»", step.detail)
+        pipe.validator.check_final("λακκούβα στον δρόμο", self.ROAD)
+        self.assertRegex(model.state["service_description"], r"^Αίτηση για βλάβη στο οδόστρωμα: .*οδόστρωμα")
+        for reply in (self.DEPT, "Απάντηση χωρίς διεύθυνση"):      # τμήμα, ή διεύθυνση εκτός βάσης: όπως πριν
+            with self.subTest(reply=reply[:20]):
+                ok, step = pipe.validator.check_final("x", reply)
+                self.assertEqual(model.state, {"citizen_message": "x", "reply": reply})
+                self.assertNotIn("περιγραφή", step.detail)
+
+    def test_final_page_is_off_by_default(self):
+        pipe = build.pipeline(overrides=NO_OLLAMA + ["security=off"])
+        self.assertFalse(pipe.validator.final_page)
+        self.assertFalse(pipe.validator.params()["final_page"])
+        pipe.validator.final_model = model = ScriptedModel({"answers": {"noul": 0.9}})
+        pipe.validator.check_final("x", self.DEYAH)
+        self.assertEqual(model.state, {"citizen_message": "x", "reply": self.DEYAH})
+        with mock.patch.object(validator, "_page_in", side_effect=AssertionError("χωρίς αναζήτηση σελίδας")):
+            pipe.validator.check_final("x", self.DEYAH)
+
+    def test_final_page_reaches_the_llm_path(self):
+        pipe = build.pipeline(overrides=NO_OLLAMA + ["security=off", "validator.final_page=true"])
+        pipe.validator.final_model = ScriptedLLM({"answers": False, "reason": "άλλο θέμα"})
+        with mock.patch.object(ScriptedLLM, "chat_json", autospec=True,
+                               return_value=({"answers": False, "reason": "άλλο θέμα"}, 0.0)) as chat:
+            ok, _step = pipe.validator.check_final("x", self.DEYAH)
+        self.assertFalse(ok)
+        self.assertIn("Η υπηρεσία της απάντησης: Δήλωση Βλάβης ΔΕΥΑΗ: αφορά: ", chat.call_args.args[2])
+
+    def test_final_outcome_is_the_default(self):
+        """Από 16/12 (27η μέτρηση) ο τελικός έλεγχος ρωτά με το final_outcome, και με τον παλιό τρόπο (MA_*).
+        Οι μετρήσεις του configs/experiment/ μένουν με την ερώτηση που μετρήθηκαν: validator/prompts=default."""
+        def prompts(*over):
+            return build.pipeline(overrides=NO_OLLAMA + list(over)).validator.prompts
+        new, old = prompts(), prompts("validator/prompts=default")
+        self.assertEqual(new, prompts("validator/prompts=final_outcome"))
+        self.assertIn("will they get exactly what they ask for", new["en"]["answers"]["question"])
+        self.assertIn("answer what the citizen asks", old["en"]["answers"]["question"])
+        self.assertEqual(config.load().validator_prompts, "final_outcome")
+        self.assertEqual(validator.Validator.from_settings(config.load()).prompts, new)
+        self.assertEqual(validator.Validator(model=ScriptedModel({}), final=False).prompts, new)
+        with mock.patch.dict("os.environ", {"MA_VALIDATOR_PROMPTS": "default"}):
+            self.assertEqual(validator.Validator.from_settings(config.load()).prompts, old)
+        with mock.patch.dict("os.environ", {"MA_VALIDATOR_PROMPTS": "v99"}), self.assertRaises(ValueError):
+            config.load()
+        for name in build.experiments():
+            with self.subTest(experiment=name):
+                self.assertEqual(build.pipeline(name, overrides=NO_OLLAMA).validator.prompts, old)
+
+    def test_final_sets_have_one_row_per_id(self):
+        """Τα σετ του τελικού ελέγχου: μοναδικά id, «<of>_yes» και «<of>_no». Το tune κρατά μία γραμμή ανά id,
+        και με διπλά id η 27η μέτρηση είχε τρέξει μόνο 646 από τις 1.102 γραμμές."""
+        import csv
+        files = sorted((ROOT / "multiagent" / "sets" / "final").glob("*.csv"))
+        self.assertGreaterEqual(len(files), 4)
+        for path in files:
+            with self.subTest(set=path.stem), open(path, encoding="utf-8", newline="") as f:
+                rows = list(csv.DictReader(f))
+                self.assertEqual(len({r["id"] for r in rows}), len(rows))
+                self.assertTrue(all(r["id"] == f"{r['of']}_{r['expect']}" for r in rows))
+
 
 class ValidatorLLM(unittest.TestCase):
     """Ο Validator με LLM αντί για decision model (π.χ. experiment=qwen4b): αριθμός επιλογής

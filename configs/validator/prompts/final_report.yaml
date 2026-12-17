@@ -1,0 +1,16 @@
+# Εκδοχή του final_outcome (προεπιλογή από 16/12): όταν ο πολίτης περιγράφει ένα πρόβλημα, η υπηρεσία όπου
+# δηλώνει αυτό ακριβώς το πρόβλημα μετρά ως αυτό που ζητά. Στην 27η μέτρηση το final_outcome είπε «όχι» σε 17
+# από τις 68 σωστές σελίδες δήλωσης ή καταγγελίας (π.χ. «Δήλωση Βλάβης ΔΕΥΑΗ» για βουλωμένο φρεάτιο), ενώ το
+# παλιό default σε 3. Αλλάζει μόνο το 'true' των criteria.
+#   venv/bin/python -m multiagent.tune tune.agent=final validator/prompts=final_report
+defaults:
+  - final_outcome
+  - _self_
+en:
+  answers:
+    criteria:
+      'true': Yes, the service, documents or contact details in the text lead to exactly what the citizen asks. If the citizen describes a problem, the service for reporting exactly that problem also counts.
+el:
+  answers:
+    criteria:
+      'true': Ναι, η υπηρεσία, τα δικαιολογητικά ή τα στοιχεία επικοινωνίας του κειμένου οδηγούν σε αυτό ακριβώς που ζητά ο πολίτης. Αν ο πολίτης περιγράφει ένα πρόβλημα, μετρά και η υπηρεσία για τη δήλωση αυτού ακριβώς του προβλήματος.

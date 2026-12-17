@@ -1,0 +1,23 @@
+# Εκδοχή του prompt του τελικού ελέγχου σε δύο βήματα: πρώτα τι ακριβώς ζητά ο πολίτης, μετά αν η
+# υπηρεσία της απάντησης δίνει αυτό. Ίδιος λόγος με το final_exact (γειτονικές υπηρεσίες, 15/12)·
+# εδώ αλλάζει και η ερώτηση.
+#   venv/bin/python -m multiagent.tune tune.agent=final validator/prompts=final_steps
+defaults:
+  - default
+  - _self_
+en:
+  answers:
+    question: >-
+      First find what exactly the citizen wants in `citizen_message`: which document, permit, complaint, repair or help, and for which case.
+      Then look at the service or department in `reply`. Does it give exactly that?
+    criteria:
+      'true': The service in the text gives exactly what the citizen wants, or the text gives its documents or the contact details of the department that handles it.
+      'false': The service in the text is a different one, even on the same topic, or the text does not give what the citizen wants.
+el:
+  answers:
+    question: >-
+      Βρες πρώτα τι ακριβώς θέλει ο πολίτης στο `citizen_message`: ποιο έγγραφο, άδεια, καταγγελία, επισκευή ή βοήθεια, και για ποια περίπτωση.
+      Μετά δες την υπηρεσία ή το τμήμα του `reply`. Δίνει αυτό ακριβώς;
+    criteria:
+      'true': Η υπηρεσία του κειμένου δίνει αυτό ακριβώς που θέλει ο πολίτης, ή το κείμενο δίνει τα δικαιολογητικά της ή τα στοιχεία του τμήματος που τη χειρίζεται.
+      'false': Η υπηρεσία του κειμένου είναι άλλη, ακόμα κι αν είναι στο ίδιο θέμα, ή το κείμενο δεν δίνει αυτό που θέλει ο πολίτης.

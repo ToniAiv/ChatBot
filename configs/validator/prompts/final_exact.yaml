@@ -1,0 +1,18 @@
+# Εκδοχή του prompt του τελικού ελέγχου: η απάντηση πρέπει να είναι γι' αυτό ακριβώς το αίτημα, όχι
+# μόνο για το ίδιο θέμα. Στο default το «όχι» είναι «αφορά άλλο θέμα», και ο έλεγχος δέχεται γειτονικές
+# υπηρεσίες: στα δύο σετ ανάπτυξης το tev1:4b έπιασε 10 από τις 96 λάθος απαντήσεις της ίδιας
+# οικογένειας (15/12). Αλλάζουν μόνο τα criteria· η ερώτηση μένει ίδια.
+#   venv/bin/python -m multiagent.tune tune.agent=final validator/prompts=final_exact
+defaults:
+  - default
+  - _self_
+en:
+  answers:
+    criteria:
+      'true': The service, documents or contact details in the text are for this exact request, not only for the same topic.
+      'false': The text is for a different request, even one on the same topic (another document, permit, complaint or repair), or does not give what the citizen asked for.
+el:
+  answers:
+    criteria:
+      'true': Η υπηρεσία, τα δικαιολογητικά ή τα στοιχεία επικοινωνίας του κειμένου είναι γι' αυτό ακριβώς το αίτημα, όχι μόνο για το ίδιο θέμα.
+      'false': Το κείμενο είναι για άλλο αίτημα, ακόμα κι αν είναι στο ίδιο θέμα (άλλο έγγραφο, άδεια, καταγγελία ή επισκευή), ή δεν δίνει αυτό που ζήτησε ο πολίτης.

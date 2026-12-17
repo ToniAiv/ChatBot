@@ -1,0 +1,13 @@
+# Εκδοχή του final_outcome (προεπιλογή από 16/12) για το validator.final_page=true: η ερώτηση λέει τι είναι το
+# service_description, η περιγραφή της σελίδας της απάντησης (ανάπτυξη 16/12, σελίδες δήλωσης και καταγγελίας).
+# Χωρίς σελίδα (π.χ. απάντηση τμήματος) το πεδίο λείπει, γι' αυτό «αν υπάρχει». Αλλάζει μόνο η ερώτηση.
+#   venv/bin/python -m multiagent.tune tune.agent=final validator.final_page=true validator/prompts=final_page_q
+defaults:
+  - final_outcome
+  - _self_
+en:
+  answers:
+    question: If the citizen follows the text in `reply`, will they get exactly what they ask for in `citizen_message`? If `service_description` is given, it says what the service in `reply` covers.
+el:
+  answers:
+    question: Αν ο πολίτης ακολουθήσει το κείμενο του `reply`, θα πάρει αυτό ακριβώς που ζητά στο `citizen_message`; Αν υπάρχει `service_description`, λέει τι καλύπτει η υπηρεσία του `reply`.

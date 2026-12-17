@@ -104,6 +104,8 @@ configs/
 | `pipeline.greeklish` | `MA_GREEKLISH` | `greek` (προεπιλογή): Security και Validator βλέπουν τα greeklish σε ελληνικά· `raw`: όπως γράφτηκαν |
 | `validator.text` | `MA_VALIDATOR_TEXT` | `dept_topics` (προεπιλογή από 4/12): όπως το `plain`, αλλά τα τμήματα με τα θέματα που εξυπηρετούν (17η μέτρηση)· `plain`: τίτλος και αρχή της περιγραφής, όπως ως τις 4/12· `clean`: χωρίς τυποποιημένες φράσεις, θέματα για τα τμήματα |
 | `validator/topics` | `MA_VALIDATOR_TOPICS` | `written_pages` (προεπιλογή από 10/12): το `written_pol` και επιπλέον θέματα για τρεις σελίδες, τη «Δήλωση Βλάβης ΔΕΥΑΗ», την «Ηλεκτρονική Εξόφληση Λογαριασμού ΔΕΥΑΗ» και την «Καταγγελία δολιοφθορών» (22η μέτρηση)· μια σελίδα με θέματα γράφει «αφορά: » και τα θέματα αντί για την περιγραφή της· `written_pol` (8/12 ως 10/12): το Ληξιαρχείο, το Δημοτολόγιο, το Μητρώο Αρρένων και η Πολεοδομία γράφουν τα θέματα του `configs/validator/topics/written_pol.yaml`, όπου ο Validator δείχνει θέματα τμημάτων (`text: dept_topics` ή `clean`· 20ή μέτρηση)· `written_deyah_tap` (21η μέτρηση, δεν έγινε προεπιλογή): το `written_pol` και επιπλέον η ΔΕΥΑΗ, η σελίδα «ΤΑΠ - Τέλη Φωτισμού και Καθαριότητας» και η «Δήλωση Βλάβης ΔΕΥΑΗ»· `written`: τα ίδια με το `written_pol` χωρίς την Πολεοδομία, όπως από 6/12 ως 8/12 (19η μέτρηση)· `auto`: μόνο τα αυτόματα θέματα, από τα intents κάθε τμήματος, όπως ως τις 6/12 |
+| `validator/prompts` | `MA_VALIDATOR_PROMPTS` | `final_outcome` (προεπιλογή από 16/12): ο τελικός έλεγχος ρωτά «αν ο πολίτης ακολουθήσει την απάντηση, θα πάρει αυτό ακριβώς που ζητά;» (27η μέτρηση)· `default`: «απαντά το κείμενο στο αίτημα;», όπως ως τις 16/12. Οι άλλες ερωτήσεις του Validator είναι ίδιες |
+| `validator.final_page` | — | `false` (προεπιλογή): ο τελικός έλεγχος βλέπει μόνο το κείμενο της απάντησης· `true` (ανάπτυξη 16/12· στην 28η μέτρηση, 17/12, δεν πέρασε τον κύριο κανόνα): βλέπει και ό,τι βλέπει η κύρια απόφαση για τη σελίδα της απάντησης (περιγραφή ή θέματα), στο `service_description` |
 | `validator.hint` | `MA_VALIDATOR_HINT` | `true` (προεπιλογή από 27/11): ο Validator μαθαίνει την πρώτη επιλογή του BERT και τη βεβαιότητά της |
 | `validator.hint_when` | — | `confident` (προεπιλογή από 2/12): το hint μόνο όταν το BERT είναι σίγουρο (15η και 16η μέτρηση)· `always`: σε κάθε ερώτηση, όπως ως τις 2/12 |
 | `validator.threshold` | — | πιθανότητα από την οποία ο Validator εγκρίνει (0,5). Οι αριθμοί του Validator ελέγχονται όταν φτιάχνεται (`threshold`, `unsure_below`, `switch_min`, `none_below`: 0 έως 1· `unsure_options`, `unsure_family`: 0 και πάνω), και μια τιμή εκτός ορίων σταματά την εκτέλεση |
@@ -291,6 +293,8 @@ venv/bin/python -m multiagent.tune tune.agent=validator 'tune.sets=[validator/cl
 # ο τελικός έλεγχος: σωστή και λάθος απάντηση για κάθε ερώτηση
 venv/bin/python scripts/make_final_set.py
 venv/bin/python -m multiagent.tune tune.agent=final
+# σύγκριση δύο ρυθμίσεών του στο ίδιο σετ: McNemar, AUC, ανά είδος απάντησης, ανά 1.000, κανόνες (28η μέτρηση)
+python3 -I scripts/compare_final.py final/m28_test "<config βάσης>" "<config υποψήφιας>"
 # βάσεις σύγκρισης στο ίδιο σετ (multiagent/baselines.py)
 venv/bin/python -m multiagent.tune tune.agent=validator validator=fixed validator.pick=bert   # το BERT μόνο του
 venv/bin/python -m multiagent.tune tune.agent=validator validator=embed                      # bge-m3

@@ -1,0 +1,17 @@
+# Εκδοχή του prompt του τελικού ελέγχου: το final_exact (γι' αυτό ακριβώς το αίτημα, όχι μόνο για το ίδιο
+# θέμα) μαζί με το final_dept (τα στοιχεία του αρμόδιου τμήματος μετρούν ως πλήρης απάντηση). Το
+# final_exact μόνο του είπε «όχι» σε 38 από τις 75 σωστές απαντήσεις τμήματος του final/claude_dept_dev (16/12).
+#   venv/bin/python -m multiagent.tune tune.agent=final validator/prompts=final_exact_dept
+defaults:
+  - default
+  - _self_
+en:
+  answers:
+    criteria:
+      'true': The service, documents or contact details in the text are for this exact request, not only for the same topic. The contact details of the department that handles this request also count as a full answer.
+      'false': The text is for a different request, even one on the same topic (another document, permit, complaint or repair), names a department that does not handle this request, or does not give what the citizen asked for.
+el:
+  answers:
+    criteria:
+      'true': Η υπηρεσία, τα δικαιολογητικά ή τα στοιχεία επικοινωνίας του κειμένου είναι γι' αυτό ακριβώς το αίτημα, όχι μόνο για το ίδιο θέμα. Τα στοιχεία του τμήματος που χειρίζεται αυτό το αίτημα μετρούν κι αυτά ως πλήρης απάντηση.
+      'false': Το κείμενο είναι για άλλο αίτημα, ακόμα κι αν είναι στο ίδιο θέμα (άλλο έγγραφο, άδεια, καταγγελία ή επισκευή), δίνει τμήμα που δεν χειρίζεται αυτό το αίτημα, ή δεν δίνει αυτό που ζήτησε ο πολίτης.

@@ -1,0 +1,20 @@
+# Εκδοχή του prompt του τελικού ελέγχου με ερώτηση για το αποτέλεσμα: αν ο πολίτης ακολουθήσει την
+# απάντηση, θα πάρει αυτό που ζήτησε; Ίδιος λόγος με το final_exact (γειτονικές υπηρεσίες, 15/12).
+# Προεπιλογή από 16/12 (27η μέτρηση, configs/validator/default.yaml): «όχι» σε 223 από τις 551 λάθος
+# απαντήσεις αντί για 135, σε 46 από τις 551 σωστές αντί για 43. Το παλιό: validator/prompts=default
+#   venv/bin/python -m multiagent.tune tune.agent=final validator/prompts=final_outcome
+defaults:
+  - default
+  - _self_
+en:
+  answers:
+    question: If the citizen follows the text in `reply`, will they get exactly what they ask for in `citizen_message`?
+    criteria:
+      'true': Yes, the service, documents or contact details in the text lead to exactly what the citizen asks.
+      'false': No, the text leads to a related but different service, or to another matter.
+el:
+  answers:
+    question: Αν ο πολίτης ακολουθήσει το κείμενο του `reply`, θα πάρει αυτό ακριβώς που ζητά στο `citizen_message`;
+    criteria:
+      'true': Ναι, η υπηρεσία, τα δικαιολογητικά ή τα στοιχεία επικοινωνίας του κειμένου οδηγούν σε αυτό ακριβώς που ζητά ο πολίτης.
+      'false': Όχι, το κείμενο οδηγεί σε μια συγγενική αλλά άλλη υπηρεσία, ή σε άλλο θέμα.

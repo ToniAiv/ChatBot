@@ -1,0 +1,13 @@
+# Εκδοχή του final_outcome (προεπιλογή από 16/12) με τη δήλωση προβλήματος μέσα στην ερώτηση: θα πάρει ο
+# πολίτης αυτό που ζητά, ή θα μπορέσει να δηλώσει αυτό ακριβώς το πρόβλημα που περιγράφει; Ίδιος λόγος με το
+# final_report (σωστές σελίδες δήλωσης ή καταγγελίας, 27η μέτρηση). Αλλάζει μόνο η ερώτηση.
+#   venv/bin/python -m multiagent.tune tune.agent=final validator/prompts=final_report_q
+defaults:
+  - final_outcome
+  - _self_
+en:
+  answers:
+    question: If the citizen follows the text in `reply`, will they get exactly what they ask for in `citizen_message`, or be able to report exactly the problem they describe?
+el:
+  answers:
+    question: Αν ο πολίτης ακολουθήσει το κείμενο του `reply`, θα πάρει αυτό ακριβώς που ζητά στο `citizen_message`, ή θα μπορέσει να δηλώσει αυτό ακριβώς το πρόβλημα που περιγράφει;

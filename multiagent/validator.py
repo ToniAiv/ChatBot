@@ -44,6 +44,10 @@ unsure_family (11η μέτρηση) ακόμα τόσα, το καθένα η π
 απάντησης (ίδια οικογένεια στο mappings/intent_groups.csv), αλλιώς η επόμενη του BERT.
 Η αδελφή βοηθά όταν η σωστή υπηρεσία δεν είναι στις 5 του BERT.
 
+Περιγραφή σελίδας στον τελικό έλεγχο (final_page, ανάπτυξη 16/12· ανενεργό στην προεπιλογή): όταν η απάντηση
+δίνει σελίδα της βάσης, το check_final δίνει στο μοντέλο και ό,τι βλέπει γι' αυτήν η κύρια απόφαση (_line: τίτλος
+και περιγραφή, ή τα θέματα του validator.topics), στο service_description. Οι απαντήσεις τμήματος δεν αλλάζουν.
+
 Ο agent είναι η κλάση Validator· ρυθμίσεις στο configs/validator/default.yaml.
 Οι ερωτήσεις του (prompts) δεν είναι στον κώδικα: έρχονται από το
 configs/validator/prompts/ και συμπληρώνονται την ώρα της κλήσης. Ο FixedValidator
@@ -198,6 +202,26 @@ def _as_candidate(intent: str, score: float) -> Candidate | None:
     return _candidate(intent, score)
 
 
+_URL = re.compile(r"https?://[^\s»)]+")
+
+
+def _page_in(reply: str) -> Candidate | None:
+    """Η σελίδα υπηρεσίας που δίνει μια απάντηση: η πρώτη διεύθυνση του κειμένου που υπάρχει στη βάση, ως
+    υποψήφιος όπως στις 5 του BERT (τίτλος, περιγραφή από το data/service_sections.json). None: καμία τέτοια
+    διεύθυνση (π.χ. απάντηση τμήματος). Φορτώνει τους πίνακες του bot μόνο αν το κείμενο έχει διεύθυνση."""
+    urls = [u.rstrip(".,;") for u in _URL.findall(reply)]
+    if not urls:
+        return None
+    from multiagent.classifier import _clean, _trim, load
+    pages = {e["url"]: e for e in load()["valid_kb"]}
+    rec = next((pages[u] for u in urls if u in pages), None)
+    if rec is None:
+        return None
+    described = (C.SECTIONS.get(rec["url"]) or {}).get("sections", {}).get("Περιγραφή", "")
+    return Candidate("", 0.0, "link", rec["title"], url=rec["url"], description=_trim(described),
+                     topic=_clean(described))
+
+
 def siblings(chosen: Candidate, cls: Classification) -> list:
     """Οι «αδελφές» μιας υπηρεσίας, ως υποψήφιοι: ίδια οικογένεια, άλλος προορισμός, μία φορά ο καθένας.
     Πρώτα όσες είναι στις 5 του BERT, κατά πιθανότητα, μετά με τη σειρά του αρχείου, όπως στο
@@ -223,7 +247,8 @@ class Validator:
                  threshold: float = 0.5, final: bool = True, lang: str = "en", prompts: dict | None = None,
                  switch_min: float | None = None, none_fallback: bool = False, none_below: float | None = None,
                  unsure: str = "strict", unsure_below: float = 0.9, unsure_options: int = 2,
-                 unsure_order: str = "bert", unsure_family: int = 0, topics: dict | None = None):
+                 unsure_order: str = "bert", unsure_family: int = 0, topics: dict | None = None,
+                 final_page: bool = False):
         choice("validator.mode", mode, ("fits", "choose"))
         choice("validator.text", text, ("plain", "clean", "dept_topics"))
         choice("validator.hint_when", hint_when, ("always", "confident"))
@@ -244,6 +269,7 @@ class Validator:
         self.model, self.final_model = model, final_model
         self.mode, self.text, self.hint, self.hint_when = mode, text, bool(hint), hint_when
         self.threshold, self.final_on, self.lang = float(threshold), bool(final), lang
+        self.final_page = bool(final_page)      # ο τελικός έλεγχος βλέπει και την περιγραφή της σελίδας (16/12)
         # Δύο κανόνες για σίγουρο BERT (ανενεργοί στην προεπιλογή· 8η μέτρηση):
         self.switch_min = None if switch_min is None else float(switch_min)
         self.none_fallback = bool(none_fallback)
@@ -252,7 +278,7 @@ class Validator:
         # «Αβέβαιη» απάντηση (judge)
         self.unsure, self.unsure_below, self.unsure_options = unsure, float(unsure_below), int(unsure_options)
         self.unsure_order, self.unsure_family = unsure_order, int(unsure_family)
-        self.prompts = plain(prompts) if prompts is not None else prompts_of("validator")
+        self.prompts = plain(prompts) if prompts is not None else prompts_of("validator", Settings.validator_prompts)
         if lang not in self.prompts or "llm" not in self.prompts:
             raise ValueError(f"validator.prompts: χρειάζονται τα «{lang}» και «llm»")
         # Θέματα γραμμένα με το χέρι, ανά τμήμα (19η μέτρηση) ή σελίδα (από 9/12). Κενό: τα αυτόματα.
@@ -268,7 +294,7 @@ class Validator:
         return cls(model=llm.OllamaModel(name=s.model("validator"), url=s.url("validator"), timeout=s.timeout),
                    final_model=llm.OllamaModel(name=s.model("final"), url=s.url("final"), timeout=s.timeout),
                    mode=s.validator_mode, text=s.validator_text, hint=s.validator_hint,
-                   threshold=s.threshold, final=s.final, lang=s.decision_lang, prompts=prompts_of("validator"),
+                   threshold=s.threshold, final=s.final, lang=s.decision_lang, prompts=prompts_of("validator", s.validator_prompts),
                    unsure_family=s.validator_unsure_family, hint_when=s.validator_hint_when,
                    none_below=s.validator_none_below, topics=topics_of(s.validator_topics))
 
@@ -279,7 +305,8 @@ class Validator:
                 "threshold": self.threshold, "final": self.final_on, "lang": self.lang, "prompts": self.prompts,
                 "switch_min": self.switch_min, "none_fallback": self.none_fallback, "none_below": self.none_below,
                 "unsure": self.unsure, "unsure_below": self.unsure_below, "unsure_options": self.unsure_options,
-                "unsure_order": self.unsure_order, "unsure_family": self.unsure_family, "topics": self.topics}
+                "unsure_order": self.unsure_order, "unsure_family": self.unsure_family, "topics": self.topics,
+                "final_page": self.final_page}
 
     def pool(self, cls: Classification) -> list:
         """Οι υποψήφιοι που κρίνει: του bot (fits), ή οι 5 πρώτες του BERT (choose).
@@ -442,22 +469,30 @@ class Validator:
         """(True αν η απάντηση καλύπτει το αίτημα, γραμμή ίχνους). Αν το μοντέλο δεν απαντήσει,
         ή η απάντησή του δεν διαβάζεται, η απάντηση φεύγει όπως είναι (True)."""
         model, reply = self.final_model, reply[:1500]
+        page = _page_in(reply) if self.final_page else None
+        about = _line(page, self.text, self.topics) if page else ""
         try:
             if model.decision:
                 p = self.prompts[self.lang]
                 q = {"answers": {"type": "noul", "instructions": p["answers"]["question"],
                                  "criteria": dict(p["answers"]["criteria"])}}
-                ans, secs = model.decide({"citizen_message": message, "reply": reply}, q)
+                state = {"citizen_message": message, "reply": reply}
+                if about:
+                    state["service_description"] = about
+                ans, secs = model.decide(state, q)
                 p = _prob(ans["answers"]["noul"])
                 ok, note = p >= self.threshold, f"απαντά στο αίτημα με πιθανότητα {p:.2f}"
             else:
-                out, secs = model.chat_json(self.prompts["llm"]["final"], f"Αίτημα: {message}\n\nΑπάντηση:\n{reply}", SCHEMA_FINAL)
+                user = f"Αίτημα: {message}\n\nΑπάντηση:\n{reply}" + (f"\n\nΗ υπηρεσία της απάντησης: {about}" if about else "")
+                out, secs = model.chat_json(self.prompts["llm"]["final"], user, SCHEMA_FINAL)
                 if not isinstance(out, dict) or not isinstance(out.get("answers"), bool):
                     raise ValueError(f"χωρίς answers true ή false: {out!r}"[:100])
                 ok = out["answers"]
                 note = ("απαντά στο αίτημα" if ok else "δεν απαντά στο αίτημα") + f": {out.get('reason', '')}"[:120]
         except (llm.ModelError, KeyError, TypeError, ValueError) as exc:
             return True, Step("validator", "final", f"το μοντέλο δεν απάντησε ({exc})"[:160], 0.0, model.name)
+        if about:
+            note += f" · με την περιγραφή της «{page.title}»"[:120]
         return ok, Step("validator", "final", note, secs, model.name)
 
 

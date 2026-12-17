@@ -1,0 +1,1829 @@
+id,text,type,expect,service,lang,of,note,reply
+u01_yes,"Φτιάξαμε πάρκινγκ στο ισόγειο της πολυκατοικίας και θέλουμε να βάψουμε γραμμές στο πεζοδρόμιο μπροστά στην είσοδο, για να μην παρκάρει κανείς εκεί. Χρειάζεται κάποια άδεια;",service,yes,αδεια_οριζοντιας_σημανσης_εισοδου_εξοδου,,u01,σωστή: Χορήγηση άδειας οριζόντιας σήμανσης της εισόδου-εξόδου ιδιωτικού χώρου στάθμευσης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας οριζόντιας σήμανσης της εισόδου-εξόδου ιδιωτικού χώρου στάθμευσης»
+
+https://eservices.heraklion.gr/e-services/technical-services/parking.html"
+u01_no,"Φτιάξαμε πάρκινγκ στο ισόγειο της πολυκατοικίας και θέλουμε να βάψουμε γραμμές στο πεζοδρόμιο μπροστά στην είσοδο, για να μην παρκάρει κανείς εκεί. Χρειάζεται κάποια άδεια;",service,no,σημανση_οδοστρωματος,,u01,λάθος: Αίτηση για βλάβη στο οδόστρωμα,"Ναι, χρειάζεται άδεια για την τοποθέτηση γραμμών στο πεζοδρόμιο. Μπορείτε να υποβάλετε αίτηση για την χορήγηση βεβαίωσης σήμανσης οδών. Θα πρέπει να προσκομνήσετε τα απαραίτητα δικαιολογητικά.
+
+https://eservices.heraklion.gr/e-services/technical-services/xorigisi-bebeosis-simansis-odon.html"
+u02_yes,exoume garaz sto spiti kai synexeia parkaroun mprosta sthn eisodo. mporoume na vapsoume shmansh sto dromo gia na mhn kleinoun thn eksodo?,service,yes,αδεια_οριζοντιας_σημανσης_εισοδου_εξοδου,greeklish,u02,σωστή: Χορήγηση άδειας οριζόντιας σήμανσης της εισόδου-εξόδου ιδιωτικού χώρου στάθμευσης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας οριζόντιας σήμανσης της εισόδου-εξόδου ιδιωτικού χώρου στάθμευσης»
+
+https://eservices.heraklion.gr/e-services/technical-services/parking.html"
+u02_no,exoume garaz sto spiti kai synexeia parkaroun mprosta sthn eisodo. mporoume na vapsoume shmansh sto dromo gia na mhn kleinoun thn eksodo?,service,no,σημανση_οδοστρωματος,greeklish,u02,λάθος: Αίτηση για βλάβη στο οδόστρωμα,"Διαθέτουμε υπηρεσία καταγγελιών για εμπόδια στο οδόστρωμα. Μπορείτε να καταγγείλετε την κατάσταση και θα σας ενημερώσουμε για την ενέργεια που θα γίνει. Μπορείτε επίσης να ζητήσετε την τοποθέτηση πινακίδων σήμανσης και καθρεπτών για να αποτρέψετε την παρκαρή μπροστά στην είσοδο σας.
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-empodia-odostroma.html"
+u03_yes,Θέλω να ανοίξω συνεργείο αυτοκινήτων σε ένα οικόπεδο στις Βούτες. Πώς μαθαίνω επίσημα αν επιτρέπεται εκεί αυτή η δραστηριότητα;,service,yes,βεβαιωση_χρησης_γης,,u03,σωστή: Χορήγηση Βεβαίωσης Χρήσης Γης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση Βεβαίωσης Χρήσης Γης»
+
+https://eservices.heraklion.gr/e-services/town-planning/certification-use-ground.html"
+u03_no,Θέλω να ανοίξω συνεργείο αυτοκινήτων σε ένα οικόπεδο στις Βούτες. Πώς μαθαίνω επίσημα αν επιτρέπεται εκεί αυτή η δραστηριότητα;,service,no,βεβαιωση_εγκαταστασης_καταστηματος,,u03,λάθος: Αδειοδοτήσεις & Εμπορικές Δραστηριότητες,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Αδειοδοτήσεις & Εμπορικές Δραστηριότητες
+Τηλέφωνο: 2813 409565
+Email: katasthmata@heraklion.gr"
+u04_yes,"Before signing a lease for a shop, I need an official paper saying whether a bakery is allowed at that address. Who issues it?",service,yes,βεβαιωση_χρησης_γης,en,u04,σωστή: Χορήγηση Βεβαίωσης Χρήσης Γης,"The service you need is:
+«Χορήγηση Βεβαίωσης Χρήσης Γης»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/town-planning/certification-use-ground.html"
+u04_no,"Before signing a lease for a shop, I need an official paper saying whether a bakery is allowed at that address. Who issues it?",service,no,βεβαιωση_εγκαταστασης_καταστηματος,en,u04,λάθος: Αδειοδοτήσεις & Εμπορικές Δραστηριότητες,"This request cannot be submitted online.
+
+Department: Αδειοδοτήσεις & Εμπορικές Δραστηριότητες
+Phone: 2813 409565
+Email: katasthmata@heraklion.gr"
+u05_yes,Στη στροφή όπου το στενό μας βγαίνει στον κεντρικό δρόμο δεν βλέπεις τίποτα και κινδυνεύουμε κάθε μέρα. Μπορεί ο δήμος να βάλει έναν καθρέφτη;,service,yes,καθρεφτης_ορατοτητας,,u05,σωστή: Τοποθέτηση Πινακίδων Σήμανσης και Καθρεπτών,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Τοποθέτηση Πινακίδων Σήμανσης και Καθρεπτών»
+
+https://eservices.heraklion.gr/e-services/technical-services/topothetisipinakidon-simansis-kaurepton.html"
+u05_no,Στη στροφή όπου το στενό μας βγαίνει στον κεντρικό δρόμο δεν βλέπεις τίποτα και κινδυνεύουμε κάθε μέρα. Μπορεί ο δήμος να βάλει έναν καθρέφτη;,service,no,τοποθετηση_δημοτικου_φωτισμου,,u05,λάθος: Τοποθέτηση Φωτιστικών Σωμάτων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Τοποθέτηση Φωτιστικών Σωμάτων»
+
+https://eservices.heraklion.gr/e-services/technical-services/topothetisi-fotistikon-somaton.html"
+u06_yes,sto steno mas pernane ta amaksia me 80. mporei na mpei kapoia pinakida gia ta paidia pou paizoun?,service,yes,σημανση_οδοστρωματος,greeklish,u06,σωστή: Αίτηση για βλάβη στο οδόστρωμα,"Μπορείτε να ζητήσετε τοποθέτηση πινακίδων σήμανσης για τα παιδιά σας. Θα πρέπει να υποβάλετε αίτηση στην υπηρεσία 4. Θα πρέπει να προσκομίστε φωτογραφίες από την περιοχή που ενδιαφέρετε.
+
+https://eservices.heraklion.gr/e-services/technical-services/topothetisipinakidon-simansis-kaurepton.html"
+u06_no,sto steno mas pernane ta amaksia me 80. mporei na mpei kapoia pinakida gia ta paidia pou paizoun?,service,no,γενικη_αιτηση_κοκ,greeklish,u06,λάθος: Γενική αίτηση για θέματα Κ.Ο.Κ,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Γενική αίτηση για θέματα Κ.Ο.Κ»
+
+https://eservices.heraklion.gr/e-services/municipal-police/geniki-aitisi-gia-kok.html"
+u07_yes,Θα επισκευάσουμε τα μπαλκόνια της πολυκατοικίας και ο εργολάβος πρέπει να στήσει μεταλλικό σκελετό πάνω στο πεζοδρόμιο για έναν μήνα. Θέλει χαρτί από τον δήμο;,service,yes,αδεια_τοποθετησης_ικριωματων,,u07,σωστή: Χορήγηση άδειας τοποθέτησης ικριωμάτων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας τοποθέτησης ικριωμάτων»
+
+https://eservices.heraklion.gr/e-services/technical-services/xorigisi-adias-topothetisis-ikriomaton.html"
+u07_no,Θα επισκευάσουμε τα μπαλκόνια της πολυκατοικίας και ο εργολάβος πρέπει να στήσει μεταλλικό σκελετό πάνω στο πεζοδρόμιο για έναν μήνα. Θέλει χαρτί από τον δήμο;,service,no,αδεια_επισκευης_παρεμβασης_κοινοχρηστου_χωρου,,u07,λάθος: Χορήγηση άδειας επισκευής/παρέμβασης εντός κοινόχρηστου χώρου (πεζοδρόμιο κλπ),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας επισκευής/παρέμβασης εντός κοινόχρηστου χώρου (πεζοδρόμιο κλπ)»
+
+https://eservices.heraklion.gr/e-services/technical-services/adia-episkeuhs-parembasis-koinox-xorou.html"
+u08_yes,Our builder needs to put up scaffolding on the pavement outside our house while the facade is repaired. Do we need permission from the city?,service,yes,αδεια_τοποθετησης_ικριωματων,en,u08,σωστή: Χορήγηση άδειας τοποθέτησης ικριωμάτων,"The service you need is:
+«Χορήγηση άδειας τοποθέτησης ικριωμάτων»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/xorigisi-adias-topothetisis-ikriomaton.html"
+u08_no,Our builder needs to put up scaffolding on the pavement outside our house while the facade is repaired. Do we need permission from the city?,service,no,αδεια_επισκευης_παρεμβασης_κοινοχρηστου_χωρου,en,u08,λάθος: Χορήγηση άδειας επισκευής/παρέμβασης εντός κοινόχρηστου χώρου (πεζοδρόμιο κλπ),"The service you need is:
+«Χορήγηση άδειας επισκευής/παρέμβασης εντός κοινόχρηστου χώρου (πεζοδρόμιο κλπ)»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/adia-episkeuhs-parembasis-koinox-xorou.html"
+u09_yes,Είμαι πιανίστρια και θέλω να ανοίξω δική μου σχολή με μαθήματα πιάνου και κιθάρας. Από πού παίρνω άδεια λειτουργίας;,service,yes,αδειοδοτηση_ωδειων_μουσικων_σχολων_χορωδιων,,u09,"σωστή: Αδειοδότηση Ωδείων, Μουσικών Σχολών και Χορωδιών κ.α.","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αδειοδότηση Ωδείων, Μουσικών Σχολών και Χορωδιών κ.α.»
+
+https://eservices.heraklion.gr/e-services/adeia-gia-moysika-idrymata/music.html"
+u09_no,Είμαι πιανίστρια και θέλω να ανοίξω δική μου σχολή με μαθήματα πιάνου και κιθάρας. Από πού παίρνω άδεια λειτουργίας;,service,no,αδεια_μουσικων_ιδρυματων,,u09,λάθος: Δικαιολογητικά Χορήγησης Άδειας ίδρυσης και λειτουργίας Ιδιωτικών Μουσικών Ιδρυμάτων και Χορωδιών κ.α.,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Δικαιολογητικά Χορήγησης Άδειας ίδρυσης και λειτουργίας Ιδιωτικών Μουσικών Ιδρυμάτων και Χορωδιών κ.α.»
+
+https://eservices.heraklion.gr/e-services/adeia-gia-moysika-idrymata/adeiodothsh-moysikwn-idrymatwn.html"
+u10_yes,exoume hdh odeio kai theloume na prosthesoume tmhma xorwdias gia paidia. ti xreiazetai?,service,yes,αδειοδοτηση_ωδειων_μουσικων_σχολων_χορωδιων,greeklish,u10,"σωστή: Αδειοδότηση Ωδείων, Μουσικών Σχολών και Χορωδιών κ.α.","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αδειοδότηση Ωδείων, Μουσικών Σχολών και Χορωδιών κ.α.»
+
+https://eservices.heraklion.gr/e-services/adeia-gia-moysika-idrymata/music.html"
+u10_no,exoume hdh odeio kai theloume na prosthesoume tmhma xorwdias gia paidia. ti xreiazetai?,service,no,αδεια_μουσικων_ιδρυματων,greeklish,u10,λάθος: Δικαιολογητικά Χορήγησης Άδειας ίδρυσης και λειτουργίας Ιδιωτικών Μουσικών Ιδρυμάτων και Χορωδιών κ.α.,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Δικαιολογητικά Χορήγησης Άδειας ίδρυσης και λειτουργίας Ιδιωτικών Μουσικών Ιδρυμάτων και Χορωδιών κ.α.»
+
+https://eservices.heraklion.gr/e-services/adeia-gia-moysika-idrymata/adeiodothsh-moysikwn-idrymatwn.html"
+u11_yes,"Μετά τη βροχή ο δρόμος μας γέμισε λάσπες και χαλίκια που κατέβηκαν από τον λόφο, και κανείς δεν ήρθε να τα μαζέψει.",service,yes,αιτημα_οδοκαθαρισμου,,u11,σωστή: Αίτημα για οδοκαθαρισμό,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτημα για οδοκαθαρισμό»
+
+https://eservices.heraklion.gr/e-services/cleanness/aitima-odokathrismos.html"
+u11_no,"Μετά τη βροχή ο δρόμος μας γέμισε λάσπες και χαλίκια που κατέβηκαν από τον λόφο, και κανείς δεν ήρθε να τα μαζέψει.",service,no,αιτηση_ασφαλτοστρωσης_τσιμεντοστρωσης_διαστρωσης_3α,,u11,λάθος: Αίτηση για ασφαλτόστρωση - τσιμεντόστρωση - διάστρωση 3α,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση για ασφαλτόστρωση - τσιμεντόστρωση - διάστρωση 3α»
+
+https://eservices.heraklion.gr/e-services/technical-services/aitisi-gia-asfaltostrosi.html"
+u12_yes,The street outside our building hasn't been swept for weeks and it's full of leaves and dust. Can someone come and clean it?,service,yes,αιτημα_οδοκαθαρισμου,en,u12,σωστή: Αίτημα για οδοκαθαρισμό,"The service you need is:
+«Αίτημα για οδοκαθαρισμό»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/cleanness/aitima-odokathrismos.html"
+u12_no,The street outside our building hasn't been swept for weeks and it's full of leaves and dust. Can someone come and clean it?,service,no,καθαριοτητα_κοινοχρηστου_χωρου,en,u12,λάθος: Αίτημα για καθαριότητα κοινόχρηστου χώρου,"The service you need is:
+«Αίτημα για καθαριότητα κοινόχρηστου χώρου»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/cleanness/aitima-kathariotita-koinoxristou-xwrou.html"
+u13_yes,"Το οικόπεδό μας είναι δεσμευμένο εδώ και 30 χρόνια για να γίνει δρόμος, αλλά ο δρόμος δεν έγινε ποτέ. Μπορούμε να ζητήσουμε να αρθεί η δέσμευση και να χτίσουμε;",service,yes,αιτημα_τροποποιησησ_αυτοδικαιησ_αρσησ_ρυμοτομικησ_απαλλοτριωσησ,,u13,σωστή: Αίτημα τροποποίησης λόγω αυτοδίκαιης άρσης ρυμοτομικής απαλλοτρίωσης/δέσμευσης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτημα τροποποίησης λόγω αυτοδίκαιης άρσης ρυμοτομικής απαλλοτρίωσης/δέσμευσης»
+
+https://eservices.heraklion.gr/e-services/town-planning/aitima-tropopoihsis-logo-aytodikaihs-arsis-rumotomikis-apallotriosis.html"
+u13_no,"Το οικόπεδό μας είναι δεσμευμένο εδώ και 30 χρόνια για να γίνει δρόμος, αλλά ο δρόμος δεν έγινε ποτέ. Μπορούμε να ζητήσουμε να αρθεί η δέσμευση και να χτίσουμε;",service,no,εκτος_σχεδιου,,u13,λάθος: Πολεοδομία,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Πολεοδομία
+Τηλέφωνο: 2813 409343, 409328
+Email: poleodomia@heraklion.gr
+Διεύθυνση: Πλατεία Δασκαλογιάννη"
+u14_yes,to oikopedo mas to deixnei to sxedio san plateia apo to 1985 kai o dhmos den to apallotriwse pote. ti kanoume gia na to eleftherwsoume?,service,yes,αιτημα_τροποποιησησ_αυτοδικαιησ_αρσησ_ρυμοτομικησ_απαλλοτριωσησ,greeklish,u14,σωστή: Αίτημα τροποποίησης λόγω αυτοδίκαιης άρσης ρυμοτομικής απαλλοτρίωσης/δέσμευσης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτημα τροποποίησης λόγω αυτοδίκαιης άρσης ρυμοτομικής απαλλοτρίωσης/δέσμευσης»
+
+https://eservices.heraklion.gr/e-services/town-planning/aitima-tropopoihsis-logo-aytodikaihs-arsis-rumotomikis-apallotriosis.html"
+u14_no,to oikopedo mas to deixnei to sxedio san plateia apo to 1985 kai o dhmos den to apallotriwse pote. ti kanoume gia na to eleftherwsoume?,service,no,παλαιοτητα_οικοπεδου,greeklish,u14,λάθος: Πολεοδομία,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Πολεοδομία
+Τηλέφωνο: 2813 409343, 409328
+Email: poleodomia@heraklion.gr
+Διεύθυνση: Πλατεία Δασκαλογιάννη"
+u15_yes,Ο αγροτικός δρόμος που πάει στα σπίτια μας στη Σκαλάνη είναι ακόμα χώμα και με κάθε βροχή κολλάνε τα αυτοκίνητα. Μπορεί να στρωθεί;,service,yes,αιτηση_ασφαλτοστρωσης_τσιμεντοστρωσης_διαστρωσης_3α,,u15,σωστή: Αίτηση για ασφαλτόστρωση - τσιμεντόστρωση - διάστρωση 3α,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση για ασφαλτόστρωση - τσιμεντόστρωση - διάστρωση 3α»
+
+https://eservices.heraklion.gr/e-services/technical-services/aitisi-gia-asfaltostrosi.html"
+u15_no,Ο αγροτικός δρόμος που πάει στα σπίτια μας στη Σκαλάνη είναι ακόμα χώμα και με κάθε βροχή κολλάνε τα αυτοκίνητα. Μπορεί να στρωθεί;,service,no,αιτημα_οδοκαθαρισμου,,u15,λάθος: Αίτημα για οδοκαθαρισμό,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτημα για οδοκαθαρισμό»
+
+https://eservices.heraklion.gr/e-services/cleanness/aitima-odokathrismos.html"
+u16_yes,Our lane is still a dirt track and turns to mud every winter. How do we ask the municipality to cover it with concrete or asphalt?,service,yes,ασφαλτοστρωση_οδου,en,u16,σωστή: Αίτηση για ασφαλτόστρωση - τσιμεντόστρωση - διάστρωση 3α,"The service you need is:
+«Αίτηση για ασφαλτόστρωση - τσιμεντόστρωση - διάστρωση 3α»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/aitisi-gia-asfaltostrosi.html"
+u16_no,Our lane is still a dirt track and turns to mud every winter. How do we ask the municipality to cover it with concrete or asphalt?,service,no,αιτημα_οδοκαθαρισμου,en,u16,λάθος: Αίτημα για οδοκαθαρισμό,"The service you need is:
+«Αίτημα για οδοκαθαρισμό»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/cleanness/aitima-odokathrismos.html"
+u17_yes,Μετακομίσαμε από την Αγία Τριάδα στη Μασταμπά. Πρέπει να ενημερώσουμε κάπου τον δήμο για το νέο μας σπίτι;,service,yes,αλλαγη_διευθυνσησ,,u17,σωστή: Αλλαγή διεύθυνσης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αλλαγή διεύθυνσης»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/allagi-dieuthinsis.html"
+u17_no,Μετακομίσαμε από την Αγία Τριάδα στη Μασταμπά. Πρέπει να ενημερώσουμε κάπου τον δήμο για το νέο μας σπίτι;,service,no,μεταδημοτευση_διετουσ,,u17,λάθος: Μεταδημότευση λόγω διετούς κατοικίας,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Μεταδημότευση λόγω διετούς κατοικίας»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/metadimoteusi-logo-dietous-katikias.html"
+u18_yes,allaksame spiti mesa sto Hrakleio kai sta xartia tou dhmou fainetai akoma h palia dieythynsh. pws to allazw?,service,yes,αλλαγη_διευθυνσησ,greeklish,u18,σωστή: Αλλαγή διεύθυνσης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αλλαγή διεύθυνσης»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/allagi-dieuthinsis.html"
+u18_no,allaksame spiti mesa sto Hrakleio kai sta xartia tou dhmou fainetai akoma h palia dieythynsh. pws to allazw?,service,no,διευθυνση_οικοπεδου,greeklish,u18,λάθος: Βεβαίωση ακριβούς διεύθυνσης ακινήτων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βεβαίωση ακριβούς διεύθυνσης ακινήτων»
+
+https://eservices.heraklion.gr/e-services/technical-services/bebeosi-akribous-dieuthinsis-akinitou.html"
+u19_yes,Το βράδυ στον πεζόδρομο της γειτονιάς κυκλοφορούν δεκάδες κατσαρίδες γύρω από τα παρτέρια. Μπορεί να γίνει κάτι από τον δήμο;,service,yes,απεντομωση_κοινοχρηστων,,u19,σωστή: Απεντόμωση σε κοινόχρηστους χώρους,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Απεντόμωση σε κοινόχρηστους χώρους»
+
+https://eservices.heraklion.gr/e-services/technical-services/apentomosi-koinoxristo-xoro.html"
+u19_no,Το βράδυ στον πεζόδρομο της γειτονιάς κυκλοφορούν δεκάδες κατσαρίδες γύρω από τα παρτέρια. Μπορεί να γίνει κάτι από τον δήμο;,service,no,μυοκτονια_κοινοχρηστων,,u19,λάθος: Μυοκτονία σε κοινόχρηστους χώρους,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Μυοκτονία σε κοινόχρηστους χώρους»
+
+https://eservices.heraklion.gr/e-services/technical-services/mioktonia-koinoxristo-xoro.html"
+u20_yes,There are swarms of insects around the bins and benches in our local square. Does the municipality spray public areas?,service,yes,απεντομωση_κοινοχρηστων,en,u20,σωστή: Απεντόμωση σε κοινόχρηστους χώρους,"The service you need is:
+«Απεντόμωση σε κοινόχρηστους χώρους»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/apentomosi-koinoxristo-xoro.html"
+u20_no,There are swarms of insects around the bins and benches in our local square. Does the municipality spray public areas?,service,no,παγκακια,en,u20,"λάθος: Αιτήματα για Συντήρηση και τοποθέτηση αστικού εξοπλισμού προαυλίων Χώρων σε Σχολεία (παγκάκια ,μπασκέτες ,παιχνίδια )","The service you need is:
+«Αιτήματα για Συντήρηση και τοποθέτηση αστικού εξοπλισμού προαυλίων Χώρων σε Σχολεία (παγκάκια ,μπασκέτες ,παιχνίδια )»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/aitimata-sintirisis-topothetisi-astikou-eksoplismou-proaulion-xoron-sxolia.html"
+u21_yes,"Πλήρωνα σε δόσεις το πρόστιμο για το αυθαίρετο του σπιτιού και τελείωσα. Χρειάζομαι ένα έγγραφο με όλες τις πληρωμές που έκανα, για τον λογιστή. Πού το ζητάω;",service,yes,βεβαιωση_πληρωμων_προσκυρωσης_εισφορας_προστιμου_αυθαιρετου,,u21,"σωστή: Βεβαίωση πληρωμών (προσκύρωσης, εισφοράς σχεδίου πόλης, προστίμου αυθαίρετης κατασκευής)","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βεβαίωση πληρωμών (προσκύρωσης, εισφοράς σχεδίου πόλης, προστίμου αυθαίρετης κατασκευής)»
+
+https://eservices.heraklion.gr/e-services/economic-services/bebeosi-plhromon.html"
+u21_no,"Πλήρωνα σε δόσεις το πρόστιμο για το αυθαίρετο του σπιτιού και τελείωσα. Χρειάζομαι ένα έγγραφο με όλες τις πληρωμές που έκανα, για τον λογιστή. Πού το ζητάω;",service,no,ταπ_τελη_φωτισμου_καθαριοτητας,,u21,λάθος: ΤΑΠ - Τέλη Φωτισμού και Καθαριότητας,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«ΤΑΠ - Τέλη Φωτισμού και Καθαριότητας»
+
+https://eservices.heraklion.gr/e-services/town-planning/e-tap.html"
+u22_yes,"plhrwna me doseis thn eisfora gia to sxedio polhs kai thelw ena xarti pou na grafei ti exw plhrwsei mexri twra, gia thn eforia.",service,yes,βεβαιωση_πληρωμων_προσκυρωσης_εισφορας_προστιμου_αυθαιρετου,greeklish,u22,"σωστή: Βεβαίωση πληρωμών (προσκύρωσης, εισφοράς σχεδίου πόλης, προστίμου αυθαίρετης κατασκευής)","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βεβαίωση πληρωμών (προσκύρωσης, εισφοράς σχεδίου πόλης, προστίμου αυθαίρετης κατασκευής)»
+
+https://eservices.heraklion.gr/e-services/economic-services/bebeosi-plhromon.html"
+u22_no,"plhrwna me doseis thn eisfora gia to sxedio polhs kai thelw ena xarti pou na grafei ti exw plhrwsei mexri twra, gia thn eforia.",service,no,βεβαιωση_μη_οφειλων_προσκυρωσης_αυθαιρετου_εισφορας,greeklish,u22,"λάθος: Βεβαίωση περί μη οφειλών (προσκύρωσης, αυθαίρετης κατασκευής, εισφοράς σχεδίου πόλης)","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βεβαίωση περί μη οφειλών (προσκύρωσης, αυθαίρετης κατασκευής, εισφοράς σχεδίου πόλης)»
+
+https://eservices.heraklion.gr/e-services/economic-services/peri-mi-ofeilwn.html"
+u23_yes,Από χθες είναι σβηστές όλες οι κολόνες στον δρόμο μας και το βράδυ δεν βλέπουμε πού πατάμε.,service,yes,βλαβες_δικτυου_δημοτικου_φωτισμου,,u23,σωστή: Βλάβες του δικτύου δημοτικού φωτισμού,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βλάβες του δικτύου δημοτικού φωτισμού»
+
+https://eservices.heraklion.gr/e-services/technical-services/blabes-diktiou-dimotikou-fotismou.html"
+u23_no,Από χθες είναι σβηστές όλες οι κολόνες στον δρόμο μας και το βράδυ δεν βλέπουμε πού πατάμε.,service,no,βλαβη_φωτεινων_σηματοδοτων,,u23,λάθος: Βλάβες σε Φωτεινούς Σηματοδότες,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βλάβες σε Φωτεινούς Σηματοδότες»
+
+https://eservices.heraklion.gr/e-services/technical-services/blabes-se-fotinous-simatodotes.html"
+u24_yes,Half the streetlights on our road keep flickering on and off all night. Who should I report this to?,service,yes,βλαβες_δικτυου_δημοτικου_φωτισμου,en,u24,σωστή: Βλάβες του δικτύου δημοτικού φωτισμού,"The service you need is:
+«Βλάβες του δικτύου δημοτικού φωτισμού»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/blabes-diktiou-dimotikou-fotismou.html"
+u24_no,Half the streetlights on our road keep flickering on and off all night. Who should I report this to?,service,no,τοποθετηση_δημοτικου_φωτισμου,en,u24,λάθος: Τοποθέτηση Φωτιστικών Σωμάτων,"The service you need is:
+«Τοποθέτηση Φωτιστικών Σωμάτων»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/topothetisi-fotistikon-somaton.html"
+u25_yes,Θέλω να ρωτήσω τη Δημοτική Αστυνομία για κάτι σχετικό με τη στάθμευση που δεν είναι ούτε πρόστιμο ούτε καταγγελία. Πού γράφω;,service,yes,γενικη_αιτηση_κοκ,,u25,σωστή: Γενική αίτηση για θέματα Κ.Ο.Κ,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Γενική αίτηση για θέματα Κ.Ο.Κ»
+
+https://eservices.heraklion.gr/e-services/municipal-police/geniki-aitisi-gia-kok.html"
+u25_no,Θέλω να ρωτήσω τη Δημοτική Αστυνομία για κάτι σχετικό με τη στάθμευση που δεν είναι ούτε πρόστιμο ούτε καταγγελία. Πού γράφω;,service,no,ενσταση_παρανομης_σταθμευσης,,u25,λάθος: Κατάθεση Ένστασης - Αντίρρησης για παράνομη στάθμευση,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Κατάθεση Ένστασης - Αντίρρησης για παράνομη στάθμευση»
+
+https://eservices.heraklion.gr/e-services/municipal-police/katathesi-enstasis-antirisis-gia-paranomi-stathmeusi.html"
+u26_yes,"exw ena thema me ton KOK pou den einai prostimo oute katagelia, se poion kanw aithsh sth dhmotikh astynomia?",service,yes,γενικη_αιτηση_κοκ,greeklish,u26,σωστή: Γενική αίτηση για θέματα Κ.Ο.Κ,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Γενική αίτηση για θέματα Κ.Ο.Κ»
+
+https://eservices.heraklion.gr/e-services/municipal-police/geniki-aitisi-gia-kok.html"
+u26_no,"exw ena thema me ton KOK pou den einai prostimo oute katagelia, se poion kanw aithsh sth dhmotikh astynomia?",service,no,καταγγελια_παραβιασης_κοκ,greeklish,u26,λάθος: Καταγγελίες (Παραβάσεις Κ.Ο.Κ.),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελίες (Παραβάσεις Κ.Ο.Κ.)»
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-paravasis-kok.html"
+u27_yes,Βαφτίσαμε την κόρη μας την Κυριακή στον Άγιο Μηνά. Πρέπει να πάμε κάπου για να γραφτεί επίσημα το όνομά της;,service,yes,δηλωση_βαπτισης,,u27,σωστή: Δήλωση Βάπτισης (άρθρο 26 & 27 ν.344/1976),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Δήλωση Βάπτισης (άρθρο 26 & 27 ν.344/1976)»
+
+https://eservices.heraklion.gr/e-services/register/dilosibaptisi.html"
+u27_no,Βαφτίσαμε την κόρη μας την Κυριακή στον Άγιο Μηνά. Πρέπει να πάμε κάπου για να γραφτεί επίσημα το όνομά της;,service,no,δηλωση_ονοματοδοσιας,,u27,λάθος: Δήλωση Ονοματοδοσίας (άρθρο 25 ν. 344/1976),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Δήλωση Ονοματοδοσίας (άρθρο 25 ν. 344/1976)»
+
+https://eservices.heraklion.gr/e-services/register/dilosionomatodosia.html"
+u28_yes,"We christened our son last weekend. Does the baptism need to be registered with the town hall, and who does it, the priest or us?",service,yes,δηλωση_βαπτισης,en,u28,σωστή: Δήλωση Βάπτισης (άρθρο 26 & 27 ν.344/1976),"The service you need is:
+«Δήλωση Βάπτισης (άρθρο 26 & 27 ν.344/1976)»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/register/dilosibaptisi.html"
+u28_no,"We christened our son last weekend. Does the baptism need to be registered with the town hall, and who does it, the priest or us?",service,no,δηλωση_γαμου,en,u28,λάθος: Δήλωση Γάμου (άρθρα 29 & 30 του ν. 344/1976),"The service you need is:
+«Δήλωση Γάμου (άρθρα 29 & 30 του ν. 344/1976)»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/register/dilosigamou.html"
+u29_yes,Ο πατέρας μου πέθανε χθες στο νοσοκομείο. Τι πρέπει να κάνουμε στον δήμο για να καταγραφεί;,service,yes,δηλωση_θανατου,,u29,σωστή: Δήλωση Θανάτου (αρθρα 32 & 33 ν.344/1976),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Δήλωση Θανάτου (αρθρα 32 & 33 ν.344/1976)»
+
+https://eservices.heraklion.gr/e-services/register/dilosiuanatou.html"
+u29_no,Ο πατέρας μου πέθανε χθες στο νοσοκομείο. Τι πρέπει να κάνουμε στον δήμο για να καταγραφεί;,service,no,χορηγηση_αντιγραφου_ληξιαρχικης_πραξης_θανατου,,u29,λάθος: Χορήγηση αντιγράφου Ληξιαρχικής Πράξης Θανάτου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση αντιγράφου Ληξιαρχικής Πράξης Θανάτου»
+
+https://eservices.heraklion.gr/e-services/register/liksiarxiki-praksi-thanatou.html"
+u30_yes,pethane h giagia mou sto spiti sto xwrio. pou prepei na to dhlwsoume kai mesa se poses meres?,service,yes,δηλωση_θανατου,greeklish,u30,σωστή: Δήλωση Θανάτου (αρθρα 32 & 33 ν.344/1976),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Δήλωση Θανάτου (αρθρα 32 & 33 ν.344/1976)»
+
+https://eservices.heraklion.gr/e-services/register/dilosiuanatou.html"
+u30_no,pethane h giagia mou sto spiti sto xwrio. pou prepei na to dhlwsoume kai mesa se poses meres?,service,no,χορηγηση_αντιγραφου_ληξιαρχικης_πραξης_θανατου,greeklish,u30,λάθος: Χορήγηση αντιγράφου Ληξιαρχικής Πράξης Θανάτου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση αντιγράφου Ληξιαρχικής Πράξης Θανάτου»
+
+https://eservices.heraklion.gr/e-services/register/liksiarxiki-praksi-thanatou.html"
+u31_yes,Έχω ρύθμιση για παλιά πρόστιμα που μου βεβαίωσε ο δήμος και πληρώνω κανονικά τις δόσεις. Για την επιδότηση μού ζητάνε χαρτί ότι είμαι εντάξει με τον δήμο. Πώς το βγάζω;,service,yes,δημοτικη_ενημεροτητα_βεβαιωμενων_χρεων,,u31,σωστή: Έκδοση Δημοτικής Ενημερότητας Βεβαιωμένων Χρεών,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Έκδοση Δημοτικής Ενημερότητας Βεβαιωμένων Χρεών»
+
+https://eservices.heraklion.gr/e-services/economic-services/ekdosi-dimotikis-enimerotitas-bebeomenon-xreon.html"
+u31_no,Έχω ρύθμιση για παλιά πρόστιμα που μου βεβαίωσε ο δήμος και πληρώνω κανονικά τις δόσεις. Για την επιδότηση μού ζητάνε χαρτί ότι είμαι εντάξει με τον δήμο. Πώς το βγάζω;,service,no,διακανονισμος_οφειλης_φυσικου_προσωπου,,u31,λάθος: Διακανονισμός οφειλής (Για φυσικό πρόσωπο),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Διακανονισμός οφειλής (Για φυσικό πρόσωπο)»
+
+https://eservices.heraklion.gr/e-services/economic-services/diakanonismos-ofilis.html"
+u32_yes,I have old municipal debts in an instalment plan. A public agency now wants proof that I'm up to date with the municipality. How do I get that document?,service,yes,δημοτικη_ενημεροτητα_βεβαιωμενων_χρεων,en,u32,σωστή: Έκδοση Δημοτικής Ενημερότητας Βεβαιωμένων Χρεών,"The service you need is:
+«Έκδοση Δημοτικής Ενημερότητας Βεβαιωμένων Χρεών»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/economic-services/ekdosi-dimotikis-enimerotitas-bebeomenon-xreon.html"
+u32_no,I have old municipal debts in an instalment plan. A public agency now wants proof that I'm up to date with the municipality. How do I get that document?,service,no,ταπ_τελη_φωτισμου_καθαριοτητας,en,u32,λάθος: ΤΑΠ - Τέλη Φωτισμού και Καθαριότητας,"The service you need is:
+«ΤΑΠ - Τέλη Φωτισμού και Καθαριότητας»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/town-planning/e-tap.html"
+u33_yes,"Στο συμβόλαιο του σπιτιού γράφει άλλη οδό από αυτή στον λογαριασμό του ρεύματος, γιατί ο δρόμος μετονομάστηκε. Πού παίρνω έγγραφο που να λέει ποια είναι η σωστή διεύθυνση;",service,yes,διευθυνση_οικοπεδου,,u33,σωστή: Βεβαίωση ακριβούς διεύθυνσης ακινήτων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βεβαίωση ακριβούς διεύθυνσης ακινήτων»
+
+https://eservices.heraklion.gr/e-services/technical-services/bebeosi-akribous-dieuthinsis-akinitou.html"
+u33_no,"Στο συμβόλαιο του σπιτιού γράφει άλλη οδό από αυτή στον λογαριασμό του ρεύματος, γιατί ο δρόμος μετονομάστηκε. Πού παίρνω έγγραφο που να λέει ποια είναι η σωστή διεύθυνση;",service,no,χορηγηση_βεβαιωσης_σημανσης_οδων,,u33,λάθος: Χορήγηση βεβαίωσης σήμανσης οδών,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση βεβαίωσης σήμανσης οδών»
+
+https://eservices.heraklion.gr/e-services/technical-services/xorigisi-bebeosis-simansis-odon.html"
+u34_yes,h trapeza leei oti to oikopedo mou den exei arithmo kai odo sta xartia. poios mou dinei epishmo xarti me to pou akrivws vrisketai?,service,yes,διευθυνση_οικοπεδου,greeklish,u34,σωστή: Βεβαίωση ακριβούς διεύθυνσης ακινήτων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βεβαίωση ακριβούς διεύθυνσης ακινήτων»
+
+https://eservices.heraklion.gr/e-services/technical-services/bebeosi-akribous-dieuthinsis-akinitou.html"
+u34_no,h trapeza leei oti to oikopedo mou den exei arithmo kai odo sta xartia. poios mou dinei epishmo xarti me to pou akrivws vrisketai?,service,no,παλαιοτητα_οδου,greeklish,u34,λάθος: Πολεοδομία,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Πολεοδομία
+Τηλέφωνο: 2813 409343, 409328
+Email: poleodomia@heraklion.gr
+Διεύθυνση: Πλατεία Δασκαλογιάννη"
+u35_yes,Βάλαμε καινούργιο ασανσέρ στην πολυκατοικία και ο τεχνικός λέει ότι πρέπει να το δηλώσουμε στον δήμο. Τι χαρτιά καταθέτουμε;,service,yes,δικαιολογητικα_ανελκυστηρων,,u35,σωστή: Δικαιολογητικά ανελκυστήρων για καταχώρηση,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Δικαιολογητικά ανελκυστήρων για καταχώρηση»
+
+https://eservices.heraklion.gr/e-services/technical-services/TEXNIKHANELKISTIRAS.html"
+u35_no,Βάλαμε καινούργιο ασανσέρ στην πολυκατοικία και ο τεχνικός λέει ότι πρέπει να το δηλώσουμε στον δήμο. Τι χαρτιά καταθέτουμε;,service,no,αδεια_μικρης_κλιμακας,,u35,λάθος: Πολεοδομία,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Πολεοδομία
+Τηλέφωνο: 2813 409343, 409328
+Email: poleodomia@heraklion.gr
+Διεύθυνση: Πλατεία Δασκαλογιάννη"
+u36_yes,We had a new lift installed in our apartment block. Which documents do we have to submit to the municipality to have it registered?,service,yes,δικαιολογητικα_ανελκυστηρων,en,u36,σωστή: Δικαιολογητικά ανελκυστήρων για καταχώρηση,"The service you need is:
+«Δικαιολογητικά ανελκυστήρων για καταχώρηση»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/TEXNIKHANELKISTIRAS.html"
+u36_no,We had a new lift installed in our apartment block. Which documents do we have to submit to the municipality to have it registered?,service,no,αδεια_μικρης_κλιμακας,en,u36,λάθος: Πολεοδομία,"This request cannot be submitted online.
+
+Department: Πολεοδομία
+Phone: 2813 409343, 409328
+Email: poleodomia@heraklion.gr
+Address: Πλατεία Δασκαλογιάννη"
+u37_yes,Μετά τον σεισμό άνοιξε μεγάλη ρωγμή στην κολόνα του διπλανού διώροφου και οι ένοικοι λένε ότι δεν είναι τίποτα. Μπορεί να έρθει κάποιος από τον δήμο να δει αν είναι επικίνδυνο;,service,yes,ελεγχοσ_επικινδυνοτητασ_κατασκευων,,u37,σωστή: Έλεγχος επικινδυνότητας κατασκευών,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Έλεγχος επικινδυνότητας κατασκευών»
+
+https://eservices.heraklion.gr/e-services/town-planning/elegxos-epikindinotitas-kataskeuwn.html"
+u37_no,Μετά τον σεισμό άνοιξε μεγάλη ρωγμή στην κολόνα του διπλανού διώροφου και οι ένοικοι λένε ότι δεν είναι τίποτα. Μπορεί να έρθει κάποιος από τον δήμο να δει αν είναι επικίνδυνο;,service,no,βλαβες_δικτυου_δημοτικου_φωτισμου,,u37,λάθος: Βλάβες του δικτύου δημοτικού φωτισμού,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βλάβες του δικτύου δημοτικού φωτισμού»
+
+https://eservices.heraklion.gr/e-services/technical-services/blabes-diktiou-dimotikou-fotismou.html"
+u38_yes,o toixos ths avlhs tou geitona exei gyrei pros to pezodromio kai fovamai oti tha pesei se kanena paidi. poios erxetai na elegksei poso epikindynos einai?,service,yes,ελεγχοσ_επικινδυνοτητασ_κατασκευων,greeklish,u38,σωστή: Έλεγχος επικινδυνότητας κατασκευών,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Έλεγχος επικινδυνότητας κατασκευών»
+
+https://eservices.heraklion.gr/e-services/town-planning/elegxos-epikindinotitas-kataskeuwn.html"
+u38_no,o toixos ths avlhs tou geitona exei gyrei pros to pezodromio kai fovamai oti tha pesei se kanena paidi. poios erxetai na elegksei poso epikindynos einai?,service,no,αδεια_επισκευης_παρεμβασης_κοινοχρηστου_χωρου,greeklish,u38,λάθος: Χορήγηση άδειας επισκευής/παρέμβασης εντός κοινόχρηστου χώρου (πεζοδρόμιο κλπ),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας επισκευής/παρέμβασης εντός κοινόχρηστου χώρου (πεζοδρόμιο κλπ)»
+
+https://eservices.heraklion.gr/e-services/technical-services/adia-episkeuhs-parembasis-koinox-xorou.html"
+u39_yes,"Στο παρκάκι πίσω από το σχολείο έχουν μαζευτεί σκουπίδια, μπουκάλια και χαρτιά εδώ και εβδομάδες. Ποιος έρχεται να το καθαρίσει;",service,yes,καθαριοτητα_κοινοχρηστου_χωρου,,u39,σωστή: Αίτημα για καθαριότητα κοινόχρηστου χώρου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτημα για καθαριότητα κοινόχρηστου χώρου»
+
+https://eservices.heraklion.gr/e-services/cleanness/aitima-kathariotita-koinoxristou-xwrou.html"
+u39_no,"Στο παρκάκι πίσω από το σχολείο έχουν μαζευτεί σκουπίδια, μπουκάλια και χαρτιά εδώ και εβδομάδες. Ποιος έρχεται να το καθαρίσει;",service,no,παγκακια,,u39,"λάθος: Αιτήματα για Συντήρηση και τοποθέτηση αστικού εξοπλισμού προαυλίων Χώρων σε Σχολεία (παγκάκια ,μπασκέτες ,παιχνίδια )","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αιτήματα για Συντήρηση και τοποθέτηση αστικού εξοπλισμού προαυλίων Χώρων σε Σχολεία (παγκάκια ,μπασκέτες ,παιχνίδια )»
+
+https://eservices.heraklion.gr/e-services/technical-services/aitimata-sintirisis-topothetisi-astikou-eksoplismou-proaulion-xoron-sxolia.html"
+u40_yes,The little square next to the church is covered in litter and broken glass. Can the municipality send someone to clean it up?,service,yes,καθαριοτητα_κοινοχρηστου_χωρου,en,u40,σωστή: Αίτημα για καθαριότητα κοινόχρηστου χώρου,"Contact details for «Αίτημα για καθαριότητα κοινόχρηστου χώρου»:
+Καθαριότητα
+Τηλ: 2813 409660
+Διεύθυνση: Βιομηχανική Περιοχή
+Email: kathariotita@heraklion.gr
+
+Source: https://eservices.heraklion.gr/e-services/cleanness/aitima-kathariotita-koinoxristou-xwrou.html"
+u40_no,The little square next to the church is covered in litter and broken glass. Can the municipality send someone to clean it up?,service,no,αιτημα_οδοκαθαρισμου,en,u40,λάθος: Αίτημα για οδοκαθαρισμό,"Contact details for «Αίτημα για οδοκαθαρισμό»:
+Καθαριότητα
+Τηλ: 2813 409660
+Διεύθυνση: Βιομηχανική Περιοχή
+Email: kathariotita@heraklion.gr
+
+Source: https://eservices.heraklion.gr/e-services/cleanness/aitima-odokathrismos.html"
+u41_yes,"Δίπλα μας υπάρχει ένα παλιό σπίτι χωρίς πόρτες και παράθυρα, όπου μπαίνει όποιος θέλει και έχει γεμίσει ποντίκια. Πού κάνω καταγγελία;",service,yes,καταγγελια_εγκαταλελειμμενων_κτιριων,,u41,σωστή: Καταγγελίες (Εγκαταλελειμμένα κτίρια),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελίες (Εγκαταλελειμμένα κτίρια)»
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-ktiria.html"
+u41_no,"Δίπλα μας υπάρχει ένα παλιό σπίτι χωρίς πόρτες και παράθυρα, όπου μπαίνει όποιος θέλει και έχει γεμίσει ποντίκια. Πού κάνω καταγγελία;",service,no,ελεγχοσ_επικινδυνοτητασ_κατασκευων,,u41,λάθος: Έλεγχος επικινδυνότητας κατασκευών,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Έλεγχος επικινδυνότητας κατασκευών»
+
+https://eservices.heraklion.gr/e-services/town-planning/elegxos-epikindinotitas-kataskeuwn.html"
+u42_yes,"to diplano spiti einai ereipio xronia, xwris stegh, kai mazevei skoupidia kai fidia. poios mporei na ypoxrewsei ton idiokthth na to kleisei?",service,yes,καταγγελια_εγκαταλελειμμενων_κτιριων,greeklish,u42,σωστή: Καταγγελίες (Εγκαταλελειμμένα κτίρια),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελίες (Εγκαταλελειμμένα κτίρια)»
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-ktiria.html"
+u42_no,"to diplano spiti einai ereipio xronia, xwris stegh, kai mazevei skoupidia kai fidia. poios mporei na ypoxrewsei ton idiokthth na to kleisei?",service,no,καθαρισμος_οικοπεδου_πυροπροστασια,greeklish,u42,λάθος: Καθαρισμός δημοτικών οικοπέδων - Αποψίλωση,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καθαρισμός δημοτικών οικοπέδων - Αποψίλωση»
+
+https://eservices.heraklion.gr/e-services/cleanness/katharismos-dhmotikon-oikopedon-apopsilosi.html"
+u43_yes,Κάποιος έχει αφήσει εδώ και μέρες ένα σωρό από μπάζα και σίδερα στη μέση του δρόμου και τα αυτοκίνητα κάνουν ελιγμούς. Σε ποιον το καταγγέλλω;,service,yes,καταγγελια_εμποδιων_οδοστρωματος,,u43,σωστή: Καταγγελίες (Εμπόδια στο οδόστρωμα),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελίες (Εμπόδια στο οδόστρωμα)»
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-empodia-odostroma.html"
+u43_no,Κάποιος έχει αφήσει εδώ και μέρες ένα σωρό από μπάζα και σίδερα στη μέση του δρόμου και τα αυτοκίνητα κάνουν ελιγμούς. Σε ποιον το καταγγέλλω;,service,no,αδεια_καδου_οικοδομικων_υπολειμματων,,u43,"λάθος: Χορήγηση άδειας χρήσης κοινόχρηστου χώρου για τοποθέτηση κάδου απορριμμάτων σε πεζοδρόμια, πεζόδρομους και πλατείες","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας χρήσης κοινόχρηστου χώρου για τοποθέτηση κάδου απορριμμάτων σε πεζοδρόμια, πεζόδρομους και πλατείες»
+
+https://eservices.heraklion.gr/e-services/technical-services/adia-xrisis-koin-xorou-topothetisi-kadou.html"
+u44_yes,A neighbour has put concrete blocks on the street to save a parking spot and cars can barely get through. Who do I complain to?,service,yes,καταγγελια_εμποδιων_οδοστρωματος,en,u44,σωστή: Καταγγελίες (Εμπόδια στο οδόστρωμα),"The service you need is:
+«Καταγγελίες (Εμπόδια στο οδόστρωμα)»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-empodia-odostroma.html"
+u44_no,A neighbour has put concrete blocks on the street to save a parking spot and cars can barely get through. Who do I complain to?,service,no,αιτηση_προσωρινης_χρησης_οδοστρωματος_πεζοδρομιου,en,u44,"λάθος: Χορήγηση άδειας χρήσης κοινόχρηστου χώρου για τοποθέτηση ικριωμάτων σε πεζοδρόμια, πεζόδρομους και πλατείες","The service you need is:
+«Χορήγηση άδειας χρήσης κοινόχρηστου χώρου για τοποθέτηση ικριωμάτων σε πεζοδρόμια, πεζόδρομους και πλατείες»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/adia-koinox-xorou-ikriomata.html"
+u45_yes,Στη λαϊκή της Παρασκευής ένας πωλητής ζυγίζει με πειραγμένη ζυγαριά και δίνει λιγότερα κιλά. Πού το καταγγέλλω;,service,yes,καταγγελια_λαικων_αγορων_εμποριου,,u45,σωστή: Καταγγελία (Λαϊκές αγορές-Πλανόδιο-Υπαίθριο εμπόριο,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελία (Λαϊκές αγορές-Πλανόδιο-Υπαίθριο εμπόριο»
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-laikes.html"
+u45_no,Στη λαϊκή της Παρασκευής ένας πωλητής ζυγίζει με πειραγμένη ζυγαριά και δίνει λιγότερα κιλά. Πού το καταγγέλλω;,service,no,καταγγελια_αλλα_θεματα,,u45,λάθος: Καταγγελία για άλλα θέματα,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελία για άλλα θέματα»
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-gia-alla-themata.html"
+u46_yes,kathe mera ena fortigaki poulaei frouta sth gwnia xwris adeia kai afhnei ta kasonia sto pezodromio. se poion to lew?,service,yes,καταγγελια_λαικων_αγορων_εμποριου,greeklish,u46,σωστή: Καταγγελία (Λαϊκές αγορές-Πλανόδιο-Υπαίθριο εμπόριο,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελία (Λαϊκές αγορές-Πλανόδιο-Υπαίθριο εμπόριο»
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-laikes.html"
+u46_no,kathe mera ena fortigaki poulaei frouta sth gwnia xwris adeia kai afhnei ta kasonia sto pezodromio. se poion to lew?,service,no,καταγγελια_αλλα_θεματα,greeklish,u46,λάθος: Καταγγελία για άλλα θέματα,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελία για άλλα θέματα»
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-gia-alla-themata.html"
+u47_yes,Κάθε πρωί παρκάρουν αυτοκίνητα πάνω στη ράμπα για τα αναπηρικά αμαξίδια στη γωνία μας και η μητέρα μου δεν μπορεί να περάσει.,service,yes,καταγγελια_παραβιασης_κοκ,,u47,σωστή: Καταγγελίες (Παραβάσεις Κ.Ο.Κ.),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελίες (Παραβάσεις Κ.Ο.Κ.)»
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-paravasis-kok.html"
+u47_no,Κάθε πρωί παρκάρουν αυτοκίνητα πάνω στη ράμπα για τα αναπηρικά αμαξίδια στη γωνία μας και η μητέρα μου δεν μπορεί να περάσει.,service,no,αδεια_βυθισησ_υποβιβασμου_πεζοδρομιου,,u47,λάθος: Χορήγηση άδειας βύθισης ή υποβιβασμού πεζοδρομίου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας βύθισης ή υποβιβασμού πεζοδρομίου»
+
+https://eservices.heraklion.gr/e-services/technical-services/xorogisi-adias-bithisis.html"
+u48_yes,Delivery vans park on the pedestrian crossing outside the school every morning. How can I report this?,service,yes,καταγγελια_παραβιασης_κοκ,en,u48,σωστή: Καταγγελίες (Παραβάσεις Κ.Ο.Κ.),"The service you need is:
+«Καταγγελίες (Παραβάσεις Κ.Ο.Κ.)»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-paravasis-kok.html"
+u48_no,Delivery vans park on the pedestrian crossing outside the school every morning. How can I report this?,service,no,διαχειριση_καλλιτεχνικησ_δραστηριοτητασ,en,u48,λάθος: Διαχείριση Καλλιτεχνικής Δραστηριοτητας εντός της Παλιάς Πόλης,"The service you need is:
+«Διαχείριση Καλλιτεχνικής Δραστηριοτητας εντός της Παλιάς Πόλης»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/street-musicians.html"
+u49_yes,Στα πεύκα της πλατείας έχουν κρεμαστεί άσπρες φωλιές σαν βαμβάκι και τα σκυλιά μας ξύνονται όταν περνάμε από κάτω.,service,yes,καταπολεμηση_πιτυοκαμπησ,,u49,σωστή: Αίτημα καταπολέμησης πιτυοκάμπης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτημα καταπολέμησης πιτυοκάμπης»
+
+https://eservices.heraklion.gr/e-services/technical-services/aitima-katapolemisis-pitiokampis.html"
+u49_no,Στα πεύκα της πλατείας έχουν κρεμαστεί άσπρες φωλιές σαν βαμβάκι και τα σκυλιά μας ξύνονται όταν περνάμε από κάτω.,service,no,μυοκτονια_κοινοχρηστων,,u49,λάθος: Μυοκτονία σε κοινόχρηστους χώρους,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Μυοκτονία σε κοινόχρηστους χώρους»
+
+https://eservices.heraklion.gr/e-services/technical-services/mioktonia-koinoxristo-xoro.html"
+u50_yes,sta peuka tou parkou vgainoun kampies se seira kai to paidi mou ekane kokkinila. mporei na ginei kati?,service,yes,καταπολεμηση_πιτυοκαμπησ,greeklish,u50,σωστή: Αίτημα καταπολέμησης πιτυοκάμπης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτημα καταπολέμησης πιτυοκάμπης»
+
+https://eservices.heraklion.gr/e-services/technical-services/aitima-katapolemisis-pitiokampis.html"
+u50_no,sta peuka tou parkou vgainoun kampies se seira kai to paidi mou ekane kokkinila. mporei na ginei kati?,service,no,φυτουγεια,greeklish,u50,λάθος: Προβλήματα φυτοϋγείας,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Προβλήματα φυτοϋγείας»
+
+https://eservices.heraklion.gr/e-services/technical-services/problimata-fitoigias.html"
+u51_yes,Τα κλαδιά από τις μουριές του πεζοδρομίου έχουν φτάσει στα μπαλκόνια μας και κρύβουν τις λάμπες του δρόμου. Πότε θα έρθει συνεργείο;,service,yes,κλαδεμα_κοινοχρηστων,,u51,σωστή: Κλάδεμα δένδρων σε κοινόχρηστους χώρους,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Κλάδεμα δένδρων σε κοινόχρηστους χώρους»
+
+https://eservices.heraklion.gr/e-services/technical-services/kladema-dentron-koinoxristous-xorous.html"
+u51_no,Τα κλαδιά από τις μουριές του πεζοδρομίου έχουν φτάσει στα μπαλκόνια μας και κρύβουν τις λάμπες του δρόμου. Πότε θα έρθει συνεργείο;,service,no,σπασμενα_κλαδια_δεντρου,,u51,λάθος: Σπασμένα κλαδιά δέντρου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Σπασμένα κλαδιά δέντρου»
+
+https://eservices.heraklion.gr/e-services/technical-services/spasmena-kladia-dentrou.html"
+u52_yes,The trees on our street have grown so much that the branches touch the balconies. Does the municipality trim them?,service,yes,κλαδεμα_κοινοχρηστων,en,u52,σωστή: Κλάδεμα δένδρων σε κοινόχρηστους χώρους,"The service you need is:
+«Κλάδεμα δένδρων σε κοινόχρηστους χώρους»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/kladema-dentron-koinoxristous-xorous.html"
+u52_no,The trees on our street have grown so much that the branches touch the balconies. Does the municipality trim them?,service,no,πρασινο_δενδρα,en,u52,λάθος: Απομάκρυνση - κοπή δένδρων σε κοινόχρηστους χώρους,"The service you need is:
+«Απομάκρυνση - κοπή δένδρων σε κοινόχρηστους χώρους»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/apomakrinsi-kopi-dentron-se-koinoxristous-xorous.html"
+u53_yes,Χωρίσαμε πριν από χρόνια και στο δημοτολόγιο είμαι ακόμα γραμμένη στην ίδια οικογένεια με τον πρώην άντρα μου. Πώς γράφομαι χωριστά;,service,yes,μεριδα_δημοτη_διαζυγιου,,u53,σωστή: Άνοιγμα μερίδας δημότη – λόγω διαζυγίου (με διαζύγιο που έχει καταχωρηθεί στην ληξιαρχική πράξη γάμου μέχρι το έτος 2017),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Άνοιγμα μερίδας δημότη – λόγω διαζυγίου (με διαζύγιο που έχει καταχωρηθεί στην ληξιαρχική πράξη γάμου μέχρι το έτος 2017)»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/anigma-meridas-dimoti-logo-diazigiou.html"
+u53_no,Χωρίσαμε πριν από χρόνια και στο δημοτολόγιο είμαι ακόμα γραμμένη στην ίδια οικογένεια με τον πρώην άντρα μου. Πώς γράφομαι χωριστά;,service,no,δηλωση_διαζυγιου,,u53,λάθος: Δήλωση Διαζυγίου (άρθρα 1438 Α.Κ. και 1441 Α.Κ. όπως αντικαταστάθηκε με το άρθρο 4 του ν.4800/21.5.2021 και 14 του ν.344/1976),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Δήλωση Διαζυγίου (άρθρα 1438 Α.Κ. και 1441 Α.Κ. όπως αντικαταστάθηκε με το άρθρο 4 του ν.4800/21.5.2021 και 14 του ν.344/1976)»
+
+https://eservices.heraklion.gr/e-services/register/dilosidiazigiou.html"
+u54_yes,"vgazw pistopoihtiko oikogeneiakhs katastashs kai akoma vgainei mazi me ton prwhn syzygo mou, enw exoume xwrisei apo to 2012. ti prepei na kanw?",service,yes,μεριδα_δημοτη_διαζυγιου,greeklish,u54,σωστή: Άνοιγμα μερίδας δημότη – λόγω διαζυγίου (με διαζύγιο που έχει καταχωρηθεί στην ληξιαρχική πράξη γάμου μέχρι το έτος 2017),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Άνοιγμα μερίδας δημότη – λόγω διαζυγίου (με διαζύγιο που έχει καταχωρηθεί στην ληξιαρχική πράξη γάμου μέχρι το έτος 2017)»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/anigma-meridas-dimoti-logo-diazigiou.html"
+u54_no,"vgazw pistopoihtiko oikogeneiakhs katastashs kai akoma vgainei mazi me ton prwhn syzygo mou, enw exoume xwrisei apo to 2012. ti prepei na kanw?",service,no,πιστοποιητικο_οικογενειακης_καταστασης,greeklish,u54,λάθος: Χορήγηση Πιστοποιητικού Οικογενειακής Κατάστασης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση Πιστοποιητικού Οικογενειακής Κατάστασης»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/xorigisi-pistopoiitikou-oikog-katastasis.html"
+u55_yes,"Είμαι 30 χρονών, ανύπαντρη, και είμαι ακόμα γραμμένη στο χωριό των γονιών μου στο Λασίθι. Θέλω να μεταφέρω τα δημοτικά μου στοιχεία στο Ηράκλειο.",service,yes,μεταδημοτευση_αγαμου,,u55,σωστή: Μεταδημότευση αγάμου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Μεταδημότευση αγάμου»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/metadimotefsi-unmarried.html"
+u55_no,"Είμαι 30 χρονών, ανύπαντρη, και είμαι ακόμα γραμμένη στο χωριό των γονιών μου στο Λασίθι. Θέλω να μεταφέρω τα δημοτικά μου στοιχεία στο Ηράκλειο.",service,no,δημοτολογιο,,u55,λάθος: Δημοτολόγιο,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Δημοτολόγιο
+Τηλέφωνο: 2813 409327, 409350
+Email: dhmotologio@heraklion.gr
+Διεύθυνση: Πλατεία Δασκαλογιάννη"
+u56_yes,I'm single and still registered in my parents' village. How do I move my municipal registration to Heraklion?,service,yes,μεταδημοτευση_αγαμου,en,u56,σωστή: Μεταδημότευση αγάμου,"The service you need is:
+«Μεταδημότευση αγάμου»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/municipal-roll/metadimotefsi-unmarried.html"
+u56_no,I'm single and still registered in my parents' village. How do I move my municipal registration to Heraklion?,service,no,μεταδημοτευση_δημοτικοτητασ,en,u56,λάθος: Μεταδημότευση λόγω αρχικής δημοτικότητας,"The service you need is:
+«Μεταδημότευση λόγω αρχικής δημοτικότητας»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/municipal-roll/metadimoteusi-logo-arxis-dimotikotitas.html"
+u57_yes,Η πλημμύρα του Νοεμβρίου κατέστρεψε το ισόγειο και τα έπιπλά μας. Δίνει ο δήμος κάποια βοήθεια σε όσους έπαθαν ζημιές;,service,yes,οικονομικη_ενισχυση_πληγεντεσ,,u57,σωστή: Αίτηση χορήγησης οικονομικής ενίσχυσης στους πληγέντες του Δήμου Ηρακλείου για τη φυσική καταστροφή της .../.../20...,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση χορήγησης οικονομικής ενίσχυσης στους πληγέντες του Δήμου Ηρακλείου για τη φυσική καταστροφή της .../.../20...»
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-xorigisis-oik-enisx-pligentes-dimou.html"
+u57_no,Η πλημμύρα του Νοεμβρίου κατέστρεψε το ισόγειο και τα έπιπλά μας. Δίνει ο δήμος κάποια βοήθεια σε όσους έπαθαν ζημιές;,service,no,καταγγελια_δολιοφθορων,,u57,λάθος: Καταγγελία δολιοφθορών,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελία δολιοφθορών»
+
+https://eservices.heraklion.gr/e-services/technical-services/kataggelia-doliofthoras.html"
+u58_yes,me thn kakokairia mphke nero sto magazi kai xalase olo to emporeuma. yparxei kapoia apozhmiwsh apo to dhmo?,service,yes,οικονομικη_ενισχυση_πληγεντεσ,greeklish,u58,σωστή: Αίτηση χορήγησης οικονομικής ενίσχυσης στους πληγέντες του Δήμου Ηρακλείου για τη φυσική καταστροφή της .../.../20...,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση χορήγησης οικονομικής ενίσχυσης στους πληγέντες του Δήμου Ηρακλείου για τη φυσική καταστροφή της .../.../20...»
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-xorigisis-oik-enisx-pligentes-dimou.html"
+u58_no,me thn kakokairia mphke nero sto magazi kai xalase olo to emporeuma. yparxei kapoia apozhmiwsh apo to dhmo?,service,no,διακοπη_παροχης_υδατος,greeklish,u58,λάθος: ΔΕΥΑΗ — Δημοτική Επιχείρηση Ύδρευσης Αποχέτευσης,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: ΔΕΥΑΗ — Δημοτική Επιχείρηση Ύδρευσης Αποχέτευσης
+Τηλέφωνο: 11122, 2810 339050
+Email: mail@deyah.gr
+Διεύθυνση: Κ. Χατζηγεωργίου 2 - Εγκαταστάσεις Β.Κ. - Φοινικιά"
+u59_yes,Για το διαβατήριο του παιδιού μου ζητάνε ένα έγγραφο από τον δήμο που να γράφει πού και πότε γεννήθηκε και ποιοι είναι οι γονείς του. Από πού το βγάζω;,service,yes,πιστοποιητικο_γεννησης,,u59,σωστή: Χορήγηση Πιστοποιητικού Γέννησης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση Πιστοποιητικού Γέννησης»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/xorigisi-pistopoiitikou-genisis.html"
+u59_no,Για το διαβατήριο του παιδιού μου ζητάνε ένα έγγραφο από τον δήμο που να γράφει πού και πότε γεννήθηκε και ποιοι είναι οι γονείς του. Από πού το βγάζω;,service,no,δηλωση_γεννησης,,u59,"λάθος: Δήλωση γέννησης (άρθρα 20, 21 Α και 23 ν.344/1976)","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Δήλωση γέννησης (άρθρα 20, 21 Α και 23 ν.344/1976)»
+
+https://eservices.heraklion.gr/e-services/register/dilosigennisis.html"
+u60_yes,The embassy wants an official document from my town showing my date and place of birth and my parents' names. Where do I get it?,service,yes,πιστοποιητικο_γεννησης,en,u60,σωστή: Χορήγηση Πιστοποιητικού Γέννησης,"The service you need is:
+«Χορήγηση Πιστοποιητικού Γέννησης»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/municipal-roll/xorigisi-pistopoiitikou-genisis.html"
+u60_no,The embassy wants an official document from my town showing my date and place of birth and my parents' names. Where do I get it?,service,no,χορηγηση_αντιγραφου_ληξιαρχικης_πραξης_γεννησης,en,u60,λάθος: Χορήγηση αντιγράφου Ληξιαρχικής Πράξης Γεννήσεως,"The service you need is:
+«Χορήγηση αντιγράφου Ληξιαρχικής Πράξης Γεννήσεως»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/register/liksiarxikis-praksis-genisis.html"
+u61_yes,Στην ταυτότητά μου το επώνυμο γράφεται «Παπαδάκη» και στο πτυχίο «Παπαδάκη-Μανωλάκη». Το πανεπιστήμιο θέλει απόδειξη ότι είμαι το ίδιο πρόσωπο. Τι κάνω;,service,yes,πιστοποιητικο_ταυτοπροσωπιασ_ενηλικων,,u61,σωστή: Πιστοποιητικό Ταυτοπροσωπίας για Ενήλικα,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Πιστοποιητικό Ταυτοπροσωπίας για Ενήλικα»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/certification-of-identity-ekloges.html"
+u61_no,Στην ταυτότητά μου το επώνυμο γράφεται «Παπαδάκη» και στο πτυχίο «Παπαδάκη-Μανωλάκη». Το πανεπιστήμιο θέλει απόδειξη ότι είμαι το ίδιο πρόσωπο. Τι κάνω;,service,no,εγγραφη_αλλοδαπων_ελληνικη_ιθαγενεια,,u61,"λάθος: Εγγραφή Αλλοδαπών που αποκτούν την Ελληνική Ιθαγένεια με πολιτογράφηση και τέκνων λόγω γέννησης - φοίτησης, φοίτησης","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Εγγραφή Αλλοδαπών που αποκτούν την Ελληνική Ιθαγένεια με πολιτογράφηση και τέκνων λόγω γέννησης - φοίτησης, φοίτησης»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/record-naturalization.html"
+u62_yes,sto diavathrio grafei to onoma mou me allh orthografia apo thn taytothta kai h trapeza den dexetai ta xartia. pws apodeiknyw oti eimai to idio atomo?,service,yes,πιστοποιητικο_ταυτοπροσωπιασ_ενηλικων,greeklish,u62,σωστή: Πιστοποιητικό Ταυτοπροσωπίας για Ενήλικα,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Πιστοποιητικό Ταυτοπροσωπίας για Ενήλικα»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/certification-of-identity-ekloges.html"
+u62_no,sto diavathrio grafei to onoma mou me allh orthografia apo thn taytothta kai h trapeza den dexetai ta xartia. pws apodeiknyw oti eimai to idio atomo?,service,no,διορθωση_ονοματοσ,greeklish,u62,λάθος: Διόρθωση κυρίου ονόματος,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Διόρθωση κυρίου ονόματος»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/diorthosi-kiriou-onomatos.html"
+u63_yes,"Ο μηχανικός μας, για την οικοδομική άδεια, χρειάζεται από τον δήμο το επίσημο ύψος του δρόμου μπροστά στο οικόπεδο. Ποια αίτηση κάνουμε;",service,yes,υψομετρο,,u63,σωστή: Βεβαίωση Υψομέτρου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βεβαίωση Υψομέτρου»
+
+https://eservices.heraklion.gr/e-services/town-planning/bebeosi-ypsometrou.html"
+u63_no,"Ο μηχανικός μας, για την οικοδομική άδεια, χρειάζεται από τον δήμο το επίσημο ύψος του δρόμου μπροστά στο οικόπεδο. Ποια αίτηση κάνουμε;",service,no,βεβαιωση_αρτιοτητας,,u63,λάθος: Πολεοδομία,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Πολεοδομία
+Τηλέφωνο: 2813 409343, 409328
+Email: poleodomia@heraklion.gr
+Διεύθυνση: Πλατεία Δασκαλογιάννη"
+u64_yes,Our engineer needs an official certificate of the street level in front of our plot before we can build. Who issues it?,service,yes,υψομετρο,en,u64,σωστή: Βεβαίωση Υψομέτρου,"The service you need is:
+«Βεβαίωση Υψομέτρου»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/town-planning/bebeosi-ypsometrou.html"
+u64_no,Our engineer needs an official certificate of the street level in front of our plot before we can build. Who issues it?,service,no,παλαιοτητα_οδου,en,u64,λάθος: Πολεοδομία,"This request cannot be submitted online.
+
+Department: Πολεοδομία
+Phone: 2813 409343, 409328
+Email: poleodomia@heraklion.gr
+Address: Πλατεία Δασκαλογιάννη"
+u65_yes,Έχω μείνει χωρίς ασφάλιση και πρέπει να παίρνω φάρμακα για την πίεση κάθε μήνα. Μπορεί ο δήμος να με βοηθήσει να τα παίρνω δωρεάν;,service,yes,φαρμακευτικη_περιθαλψη,,u65,σωστή: Αίτηση - ΥΔ για παροχή δωρεάν φαρμακευτικής περίθαλψης σε ανασφάλιστου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση - ΥΔ για παροχή δωρεάν φαρμακευτικής περίθαλψης σε ανασφάλιστου»
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-yd-paroxi-farmakeu-perithalpsi.html"
+u65_no,Έχω μείνει χωρίς ασφάλιση και πρέπει να παίρνω φάρμακα για την πίεση κάθε μήνα. Μπορεί ο δήμος να με βοηθήσει να τα παίρνω δωρεάν;,service,no,μαια,,u65,λάθος: Επίσκεψη στη ΜΑΙΑ,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Επίσκεψη στη ΜΑΙΑ»
+
+https://eservices.heraklion.gr/e-services/iatreio/maia.html"
+u66_yes,o pateras mou einai anasfalistos kai den mporei na plhrwsei ta farmaka tou. yparxei kapoio programma tou dhmou?,service,yes,φαρμακευτικη_περιθαλψη,greeklish,u66,σωστή: Αίτηση - ΥΔ για παροχή δωρεάν φαρμακευτικής περίθαλψης σε ανασφάλιστου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση - ΥΔ για παροχή δωρεάν φαρμακευτικής περίθαλψης σε ανασφάλιστου»
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-yd-paroxi-farmakeu-perithalpsi.html"
+u66_no,o pateras mou einai anasfalistos kai den mporei na plhrwsei ta farmaka tou. yparxei kapoio programma tou dhmou?,service,no,μαια,greeklish,u66,λάθος: Επίσκεψη στη ΜΑΙΑ,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Επίσκεψη στη ΜΑΙΑ»
+
+https://eservices.heraklion.gr/e-services/iatreio/maia.html"
+u67_yes,Είχα τροχαίο σε διασταύρωση και η ασφαλιστική ζητάει επίσημο χαρτί για το ποιος δρόμος έχει προτεραιότητα και αν υπάρχει STOP εκεί. Ποιος το δίνει;,service,yes,χορηγηση_βεβαιωσης_σημανσης_οδων,,u67,σωστή: Χορήγηση βεβαίωσης σήμανσης οδών,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση βεβαίωσης σήμανσης οδών»
+
+https://eservices.heraklion.gr/e-services/technical-services/xorigisi-bebeosis-simansis-odon.html"
+u67_no,Είχα τροχαίο σε διασταύρωση και η ασφαλιστική ζητάει επίσημο χαρτί για το ποιος δρόμος έχει προτεραιότητα και αν υπάρχει STOP εκεί. Ποιος το δίνει;,service,no,παλαιοτητα_οδου,,u67,λάθος: Πολεοδομία,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Πολεοδομία
+Τηλέφωνο: 2813 409343, 409328
+Email: poleodomia@heraklion.gr
+Διεύθυνση: Πλατεία Δασκαλογιάννη"
+u68_yes,"After a crash at a junction, my lawyer needs an official confirmation of which road had right of way and which signs were there. Can the municipality provide that?",service,yes,χορηγηση_βεβαιωσης_σημανσης_οδων,en,u68,σωστή: Χορήγηση βεβαίωσης σήμανσης οδών,"The service you need is:
+«Χορήγηση βεβαίωσης σήμανσης οδών»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/xorigisi-bebeosis-simansis-odon.html"
+u68_no,"After a crash at a junction, my lawyer needs an official confirmation of which road had right of way and which signs were there. Can the municipality provide that?",service,no,παλαιοτητα_οδου,en,u68,λάθος: Πολεοδομία,"This request cannot be submitted online.
+
+Department: Πολεοδομία
+Phone: 2813 409343, 409328
+Email: poleodomia@heraklion.gr
+Address: Πλατεία Δασκαλογιάννη"
+u69_yes,Αγοράζω διαμέρισμα σε καινούργια πολυκατοικία του 2020 και θέλω να δω τα σχέδια και τα στοιχεία της άδειας. Πώς τα παίρνω από την πολεοδομία;,service,yes,αντιγραφα_αδειων_δομησης_μετα_2018,,u69,σωστή: Αντίγραφα στοιχείων αδειών δόμησης (μετά το έτος 2018),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αντίγραφα στοιχείων αδειών δόμησης (μετά το έτος 2018)»
+
+https://eservices.heraklion.gr/e-services/town-planning/antigrafa-stoixeiwn-adeiwn-domisis-meta-2018.html"
+u69_no,Αγοράζω διαμέρισμα σε καινούργια πολυκατοικία του 2020 και θέλω να δω τα σχέδια και τα στοιχεία της άδειας. Πώς τα παίρνω από την πολεοδομία;,service,no,αντιγραφα_αδειας_πολεοδομιας,,u69,λάθος: Αντίγραφα στοιχείων οικοδομικών αδειών (έως το έτος 2018),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αντίγραφα στοιχείων οικοδομικών αδειών (έως το έτος 2018)»
+
+https://eservices.heraklion.gr/e-services/town-planning/antigrafa-stoixeiwn-oikodom-adeiwn-ews-2018.html"
+u70_yes,h oikodomh mas phre adeia to 2021 alla o ergolavos xathke kai den exoume ta sxedia. mporoume na ta paroume apo thn poleodomia?,service,yes,αντιγραφα_αδειων_δομησης_μετα_2018,greeklish,u70,σωστή: Αντίγραφα στοιχείων αδειών δόμησης (μετά το έτος 2018),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αντίγραφα στοιχείων αδειών δόμησης (μετά το έτος 2018)»
+
+https://eservices.heraklion.gr/e-services/town-planning/antigrafa-stoixeiwn-adeiwn-domisis-meta-2018.html"
+u70_no,h oikodomh mas phre adeia to 2021 alla o ergolavos xathke kai den exoume ta sxedia. mporoume na ta paroume apo thn poleodomia?,service,no,αντιγραφα_αδειας_πολεοδομιας,greeklish,u70,λάθος: Αντίγραφα στοιχείων οικοδομικών αδειών (έως το έτος 2018),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αντίγραφα στοιχείων οικοδομικών αδειών (έως το έτος 2018)»
+
+https://eservices.heraklion.gr/e-services/town-planning/antigrafa-stoixeiwn-oikodom-adeiwn-ews-2018.html"
+u71_yes,Για τη μετεγγραφή του παιδιού μου στη σχολή του Ηρακλείου ζητάνε επίσημο χαρτί ότι μένουμε μόνιμα εδώ. Πού το βγάζουμε;,service,yes,βεβαιωση_κατοικιας,,u71,σωστή: Βεβαίωση Μόνιμης Κατοικίας Δημότη Ηρακλείου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βεβαίωση Μόνιμης Κατοικίας Δημότη Ηρακλείου»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/bebeosi-monimis-katoikias-dimoti.html"
+u71_no,Για τη μετεγγραφή του παιδιού μου στη σχολή του Ηρακλείου ζητάνε επίσημο χαρτί ότι μένουμε μόνιμα εδώ. Πού το βγάζουμε;,service,no,μεταδημοτευση_διετουσ,,u71,λάθος: Μεταδημότευση λόγω διετούς κατοικίας,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Μεταδημότευση λόγω διετούς κατοικίας»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/metadimoteusi-logo-dietous-katikias.html"
+u72_yes,"My employer needs official proof that I permanently live in Heraklion, for a housing allowance. Can I get that from the town hall?",service,yes,βεβαιωση_κατοικιας,en,u72,σωστή: Βεβαίωση Μόνιμης Κατοικίας Δημότη Ηρακλείου,"The service you need is:
+«Βεβαίωση Μόνιμης Κατοικίας Δημότη Ηρακλείου»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/municipal-roll/bebeosi-monimis-katoikias-dimoti.html"
+u72_no,"My employer needs official proof that I permanently live in Heraklion, for a housing allowance. Can I get that from the town hall?",service,no,πιστοποιητικο_οικογενειακης_καταστασης,en,u72,λάθος: Χορήγηση Πιστοποιητικού Οικογενειακής Κατάστασης,"The service you need is:
+«Χορήγηση Πιστοποιητικού Οικογενειακής Κατάστασης»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/municipal-roll/xorigisi-pistopoiitikou-oikog-katastasis.html"
+u73_yes,Στη νέα πολεοδομική μελέτη της περιοχής μας το μισό οικόπεδό μου φαίνεται να γίνεται δρόμος. Έχουμε προθεσμία να διαφωνήσουμε; Πού το καταθέτω;,service,yes,ενσταση_πολεοδομικης_μελετης,,u73,σωστή: Ένσταση (μελέτης κτηματογράφησης ή μελέτης πολεοδόμησης ή τροποποίησης ρυμοτομικού σχεδίου),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Ένσταση (μελέτης κτηματογράφησης ή μελέτης πολεοδόμησης ή τροποποίησης ρυμοτομικού σχεδίου)»
+
+https://eservices.heraklion.gr/e-services/town-planning/enstasi-meleti-ktimatografisis.html"
+u73_no,Στη νέα πολεοδομική μελέτη της περιοχής μας το μισό οικόπεδό μου φαίνεται να γίνεται δρόμος. Έχουμε προθεσμία να διαφωνήσουμε; Πού το καταθέτω;,service,no,αιτημα_τροποποιησησ_αυτοδικαιησ_αρσησ_ρυμοτομικησ_απαλλοτριωσησ,,u73,λάθος: Αίτημα τροποποίησης λόγω αυτοδίκαιης άρσης ρυμοτομικής απαλλοτρίωσης/δέσμευσης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτημα τροποποίησης λόγω αυτοδίκαιης άρσης ρυμοτομικής απαλλοτρίωσης/δέσμευσης»
+
+https://eservices.heraklion.gr/e-services/town-planning/aitima-tropopoihsis-logo-aytodikaihs-arsis-rumotomikis-apallotriosis.html"
+u74_yes,anartithike h meleth gia to neo sxedio sthn perioxh kai to xwrafi mou to deixnoun mikrotero. pou katathetw oti diafwnw?,service,yes,ενσταση_πολεοδομικης_μελετης,greeklish,u74,σωστή: Ένσταση (μελέτης κτηματογράφησης ή μελέτης πολεοδόμησης ή τροποποίησης ρυμοτομικού σχεδίου),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Ένσταση (μελέτης κτηματογράφησης ή μελέτης πολεοδόμησης ή τροποποίησης ρυμοτομικού σχεδίου)»
+
+https://eservices.heraklion.gr/e-services/town-planning/enstasi-meleti-ktimatografisis.html"
+u74_no,anartithike h meleth gia to neo sxedio sthn perioxh kai to xwrafi mou to deixnoun mikrotero. pou katathetw oti diafwnw?,service,no,εκτος_σχεδιου,greeklish,u74,λάθος: Πολεοδομία,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Πολεοδομία
+Τηλέφωνο: 2813 409343, 409328
+Email: poleodomia@heraklion.gr
+Διεύθυνση: Πλατεία Δασκαλογιάννη"
+u75_yes,Το άδειο οικόπεδο του δήμου πίσω από τα σπίτια μας έχει γεμίσει ξερά χόρτα ως τη μέση και φοβόμαστε φωτιά το καλοκαίρι.,service,yes,καθαρισμος_οικοπεδου_πυροπροστασια,,u75,σωστή: Καθαρισμός δημοτικών οικοπέδων - Αποψίλωση,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καθαρισμός δημοτικών οικοπέδων - Αποψίλωση»
+
+https://eservices.heraklion.gr/e-services/cleanness/katharismos-dhmotikon-oikopedon-apopsilosi.html"
+u75_no,Το άδειο οικόπεδο του δήμου πίσω από τα σπίτια μας έχει γεμίσει ξερά χόρτα ως τη μέση και φοβόμαστε φωτιά το καλοκαίρι.,service,no,αιτηση_ασφαλτοστρωσης_τσιμεντοστρωσης_διαστρωσης_3α,,u75,λάθος: Αίτηση για ασφαλτόστρωση - τσιμεντόστρωση - διάστρωση 3α,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση για ασφαλτόστρωση - τσιμεντόστρωση - διάστρωση 3α»
+
+https://eservices.heraklion.gr/e-services/technical-services/aitisi-gia-asfaltostrosi.html"
+u76_yes,The empty council-owned lot behind our street is full of dry weeds. It's a fire risk. Who clears it?,service,yes,καθαρισμος_οικοπεδου_πυροπροστασια,en,u76,σωστή: Καθαρισμός δημοτικών οικοπέδων - Αποψίλωση,"The service you need is:
+«Καθαρισμός δημοτικών οικοπέδων - Αποψίλωση»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/cleanness/katharismos-dhmotikon-oikopedon-apopsilosi.html"
+u76_no,The empty council-owned lot behind our street is full of dry weeds. It's a fire risk. Who clears it?,service,no,καταστροφη_ζιζανιων,en,u76,λάθος: Καταστροφή και απομάκρυνση ζιζανίων,"The service you need is:
+«Καταστροφή και απομάκρυνση ζιζανίων»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/katastrofi-kai-apomakrinsi-zizanion.html"
+u77_yes,Η μητέρα μου είναι κατάκοιτη και μένει μόνη. Μπορεί να έρχεται στο σπίτι κάποιος κοινωνικός λειτουργός από τον δήμο να βλέπει τι χρειάζεται;,service,yes,αιτηση_κοινωνικης_εργασιας_κατ_οικον,,u77,σωστή: Αίτηση για Κοινωνική Εργασία κατ'οίκον,"Για «Αίτηση για Κοινωνική Εργασία κατ'οίκον» χρειάζεστε:
+• Κωδικούς taxisnet
+• Προσωπικά στοιχεία όπως Α.Δ.Τ. ή Διαβατήριο, Α.Μ.Κ.Α., Α.Φ.Μ. κ.α.
+• Έγγραφα [Ε1 (για έγγαμους και των δύο συζύγων), Ε9 (για έγγαμους και των δύο συζύγων), Τελευταίο εκκαθαριστικό σημείωμα και Α.Δ.Τ ή Διαβατήριο]
+
+Πηγή: https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-koinoniki-ergasia-kat-oikon.html"
+u77_no,Η μητέρα μου είναι κατάκοιτη και μένει μόνη. Μπορεί να έρχεται στο σπίτι κάποιος κοινωνικός λειτουργός από τον δήμο να βλέπει τι χρειάζεται;,service,no,αιτηση_κοινωνικης_εργασιας,,u77,λάθος: Αίτηση για Κοινωνική Εργασία,"Για «Αίτηση για Κοινωνική Εργασία» χρειάζεστε:
+• Κωδικούς taxisnet
+• Προσωπικά στοιχεία όπως Α.Δ.Τ. ή Διαβατήριο, Α.Μ.Κ.Α., Α.Φ.Μ. κ.α.
+• Έγγραφα [Ε1 (για έγγαμους και των δύο συζύγων), Ε9 (για έγγαμους και των δύο συζύγων), Τελευταίο εκκαθαριστικό σημείωμα και Α.Δ.Τ ή Διαβατήριο]
+
+Πηγή: https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-koinoniki-ergasia.html"
+u78_yes,"o theios mou einai monos kai den vgainei apo to spiti, xreiazetai kapoion na ton vohthaei me ta xartia kai ta epidomata. kanei kati o dhmos?",service,yes,αιτηση_κοινωνικης_εργασιας_κατ_οικον,greeklish,u78,σωστή: Αίτηση για Κοινωνική Εργασία κατ'οίκον,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση για Κοινωνική Εργασία κατ'οίκον»
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-koinoniki-ergasia-kat-oikon.html"
+u78_no,"o theios mou einai monos kai den vgainei apo to spiti, xreiazetai kapoion na ton vohthaei me ta xartia kai ta epidomata. kanei kati o dhmos?",service,no,οικογενειακη_βοηθεια_κατ_οικον,greeklish,u78,λάθος: Αίτηση για Οικογενειακή Βοήθεια κατ'οίκον,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση για Οικογενειακή Βοήθεια κατ'οίκον»
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-oikogeniaki-boithia-kat-oikon.html"
+u79_yes,"Γεννήθηκε χθες το δεύτερο παιδί μας στο Βενιζέλειο. Τι πρέπει να κάνουμε για να γραφτεί, και μέσα σε πόσες μέρες;",service,yes,δηλωση_γεννησης,,u79,"σωστή: Δήλωση γέννησης (άρθρα 20, 21 Α και 23 ν.344/1976)","Για «Δήλωση γέννησης (άρθρα 20, 21 Α και 23 ν.344/1976)», προθεσμίες:
+Προθεσμία Δήλωσης: 10 ημερολογιακές ημέρες από τον τοκετό
+Για εκπρόθεσμη δήλωση (άρθρο 33, Ν. 4674/2020):
+• Παράβολο 30,00 € αν η δήλωση γίνει μετά την παρέλευση του 10ημέρου
+• Παράβολο 60,00 € αν η δήλωση γίνει μετά την παρέλευση 90 ημερών
+Η καταβολή των παραβόλων γίνεται μέσω της εφαρμογής e-Παράβολο. Η υποβολή του κωδικού e-παραβόλου αποτελεί απαραίτητη προϋπόθεση για την εκπρόθεσμη καταχώριση.
+
+Πηγή: https://eservices.heraklion.gr/e-services/register/dilosigennisis.html"
+u79_no,"Γεννήθηκε χθες το δεύτερο παιδί μας στο Βενιζέλειο. Τι πρέπει να κάνουμε για να γραφτεί, και μέσα σε πόσες μέρες;",service,no,αλλαγη_στοιχειων_τεκνου_δημοτολογιο,,u79,"λάθος: Αλλαγή στοιχείων τέκνου λόγω υιοθεσίας, αναγνώρισης, πρόσληψης επωνύμου, πατρωνύμου και εγγραφή στα δημοτολόγια (με κωδικούς taxisnet)","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αλλαγή στοιχείων τέκνου λόγω υιοθεσίας, αναγνώρισης, πρόσληψης επωνύμου, πατρωνύμου και εγγραφή στα δημοτολόγια (με κωδικούς taxisnet)»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/change-personal-data-child-adoption.html"
+u80_yes,Our baby was born last night at the hospital. What do we need to do so that the birth is officially recorded?,service,yes,δηλωση_γεννησης,en,u80,"σωστή: Δήλωση γέννησης (άρθρα 20, 21 Α και 23 ν.344/1976)","The service you need is:
+«Δήλωση γέννησης (άρθρα 20, 21 Α και 23 ν.344/1976)»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/register/dilosigennisis.html"
+u80_no,Our baby was born last night at the hospital. What do we need to do so that the birth is officially recorded?,service,no,χορηγηση_αντιγραφου_ληξιαρχικης_πραξης_γεννησης,en,u80,λάθος: Χορήγηση αντιγράφου Ληξιαρχικής Πράξης Γεννήσεως,"The service you need is:
+«Χορήγηση αντιγράφου Ληξιαρχικής Πράξης Γεννήσεως»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/register/liksiarxikis-praksis-genisis.html"
+u001_yes,"Άδεια για τούβλα και άμμο στο πεζοδρόμιο έξω από την οικοδομή, για έναν μήνα;",service,yes,αδεια_οικοδομης,el,u001,σωστή: Έκδοση αδειών για οικοδομικές υπηρεσίες - μηνιαίες,"Μπορείτε να ζητήσετε την έκδοση αδειών για οικοδομικές υπηρεσίες. Η αδεία για τούβλα και άμμο στο πεζοδρόμιο έξω από την οικοδομή, για έναν μήνα, είναι μια από τις υπηρεσίες που προσφέρουμε. Θα πρέπει να υποβάλετε την αίτησή σας με τα απαραίτητα δικαιολογητικά.
+
+https://eservices.heraklion.gr/e-services/build-permits.html"
+u001_no,"Άδεια για τούβλα και άμμο στο πεζοδρόμιο έξω από την οικοδομή, για έναν μήνα;",service,no,αιτηση_προσωρινης_χρησης_οδοστρωματος_πεζοδρομιου,el,u001,"λάθος: Χορήγηση άδειας χρήσης κοινόχρηστου χώρου για τοποθέτηση ικριωμάτων σε πεζοδρόμια, πεζόδρομους και πλατείες","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας χρήσης κοινόχρηστου χώρου για τοποθέτηση ικριωμάτων σε πεζοδρόμια, πεζόδρομους και πλατείες»
+
+https://eservices.heraklion.gr/e-services/technical-services/adia-koinox-xorou-ikriomata.html"
+u002_yes,Φτιάχνω χειροποίητα σαπούνια και κεριά στο σπίτι. Φέτος θέλω να στήνω πάγκο στα χριστουγεννιάτικα παζάρια και στα καλοκαιρινά φεστιβάλ της Κρήτης. Μου είπαν ότι χρειάζομαι μια βεβαίωση που ισχύει για όλη τη χρονιά. Πού τη βγάζω;,service,yes,βεβαιωση_δραστηριοποιησης_βραχυχρονιων_αγορων,el,u002,σωστή: Διαδικασία έκδοσης Βεβαίωσης Δραστηριοποίησης Ετήσιας Διάρκειας στις βραχυχρόνιες αγορές,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Διαδικασία έκδοσης Βεβαίωσης Δραστηριοποίησης Ετήσιας Διάρκειας στις βραχυχρόνιες αγορές»
+
+https://eservices.heraklion.gr/e-services/katasthmata/ekdosh-vevaiwshs-drasthriothtas-ethsias-diarkeias.html"
+u002_no,Φτιάχνω χειροποίητα σαπούνια και κεριά στο σπίτι. Φέτος θέλω να στήνω πάγκο στα χριστουγεννιάτικα παζάρια και στα καλοκαιρινά φεστιβάλ της Κρήτης. Μου είπαν ότι χρειάζομαι μια βεβαίωση που ισχύει για όλη τη χρονιά. Πού τη βγάζω;,service,no,αδεια_πωλητη_υπαιθριου_εμποριου,el,u002,λάθος: Καταγγελία (Λαϊκές αγορές-Πλανόδιο-Υπαίθριο εμπόριο,"Για να στήσεις πάγκο στα χριστουγεννιάτικα παζάρια και στα καλοκαιρινά φεστιβάλ της Κρήτης, χρειάζεσαι άδεια πωλητή υπαιθρίου εμπορίου. Μπορείς να την αιτήσεις από το Δήμο Ηρακλείου. Θα πρέπει να πληροίς τις απαιτήσεις που ορίζονται από το νόμο.
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-laikes.html"
+u003_yes,thelw na vapsw kitrines grammes mprosta apo tin porta tou parking mou giati kathe mera kapoios parkarei ekei kai den mporw na vgw. xriazete adia apo ton dhmo?,service,yes,αδεια_οριζοντιας_σημανσης_εισοδου_εξοδου,greeklish,u003,σωστή: Χορήγηση άδειας οριζόντιας σήμανσης της εισόδου-εξόδου ιδιωτικού χώρου στάθμευσης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας οριζόντιας σήμανσης της εισόδου-εξόδου ιδιωτικού χώρου στάθμευσης»
+
+https://eservices.heraklion.gr/e-services/technical-services/parking.html"
+u003_no,thelw na vapsw kitrines grammes mprosta apo tin porta tou parking mou giati kathe mera kapoios parkarei ekei kai den mporw na vgw. xriazete adia apo ton dhmo?,service,no,αιτηση_κιτρινης_διαγραμμισης,greeklish,u003,λάθος: Διαγραφή οφειλής,"Για να αποφευχθεί η παρκαρηση μπροστα στην πορτα του παρκινγκ σας, θα πρέπει να ζητησετε αδεια διαγραμμισης. Η αδεια διαγραμμισης απαγορευει την παρκαρηση σε συγκεκριμενες περιοχες. Μπορετε να την ζητησετε απο το δημο.
+
+https://eservices.heraklion.gr/e-services/municipal-police/aitisi-mi-paradosis-pinakidon.html"
+u004_yes,Καλημέρα σας. Χτίσαμε ένα μικρό σπίτι στο χωριό με οικοδομική άδεια και τώρα θέλουμε να πάρουμε ρεύμα. Ο ηλεκτρολόγος λέει ότι χρειάζεται πρώτα κάποιο χαρτί από τον δήμο για να γίνει η σύνδεση. Θα μπορούσατε να μου πείτε τι πρέπει να κάνουμε;,service,yes,ηλεκτροδοτηση_οικιων_καταστηματων,el,u004,σωστή: Ηλεκτροδοτήσεις οικιών - καταστημάτων και επανασυνδέσεις ΔΕΗ,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Ηλεκτροδοτήσεις οικιών - καταστημάτων και επανασυνδέσεις ΔΕΗ»
+
+https://eservices.heraklion.gr/e-services/ilektr.html"
+u004_no,Καλημέρα σας. Χτίσαμε ένα μικρό σπίτι στο χωριό με οικοδομική άδεια και τώρα θέλουμε να πάρουμε ρεύμα. Ο ηλεκτρολόγος λέει ότι χρειάζεται πρώτα κάποιο χαρτί από τον δήμο για να γίνει η σύνδεση. Θα μπορούσατε να μου πείτε τι πρέπει να κάνουμε;,service,no,νεα_παροχη_υδρευσης,el,u004,λάθος: ΔΕΥΑΗ — Δημοτική Επιχείρηση Ύδρευσης Αποχέτευσης,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: ΔΕΥΑΗ — Δημοτική Επιχείρηση Ύδρευσης Αποχέτευσης
+Τηλέφωνο: 11122, 2810 339050
+Email: mail@deyah.gr
+Διεύθυνση: Κ. Χατζηγεωργίου 2 - Εγκαταστάσεις Β.Κ. - Φοινικιά"
+u005_yes,Έχω καφενείο στην πλατεία εδώ και 15 χρόνια και κάθε χρονιά τρέχω από γραφείο σε γραφείο για την άδεια για τα τραπεζάκια έξω! Τι ακριβώς θέλετε φέτος για να την ανανεώσω;,service,yes,ετησια_αδεια_κοινοχρηστου_χωρου,el,u005,σωστή: Έκδοση ετήσιων αδειών κοινόχρηστων χώρων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Έκδοση ετήσιων αδειών κοινόχρηστων χώρων»
+
+https://eservices.heraklion.gr/e-services/economic-services/annual-public-places-permit-usage.html"
+u005_no,Έχω καφενείο στην πλατεία εδώ και 15 χρόνια και κάθε χρονιά τρέχω από γραφείο σε γραφείο για την άδεια για τα τραπεζάκια έξω! Τι ακριβώς θέλετε φέτος για να την ανανεώσω;,service,no,τροποποιηση_τετραγωνικων_κοινοχρηστου,el,u005,λάθος: Τροποποίηση τετραγωνικών κοινόχρηστου χώρου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Τροποποίηση τετραγωνικών κοινόχρηστου χώρου»
+
+https://eservices.heraklion.gr/e-services/tetragwnika-koinoxrhstou.html"
+u006_yes,What documents do I need to get an official paper stating which uses are permitted on my plot? I want to build a small guesthouse and the architect asked for it.,service,yes,βεβαιωση_χρησης_γης,en,u006,σωστή: Χορήγηση Βεβαίωσης Χρήσης Γης,"For «Χορήγηση Βεβαίωσης Χρήσης Γης» you will need (in Greek, as listed by the Municipality):
+• Αίτηση των ενδιαφερομένων, όπου θα αναφέρεται η δραστηριότητα για την οποία ζητείται χρήση γης
+• Απόσπασμα με σημειωμένη τη θέση της ιδιοκτησίας για κάθε μία από τις παρακάτω περιπτώσεις:
+Α. Εντός σχεδίου, εντός Γ.Π.Σ.
+Σημειωμένη η θέση της ιδιοκτησίας με υπογραφή και σφραγίδα μηχανικού (με ευθύνη για τη θέση) στο απόσπασμα Γ.Π.Σ. Αντίγραφο ρυμοτομικού σχεδίου με σημειωμένη τη θέση του ακινήτου.
+Β. Εκτός σχεδίου, εντός Γ.Π.Σ.
+Σημειωμένη η θέση, όπως ανωτέρω, στο απόσπασμα του Γ.Π.Σ.
+Γ. Εκτός σχεδίου, εκτός Γ.Π.Σ. εντός ορίων εφαρμογής της τροποποιημένης απόφασης 16/81 Ε.Σ.Χ.Π.
+Σημειωμένη η θέση, όπως ανωτέρω, στο απόσπασμα χάρτη της τροποποιημένης απόφασης Ε.Σ.Χ.Π.
+Δ. Εκτός Γ.Π.Σ., εντός οικισμού
+Σημειωμένη η θέση, όπως ανωτέρω, στο απόσπασμα του χάρτη του οικισμού.
+
+Source: https://eservices.heraklion.gr/e-services/town-planning/certification-use-ground.html"
+u006_no,What documents do I need to get an official paper stating which uses are permitted on my plot? I want to build a small guesthouse and the architect asked for it.,service,no,βεβαιωση_εγκαταστασης_καταστηματος,en,u006,λάθος: Αδειοδοτήσεις & Εμπορικές Δραστηριότητες,"This request cannot be submitted online.
+
+Department: Αδειοδοτήσεις & Εμπορικές Δραστηριότητες
+Phone: 2813 409565
+Email: katasthmata@heraklion.gr"
+u007_yes,Γύρισε ανάποδα η πινακίδα του μονόδρομου στη γωνία μας και μπαίνουν αυτοκίνητα αντίθετα. Ποιος τη βάζει σωστά;,service,yes,τοποθετηση_πινακιδων_σημανσης_και_καθρεπτων,el,u007,σωστή: Τοποθέτηση Πινακίδων Σήμανσης και Καθρεπτών,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Τοποθέτηση Πινακίδων Σήμανσης και Καθρεπτών»
+
+https://eservices.heraklion.gr/e-services/technical-services/topothetisipinakidon-simansis-kaurepton.html"
+u007_no,Γύρισε ανάποδα η πινακίδα του μονόδρομου στη γωνία μας και μπαίνουν αυτοκίνητα αντίθετα. Ποιος τη βάζει σωστά;,service,no,σημανση_οδοστρωματος,el,u007,λάθος: Αίτηση για βλάβη στο οδόστρωμα,"Για την βλάβη στο οδόστρωμα, μπορείτε να υποβάλετε αίτηση στην υπηρεσία Αίτηση για βλάβη στο οδόστρωμα. Μπορείτε επίσης να καταγγείλετε τα εμπόδια στο οδόστρωμα στην υπηρεσία Καταγγελίες. Μπορείτε να επικοινωνήσετε με το τμήμα οδοστρωμάτων για να σας βοηθήσουν.
+
+https://eservices.heraklion.gr/e-services/technical-services/aitisi-gia-blabi-sto-odostroma.html"
+u008_yes,"Μετατρέψαμε την αποθήκη του ισογείου σε γκαράζ, αλλά το πεζοδρόμιο μπροστά είναι ψηλό και το αυτοκίνητο ακουμπάει κάτω όταν μπαίνει. Ο μάστορας λέει να χαμηλώσουμε το κράσπεδο σε εκείνο το σημείο. Χρειάζεται άδεια από τον δήμο;",service,yes,αδεια_βυθισησ_υποβιβασμου_πεζοδρομιου,el,u008,σωστή: Χορήγηση άδειας βύθισης ή υποβιβασμού πεζοδρομίου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας βύθισης ή υποβιβασμού πεζοδρομίου»
+
+https://eservices.heraklion.gr/e-services/technical-services/xorogisi-adias-bithisis.html"
+u008_no,"Μετατρέψαμε την αποθήκη του ισογείου σε γκαράζ, αλλά το πεζοδρόμιο μπροστά είναι ψηλό και το αυτοκίνητο ακουμπάει κάτω όταν μπαίνει. Ο μάστορας λέει να χαμηλώσουμε το κράσπεδο σε εκείνο το σημείο. Χρειάζεται άδεια από τον δήμο;",service,no,αδεια_επισκευης_παρεμβασης_κοινοχρηστου_χωρου,el,u008,λάθος: Χορήγηση άδειας επισκευής/παρέμβασης εντός κοινόχρηστου χώρου (πεζοδρόμιο κλπ),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας επισκευής/παρέμβασης εντός κοινόχρηστου χώρου (πεζοδρόμιο κλπ)»
+
+https://eservices.heraklion.gr/e-services/technical-services/adia-episkeuhs-parembasis-koinox-xorou.html"
+u009_yes,κανουμε γιορτη της γειτονιας στις αρχες Ιουλιου και θελουμε να κλεισει ο δρομος για τα αυτοκινητα απο τις 7 το απογευμα μεχρι τα μεσανυχτα. τι αδεια χρειαζεται;,service,yes,αδεια_διακοπης_κυκλοφοριας,el,u009,σωστή: Χορήγηση άδειας διακοπής κυκλοφορίας,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας διακοπής κυκλοφορίας»
+
+https://eservices.heraklion.gr/e-services/technical-services/xorigisi-adias-diakopis-kukloforias.html"
+u009_no,κανουμε γιορτη της γειτονιας στις αρχες Ιουλιου και θελουμε να κλεισει ο δρομος για τα αυτοκινητα απο τις 7 το απογευμα μεχρι τα μεσανυχτα. τι αδεια χρειαζεται;,service,no,αιτηση_προσωρινης_χρησης_οδοστρωματος_πεζοδρομιου,el,u009,"λάθος: Χορήγηση άδειας χρήσης κοινόχρηστου χώρου για τοποθέτηση ικριωμάτων σε πεζοδρόμια, πεζόδρομους και πλατείες","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας χρήσης κοινόχρηστου χώρου για τοποθέτηση ικριωμάτων σε πεζοδρόμια, πεζόδρομους και πλατείες»
+
+https://eservices.heraklion.gr/e-services/technical-services/adia-koinox-xorou-ikriomata.html"
+u010_yes,Kalimera sas. H etaireia mas prepei na perasei me fortigo 40 tonwn apo to kentro tis polis gia na metaferei enan gerano. Xreiazomaste kapoia adeia apo ton dimo kai pws tin zitame?,service,yes,αδεια_διελευσης_βαρεων_οχηματων,greeklish,u010,σωστή: Χορήγηση άδειας διέλευσης βαρέων οχημάτων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας διέλευσης βαρέων οχημάτων»
+
+https://eservices.heraklion.gr/e-services/technical-services/xorigisi-adias-dieleusis-bareon-oximaton.html"
+u010_no,Kalimera sas. H etaireia mas prepei na perasei me fortigo 40 tonwn apo to kentro tis polis gia na metaferei enan gerano. Xreiazomaste kapoia adeia apo ton dimo kai pws tin zitame?,service,no,αιτηση_προσωρινης_χρησης_οδοστρωματος_πεζοδρομιου,greeklish,u010,"λάθος: Χορήγηση άδειας χρήσης κοινόχρηστου χώρου για τοποθέτηση ικριωμάτων σε πεζοδρόμια, πεζόδρομους και πλατείες","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας χρήσης κοινόχρηστου χώρου για τοποθέτηση ικριωμάτων σε πεζοδρόμια, πεζόδρομους και πλατείες»
+
+https://eservices.heraklion.gr/e-services/technical-services/adia-koinox-xorou-ikriomata.html"
+u011_yes,Πήγα τον Μάιο να καταθέσω τα χαρτιά για να ανοίξω μουσική σχολή και μου είπαν ότι έχασα την προθεσμία και να ξαναπάω του χρόνου! Πότε επιτέλους δέχεστε αιτήσεις και τι χρειάζεται;,service,yes,αδεια_μουσικων_ιδρυματων,el,u011,σωστή: Δικαιολογητικά Χορήγησης Άδειας ίδρυσης και λειτουργίας Ιδιωτικών Μουσικών Ιδρυμάτων και Χορωδιών κ.α.,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Δικαιολογητικά Χορήγησης Άδειας ίδρυσης και λειτουργίας Ιδιωτικών Μουσικών Ιδρυμάτων και Χορωδιών κ.α.»
+
+https://eservices.heraklion.gr/e-services/adeia-gia-moysika-idrymata/adeiodothsh-moysikwn-idrymatwn.html"
+u011_no,Πήγα τον Μάιο να καταθέσω τα χαρτιά για να ανοίξω μουσική σχολή και μου είπαν ότι έχασα την προθεσμία και να ξαναπάω του χρόνου! Πότε επιτέλους δέχεστε αιτήσεις και τι χρειάζεται;,service,no,διαχειριση_καλλιτεχνικησ_δραστηριοτητασ,el,u011,λάθος: Διαχείριση Καλλιτεχνικής Δραστηριοτητας εντός της Παλιάς Πόλης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Διαχείριση Καλλιτεχνικής Δραστηριοτητας εντός της Παλιάς Πόλης»
+
+https://eservices.heraklion.gr/e-services/street-musicians.html"
+u012_yes,Έχω φούρνο σε πεζόδρομο και ο προμηθευτής πρέπει να μπαίνει κάθε πρωί με το βανάκι για να ξεφορτώνει αλεύρι. Τι δικαιολογητικά χρειάζονται για να του δοθεί άδεια να μπαίνει;,service,yes,αδεια_πεζοδρομου,el,u012,σωστή: Χορήγηση άδειας διέλευσης και στάθμευσης οχήματος σε πεζόδρομους,"Για «Χορήγηση άδειας διέλευσης και στάθμευσης οχήματος σε πεζόδρομους» χρειάζεστε:
+• Κωδικούς taxisnet
+• Στοιχεία οχήματος
+• Οδός, ημερομηνία και ώρα διέλευσης
+• Άδεια κυκλοφορίας οχήματος (με αναγραφή μικτού βάρους)
+
+Πηγή: https://eservices.heraklion.gr/e-services/technical-services/adia-dieleusis-stathmeusis-pezodromous.html"
+u012_no,Έχω φούρνο σε πεζόδρομο και ο προμηθευτής πρέπει να μπαίνει κάθε πρωί με το βανάκι για να ξεφορτώνει αλεύρι. Τι δικαιολογητικά χρειάζονται για να του δοθεί άδεια να μπαίνει;,service,no,καταληψη_κοινοχρηστου_χωρου,el,u012,λάθος: Αίτημα για καθαριότητα κοινόχρηστου χώρου,"Για να σας δοθεί άδεια, πρέπει να υποβάλετε αίτηση για καθαριότητα κοινόχρηστου χώρου. Η αίτησή σας θα πρέπει να περιλαμβάνει την περιγραφή του χώρου, την περιγραφή του έργου και την προθεσμία εκτέλεσης του έργου.
+
+https://eservices.heraklion.gr/e-services/cleanness/aitima-kathariotita-koinoxristou-xwrou.html"
+u013_yes,Renovating our shop front next month. Permit to fence off part of the pavement while the work is going on?,service,yes,αδεια_τοποθετηση_περιγραξη_οδοστρωματοσ,en,u013,"σωστή: Χορήγηση άδειας χρήσης κοινόχρηστου χώρου για τοποθέτηση περίφραξης σε πεζοδρόμια, πεζόδρομους και πλατείες","The service you need is:
+«Χορήγηση άδειας χρήσης κοινόχρηστου χώρου για τοποθέτηση περίφραξης σε πεζοδρόμια, πεζόδρομους και πλατείες»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/xrisi-koinoxristou-xorou-perifraksi.html"
+u013_no,Renovating our shop front next month. Permit to fence off part of the pavement while the work is going on?,service,no,αδεια_επισκευης_παρεμβασης_κοινοχρηστου_χωρου,en,u013,λάθος: Χορήγηση άδειας επισκευής/παρέμβασης εντός κοινόχρηστου χώρου (πεζοδρόμιο κλπ),"The service you need is:
+«Χορήγηση άδειας επισκευής/παρέμβασης εντός κοινόχρηστου χώρου (πεζοδρόμιο κλπ)»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/adia-episkeuhs-parembasis-koinox-xorou.html"
+u014_yes,"Θέλουμε να βάψουμε εξωτερικά το διώροφο σπίτι μας στη Μασταμπά. Πήραμε άδεια μικρής κλίμακας, αλλά ο ελαιοχρωματιστής λέει ότι για τις σκαλωσιές στο πεζοδρόμιο χρειάζεται κι άλλη άδεια από τον δήμο. Ισχύει;",service,yes,αδεια_τοποθετησης_ικριωματων,el,u014,σωστή: Χορήγηση άδειας τοποθέτησης ικριωμάτων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας τοποθέτησης ικριωμάτων»
+
+https://eservices.heraklion.gr/e-services/technical-services/xorigisi-adias-topothetisis-ikriomaton.html"
+u014_no,"Θέλουμε να βάψουμε εξωτερικά το διώροφο σπίτι μας στη Μασταμπά. Πήραμε άδεια μικρής κλίμακας, αλλά ο ελαιοχρωματιστής λέει ότι για τις σκαλωσιές στο πεζοδρόμιο χρειάζεται κι άλλη άδεια από τον δήμο. Ισχύει;",service,no,αδεια_μικρης_κλιμακας,el,u014,λάθος: Πολεοδομία,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Πολεοδομία
+Τηλέφωνο: 2813 409343, 409328
+Email: poleodomia@heraklion.gr
+Διεύθυνση: Πλατεία Δασκαλογιάννη"
+u015_yes,θελω να ανοιξω γηπεδακια 5x5 και ενα μικρο γυμναστηριο σε ενα κτημα εξω απο την πολη. τι αδεια λειτουργιας θελει απο τον δημο;,service,yes,αδειοδοτηση_αθλητικων_εγκαταστασεων,el,u015,σωστή: Αδειοδότηση Αθλητικών Εγκαταστάσεων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αδειοδότηση Αθλητικών Εγκαταστάσεων»
+
+https://eservices.heraklion.gr/e-services/sports/sportslicence.html"
+u015_no,θελω να ανοιξω γηπεδακια 5x5 και ενα μικρο γυμναστηριο σε ενα κτημα εξω απο την πολη. τι αδεια λειτουργιας θελει απο τον δημο;,service,no,αδεια_κολυμβητικης_δεξαμενης,el,u015,λάθος: Αδειοδοτήσεις & Εμπορικές Δραστηριότητες,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Αδειοδοτήσεις & Εμπορικές Δραστηριότητες
+Τηλέφωνο: 2813 409565
+Email: katasthmata@heraklion.gr"
+u016_yes,Καλησπέρα σας. Ο δρόμος μας είναι πολύ στενός και τα αυτοκίνητα δεν χωράνε να περάσουν όταν έρχονται από αντίθετες κατευθύνσεις. Θα θέλαμε να προτείνουμε να γίνει μονόδρομος. Πού μπορούμε να το ζητήσουμε;,service,yes,αιτημα_κυκλοφοριακων_ρυθμισεων,el,u016,σωστή: Αιτήματα για κυκλοφοριακές ρυθμίσεις,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αιτήματα για κυκλοφοριακές ρυθμίσεις»
+
+https://eservices.heraklion.gr/e-services/technical-services/aitima-kukloforiakes-ruthmiseis.html"
+u016_no,Καλησπέρα σας. Ο δρόμος μας είναι πολύ στενός και τα αυτοκίνητα δεν χωράνε να περάσουν όταν έρχονται από αντίθετες κατευθύνσεις. Θα θέλαμε να προτείνουμε να γίνει μονόδρομος. Πού μπορούμε να το ζητήσουμε;,service,no,ονομασια_ανωνυμων_οδων,el,u016,λάθος: Ονομασία ανώνυμων οδών,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Ονομασία ανώνυμων οδών»
+
+https://eservices.heraklion.gr/e-services/technical-services/onomasia-anonimon-odon.html"
+u017_yes,edw kai dyo mhnes o dromos mas einai gematos fylla kai xartia kai kanenas apo to dhmo den exei erthei na ton skoupisei! ti allo prepei na kanoume??,service,yes,αιτημα_οδοκαθαρισμου,greeklish,u017,σωστή: Αίτημα για οδοκαθαρισμό,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτημα για οδοκαθαρισμό»
+
+https://eservices.heraklion.gr/e-services/cleanness/aitima-odokathrismos.html"
+u017_no,edw kai dyo mhnes o dromos mas einai gematos fylla kai xartia kai kanenas apo to dhmo den exei erthei na ton skoupisei! ti allo prepei na kanoume??,service,no,καθαριοτητα_κοινοχρηστου_χωρου,greeklish,u017,λάθος: Αίτημα για καθαριότητα κοινόχρηστου χώρου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτημα για καθαριότητα κοινόχρηστου χώρου»
+
+https://eservices.heraklion.gr/e-services/cleanness/aitima-kathariotita-koinoxristou-xwrou.html"
+u018_yes,Ο πολιτιστικός σύλλογος του χωριού μας κάνει γιορτή τον Αύγουστο και χρειαζόμαστε από τον δήμο 40 τραπέζια και 200 καθίσματα. Τι πρέπει να καταθέσουμε για να μας τα δώσουν;,service,yes,αιτημα_παραχωρηση_εξοπλισμου_εκδηλωσεων,el,u018,"σωστή: Αιτήματα για παραχώρηση εξοπλισμού για εκδηλώσεις (τραπέζια ,καρέκλες )","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αιτήματα για παραχώρηση εξοπλισμού για εκδηλώσεις (τραπέζια ,καρέκλες )»
+
+https://eservices.heraklion.gr/e-services/technical-services/aitimata-paraxorisis-eksoplismou-ekdilosis.html"
+u018_no,Ο πολιτιστικός σύλλογος του χωριού μας κάνει γιορτή τον Αύγουστο και χρειαζόμαστε από τον δήμο 40 τραπέζια και 200 καθίσματα. Τι πρέπει να καταθέσουμε για να μας τα δώσουν;,service,no,παγκακια,el,u018,"λάθος: Αιτήματα για Συντήρηση και τοποθέτηση αστικού εξοπλισμού προαυλίων Χώρων σε Σχολεία (παγκάκια ,μπασκέτες ,παιχνίδια )","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αιτήματα για Συντήρηση και τοποθέτηση αστικού εξοπλισμού προαυλίων Χώρων σε Σχολεία (παγκάκια ,μπασκέτες ,παιχνίδια )»
+
+https://eservices.heraklion.gr/e-services/technical-services/aitimata-sintirisis-topothetisi-astikou-eksoplismou-proaulion-xoron-sxolia.html"
+u019_yes,"Βγήκε δικαστική απόφαση για άρση της δέσμευσης στο χωράφι μας, μετά από 40 χρόνια. Επόμενο βήμα στον δήμο;",service,yes,αιτημα_τροποποιησησ_αυτοδικαιησ_αρσησ_ρυμοτομικησ_απαλλοτριωσησ,el,u019,σωστή: Αίτημα τροποποίησης λόγω αυτοδίκαιης άρσης ρυμοτομικής απαλλοτρίωσης/δέσμευσης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτημα τροποποίησης λόγω αυτοδίκαιης άρσης ρυμοτομικής απαλλοτρίωσης/δέσμευσης»
+
+https://eservices.heraklion.gr/e-services/town-planning/aitima-tropopoihsis-logo-aytodikaihs-arsis-rumotomikis-apallotriosis.html"
+u019_no,"Βγήκε δικαστική απόφαση για άρση της δέσμευσης στο χωράφι μας, μετά από 40 χρόνια. Επόμενο βήμα στον δήμο;",service,no,κατασχεσεις_οφειλων,el,u019,λάθος: Κατασχέσεις,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Κατασχέσεις»
+
+https://eservices.heraklion.gr/e-services/economic-services/katasxesis.html"
+u020_yes,"Our house is at the end of a dirt road outside Heraklion. Every winter it turns into mud and the car gets stuck, and in summer the dust comes into the house. Can we ask the municipality to pave it, even with concrete?",service,yes,αιτηση_ασφαλτοστρωσης_τσιμεντοστρωσης_διαστρωσης_3α,en,u020,σωστή: Αίτηση για ασφαλτόστρωση - τσιμεντόστρωση - διάστρωση 3α,"The service you need is:
+«Αίτηση για ασφαλτόστρωση - τσιμεντόστρωση - διάστρωση 3α»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/aitisi-gia-asfaltostrosi.html"
+u020_no,"Our house is at the end of a dirt road outside Heraklion. Every winter it turns into mud and the car gets stuck, and in summer the dust comes into the house. Can we ask the municipality to pave it, even with concrete?",service,no,καταγγελια_εμποδιων_οδοστρωματος,en,u020,λάθος: Καταγγελίες (Εμπόδια στο οδόστρωμα),"The service you need is:
+«Καταγγελίες (Εμπόδια στο οδόστρωμα)»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-empodia-odostroma.html"
+u021_yes,στη μεση της οδου μας ανοιξε μια λακκουβα τοσο μεγαλη που χθες εσπασε τη ζαντα του αυτοκινητου μου. ποιος τη φτιαχνει;,service,yes,επισκευη_οδοστρωματος,el,u021,σωστή: Αίτηση για βλάβη στο οδόστρωμα,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση για βλάβη στο οδόστρωμα»
+
+https://eservices.heraklion.gr/e-services/technical-services/aitisi-gia-blabi-sto-odostroma.html"
+u021_no,στη μεση της οδου μας ανοιξε μια λακκουβα τοσο μεγαλη που χθες εσπασε τη ζαντα του αυτοκινητου μου. ποιος τη φτιαχνει;,service,no,καταγγελια_εμποδιων_οδοστρωματος,el,u021,λάθος: Καταγγελίες (Εμπόδια στο οδόστρωμα),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελίες (Εμπόδια στο οδόστρωμα)»
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-empodia-odostroma.html"
+u022_yes,"Καλησπέρα σας. Η μητέρα μου, μετά το εγκεφαλικό, χρειάζεται εργοθεραπεία για να ξαναμάθει να χρησιμοποιεί το δεξί της χέρι. Μπορεί ο δήμος να της κάνει συνεδρίες σε κάποιο από τα κέντρα του; Εκείνη μπορεί να έρχεται με το αυτοκίνητο.",service,yes,αιτηση_εργοθεραπειας,el,u022,σωστή: Αίτηση για Εργοθεραπεία,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση για Εργοθεραπεία»
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-ergotherapia.html"
+u022_no,"Καλησπέρα σας. Η μητέρα μου, μετά το εγκεφαλικό, χρειάζεται εργοθεραπεία για να ξαναμάθει να χρησιμοποιεί το δεξί της χέρι. Μπορεί ο δήμος να της κάνει συνεδρίες σε κάποιο από τα κέντρα του; Εκείνη μπορεί να έρχεται με το αυτοκίνητο.",service,no,αιτηση_εργοθεραπειας_κατ_οικον,el,u022,λάθος: Αίτηση για Εργοθεραπεία κατ'οίκον,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση για Εργοθεραπεία κατ'οίκον»
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-ergotherapia-kat-oikon.html"
+u023_yes,Pame kathe evdomada sto KAPH kai h nosileutria mas metrouse thn piesh kai to zaxaro. Edw kai ena mhna den erxetai kaneis! Pws kanoume aithsh gia na ksanaexoume giatro kai nosileutria sto KAPH?,service,yes,αιτηση_ιατρονοσηλευτικης_φροντιδας_καπη,greeklish,u023,σωστή: Αίτηση για Ιατρονοσηλευτική,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση για Ιατρονοσηλευτική»
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-iatronosileutiki.html"
+u023_no,Pame kathe evdomada sto KAPH kai h nosileutria mas metrouse thn piesh kai to zaxaro. Edw kai ena mhna den erxetai kaneis! Pws kanoume aithsh gia na ksanaexoume giatro kai nosileutria sto KAPH?,service,no,αιτηση_ιατρονοσηλευτικης_φροντιδας_κατ_οικον,greeklish,u023,λάθος: Αίτηση για Ιατρονοσηλευτική κατ'οίκον,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση για Ιατρονοσηλευτική κατ'οίκον»
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-iatronosileutiki-kat-oikon.html"
+u024_yes,Έχω πρόβλημα όρασης 80% και ο σύζυγός μου με μεταφέρει παντού με το αυτοκίνητο. Μπορούμε να έχουμε θέση πάρκινγκ για ΑμεΑ έξω από την πολυκατοικία; Τι δικαιολογητικά χρειάζονται;,service,yes,αιτηση_παραχωρησης_αποκλειστικης_θεσης_σταθμευσης_αμεα,el,u024,σωστή: Χορήγηση θέσης στάθμευσης για ΑMΕΑ,"Για «Χορήγηση θέσης στάθμευσης για ΑMΕΑ» χρειάζεστε:
+• Κωδικοί taxisnet
+• Αντίγραφο του Δελτίου Στάθμευσης για ΑΜΕΑ του ΠΔ 241/2005, το οποίο είναι σε ισχύ (Εκδίδεται από το Μηχανολογικό 2813 410 420)
+• Αποδεικτικό διεύθυνσης κατοικίας (Ε1 ή βεβαίωση μόνιμης κατοικίας ή μισθωτήριο ή πρόσφατος λογαριασμός ΔΕΗ/ΕΥΔΑΠ κλπ.)
+• Αντίγραφο άδειας οδήγησης του οδηγού του αυτοκινήτου (ή του κηδεμόνα ΑΜΕΑ που λειτουργεί ως βασικός εξυπηρετητής του ΑΜΕΑ)
+• Υπεύθυνη δήλωση του δικαιούχου στην οποία να δηλώνονται τα εξής: Ότι ο ενδιαφερόμενος ή άλλο μέλος της οικογένειας του δεν διαθέτει θέση στάθμευσης σε πρασιά, πυλωτή, κλειστό χώρο στάθμευσης ή ακάλυπτο χώρο της οικίας του. Ότι δεν έχει ζητηθεί θέση στάθμευσης για το ίδιο άτομο-όχημα σε άλλη περιοχή. Ότι θα ενημερώνει την Υπηρεσία για οποιαδήποτε μεταβολή σχετική με τη χορήγηση της θέσης κατά το διάστημα παραχώρησης. Ότι η θέση στάθμευσης δεν αποτελεί ιδιοκτησία του δικαιούχου επί δημοσίου ή ιδιωτικού χώρου, δεν έχει άλλο δικαίωμα χρήσης πέραν της στάθμευσης του δηλωθέντος οχήματος και δεν μεταβιβάζεται σε τρίτους.
+• Ότι ο ενδιαφερόμενος ή άλλο μέλος της οικογένειας του δεν διαθέτει θέση στάθμευσης σε πρασιά, πυλωτή, κλειστό χώρο στάθμευσης ή ακάλυπτο χώρο της οικίας του.
+• Ότι δεν έχει ζητηθεί θέση στάθμευσης για το ίδιο άτομο-όχημα σε άλλη περιοχή.
+• Ότι θα ενημερώνει την Υπηρεσία για οποιαδήποτε μεταβολή σχετική με τη χορήγηση της θέσης κατά το διάστημα παραχώρησης.
+• Ότι η θέση στάθμευσης δεν αποτελεί ιδιοκτησία του δικαιούχου επί δημοσίου ή ιδιωτικού χώρου, δεν έχει άλλο δικαίωμα χρήσης πέραν της στάθμευσης του δηλωθέντος οχήματος και δεν μεταβιβάζεται σε τρίτους.
+
+Πηγή: https://eservices.heraklion.gr/e-services/technical-services/xorigisi-thesis-stathmeusis-AMEA.html"
+u024_no,Έχω πρόβλημα όρασης 80% και ο σύζυγός μου με μεταφέρει παντού με το αυτοκίνητο. Μπορούμε να έχουμε θέση πάρκινγκ για ΑμεΑ έξω από την πολυκατοικία; Τι δικαιολογητικά χρειάζονται;,service,no,μειωση_τελων_λογω_αναπηριας,el,u024,λάθος: ΤΑΠ - Τέλη Φωτισμού και Καθαριότητας,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«ΤΑΠ - Τέλη Φωτισμού και Καθαριότητας»
+
+https://eservices.heraklion.gr/e-services/town-planning/e-tap.html"
+u025_yes,Άλλαξα σπίτι μέσα στο Ηράκλειο από τον Οκτώβριο. Τι κάνω για να ενημερωθούν τα στοιχεία κατοικίας μου;,service,yes,αλλαγη_διευθυνσησ,el,u025,σωστή: Αλλαγή διεύθυνσης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αλλαγή διεύθυνσης»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/allagi-dieuthinsis.html"
+u025_no,Άλλαξα σπίτι μέσα στο Ηράκλειο από τον Οκτώβριο. Τι κάνω για να ενημερωθούν τα στοιχεία κατοικίας μου;,service,no,μεταδημοτευση_διετουσ,el,u025,λάθος: Μεταδημότευση λόγω διετούς κατοικίας,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Μεταδημότευση λόγω διετούς κατοικίας»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/metadimoteusi-logo-dietous-katikias.html"
+u026_yes,"Since the rains stopped, the little park behind our block has been full of mosquitoes every evening, and my kids come home covered in bites. Could the city spray the park against insects?",service,yes,απεντομωση_κοινοχρηστων,en,u026,σωστή: Απεντόμωση σε κοινόχρηστους χώρους,"The service you need is:
+«Απεντόμωση σε κοινόχρηστους χώρους»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/apentomosi-koinoxristo-xoro.html"
+u026_no,"Since the rains stopped, the little park behind our block has been full of mosquitoes every evening, and my kids come home covered in bites. Could the city spray the park against insects?",service,no,μυοκτονια_κοινοχρηστων,en,u026,λάθος: Μυοκτονία σε κοινόχρηστους χώρους,"The service you need is:
+«Μυοκτονία σε κοινόχρηστους χώρους»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/mioktonia-koinoxristo-xoro.html"
+u027_yes,στο νηπιαγωγειο του γιου μου κολλησαν πολλα παιδια ιωση μεσα σε μια βδομαδα. μπορει ο δημος να το απολυμανει;,service,yes,απολυμανση_κτιριων,el,u027,σωστή: Απολύμανση κτιρίων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Απολύμανση κτιρίων»
+
+https://eservices.heraklion.gr/e-services/technical-services/apolimansi-ktirion.html"
+u027_no,στο νηπιαγωγειο του γιου μου κολλησαν πολλα παιδια ιωση μεσα σε μια βδομαδα. μπορει ο δημος να το απολυμανει;,service,no,απεντομωση_κοινοχρηστων,el,u027,λάθος: Απεντόμωση σε κοινόχρηστους χώρους,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Απεντόμωση σε κοινόχρηστους χώρους»
+
+https://eservices.heraklion.gr/e-services/technical-services/apentomosi-koinoxristo-xoro.html"
+u028_yes,"Καλημέρα σας. Για να προχωρήσει η οικοδομική άδεια, ο μηχανικός μας ζητάει χαρτί από τον δήμο ότι δεν οφείλουμε τίποτα για την προσκύρωση και την εισφορά του οικοπέδου. Πώς το ζητάμε;",service,yes,βεβαιωση_μη_οφειλων_προσκυρωσης_αυθαιρετου_εισφορας,el,u028,"σωστή: Βεβαίωση περί μη οφειλών (προσκύρωσης, αυθαίρετης κατασκευής, εισφοράς σχεδίου πόλης)","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βεβαίωση περί μη οφειλών (προσκύρωσης, αυθαίρετης κατασκευής, εισφοράς σχεδίου πόλης)»
+
+https://eservices.heraklion.gr/e-services/economic-services/peri-mi-ofeilwn.html"
+u028_no,"Καλημέρα σας. Για να προχωρήσει η οικοδομική άδεια, ο μηχανικός μας ζητάει χαρτί από τον δήμο ότι δεν οφείλουμε τίποτα για την προσκύρωση και την εισφορά του οικοπέδου. Πώς το ζητάμε;",service,no,βεβαιωση_πληρωμων_προσκυρωσης_εισφορας_προστιμου_αυθαιρετου,el,u028,"λάθος: Βεβαίωση πληρωμών (προσκύρωσης, εισφοράς σχεδίου πόλης, προστίμου αυθαίρετης κατασκευής)","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βεβαίωση πληρωμών (προσκύρωσης, εισφοράς σχεδίου πόλης, προστίμου αυθαίρετης κατασκευής)»
+
+https://eservices.heraklion.gr/e-services/economic-services/bebeosi-plhromon.html"
+u029_yes,Έχω εξοφλήσει όλες τις δόσεις για το πρόστιμο του αυθαιρέτου και η πολεοδομία επιμένει ότι δεν φαίνονται πουθενά! Θέλω ένα επίσημο χαρτί από τον δήμο που να γράφει τι έχω πληρώσει.,service,yes,βεβαιωση_πληρωμων_προσκυρωσης_εισφορας_προστιμου_αυθαιρετου,el,u029,"σωστή: Βεβαίωση πληρωμών (προσκύρωσης, εισφοράς σχεδίου πόλης, προστίμου αυθαίρετης κατασκευής)","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βεβαίωση πληρωμών (προσκύρωσης, εισφοράς σχεδίου πόλης, προστίμου αυθαίρετης κατασκευής)»
+
+https://eservices.heraklion.gr/e-services/economic-services/bebeosi-plhromon.html"
+u029_no,Έχω εξοφλήσει όλες τις δόσεις για το πρόστιμο του αυθαιρέτου και η πολεοδομία επιμένει ότι δεν φαίνονται πουθενά! Θέλω ένα επίσημο χαρτί από τον δήμο που να γράφει τι έχω πληρώσει.,service,no,διακανονισμος_οφειλης_φυσικου_προσωπου,el,u029,λάθος: Διακανονισμός οφειλής (Για φυσικό πρόσωπο),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Διακανονισμός οφειλής (Για φυσικό πρόσωπο)»
+
+https://eservices.heraklion.gr/e-services/economic-services/diakanonismos-ofilis.html"
+u030_yes,Exoume ena palio petrino spiti tou 1920 sthn palia poli kai theloume na mathoume an einai diathrhteo prin to ftiaksoume. Ti xartia xreiazontai gia na vgei h vevaiwsh?,service,yes,βεβαιωση_χαρακτηρισμοσ_κτιριου,greeklish,u030,σωστή: Βεβαίωση για χαρακτηρισμό κτιρίου (Προτεινόμενου ως διατηρητέου ή μη),"The service you need is:
+«Βεβαίωση για χαρακτηρισμό κτιρίου (Προτεινόμενου ως διατηρητέου ή μη)»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/building-value.html"
+u030_no,Exoume ena palio petrino spiti tou 1920 sthn palia poli kai theloume na mathoume an einai diathrhteo prin to ftiaksoume. Ti xartia xreiazontai gia na vgei h vevaiwsh?,service,no,βεβαιωση_κατοικιας,greeklish,u030,λάθος: Βεβαίωση Μόνιμης Κατοικίας Δημότη Ηρακλείου,"The service you need is:
+«Βεβαίωση Μόνιμης Κατοικίας Δημότη Ηρακλείου»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/municipal-roll/bebeosi-monimis-katoikias-dimoti.html"
+u031_yes,"Χαλασμένο το πράσινο των πεζών στη διάβαση έξω από το Βενιζέλειο, ανάβει μόνο κόκκινο. Πού το δηλώνω;",service,yes,βλαβη_φωτεινων_σηματοδοτων,el,u031,σωστή: Βλάβες σε Φωτεινούς Σηματοδότες,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βλάβες σε Φωτεινούς Σηματοδότες»
+
+https://eservices.heraklion.gr/e-services/technical-services/blabes-se-fotinous-simatodotes.html"
+u031_no,"Χαλασμένο το πράσινο των πεζών στη διάβαση έξω από το Βενιζέλειο, ανάβει μόνο κόκκινο. Πού το δηλώνω;",service,no,αιτηση_κιτρινης_διαγραμμισης,el,u031,λάθος: Διαγραφή οφειλής,"Δηλώνετε την αιτηση κιτρινης διαγραμμισης στην υπηρεσία 'Διαγραφή οφειλής'.
+
+https://eservices.heraklion.gr/e-services/economic-services/diagrafi-ofilis.html"
+u032_yes,Βαφτίσαμε την κόρη μας σε ένα εκκλησάκι στον Κρουσώνα πριν από δέκα μέρες. Ο νονός λέει ότι πρέπει να πάμε και στο ληξιαρχείο για τη βάφτιση μέσα σε κάποια προθεσμία. Τι ισχύει και πώς γίνεται;,service,yes,δηλωση_βαπτισης,el,u032,σωστή: Δήλωση Βάπτισης (άρθρο 26 & 27 ν.344/1976),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Δήλωση Βάπτισης (άρθρο 26 & 27 ν.344/1976)»
+
+https://eservices.heraklion.gr/e-services/register/dilosibaptisi.html"
+u032_no,Βαφτίσαμε την κόρη μας σε ένα εκκλησάκι στον Κρουσώνα πριν από δέκα μέρες. Ο νονός λέει ότι πρέπει να πάμε και στο ληξιαρχείο για τη βάφτιση μέσα σε κάποια προθεσμία. Τι ισχύει και πώς γίνεται;,service,no,δηλωση_γαμου,el,u032,λάθος: Δήλωση Γάμου (άρθρα 29 & 30 του ν. 344/1976),"Για «Δήλωση Γάμου (άρθρα 29 & 30 του ν. 344/1976)», προθεσμίες:
+Προθεσμία Δήλωσης: 40 ημερολογιακές ημέρες από την τέλεση του γάμου
+Για εκπρόθεσμη δήλωση (άρθρο 33, Ν. 4674/2020):
+• Παράβολο 30,00 € αν η δήλωση γίνει μετά την παρέλευση του 40ημέρου
+• Παράβολο 60,00 € αν η δήλωση γίνει μετά την παρέλευση 90 ημερών
+Η καταβολή των παραβόλων γίνεται μέσω της εφαρμογής e-Παράβολο. Η υποβολή του κωδικού e-παραβόλου αποτελεί απαραίτητη προϋπόθεση για την εκπρόθεσμη καταχώριση.
+
+Πηγή: https://eservices.heraklion.gr/e-services/register/dilosigamou.html"
+u033_yes,"We had our wedding in a small chruch in Crete last month. Do we need to register the marrige at the town hall, and how do we do it?",service,yes,δηλωση_γαμου,en,u033,σωστή: Δήλωση Γάμου (άρθρα 29 & 30 του ν. 344/1976),"The service you need is:
+«Δήλωση Γάμου (άρθρα 29 & 30 του ν. 344/1976)»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/register/dilosigamou.html"
+u033_no,"We had our wedding in a small chruch in Crete last month. Do we need to register the marrige at the town hall, and how do we do it?",service,no,τελεση_πολιτικου_γαμου,en,u033,λάθος: Αίτηση Τέλεσης Πολιτικού Γάμου μετά την έκδοση των αδειών,"The service you need is:
+«Αίτηση Τέλεσης Πολιτικού Γάμου μετά την έκδοση των αδειών»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/civil-marriages/marriage.html"
+u034_yes,Καλημέρα σας. Πήραμε συναινετικό διαζύγιο με τον σύζυγό μου στον συμβολαιογράφο τον προηγούμενο μήνα. Πρέπει να καταχωρηθεί κάπου στον δήμο;,service,yes,δηλωση_διαζυγιου,el,u034,σωστή: Δήλωση Διαζυγίου (άρθρα 1438 Α.Κ. και 1441 Α.Κ. όπως αντικαταστάθηκε με το άρθρο 4 του ν.4800/21.5.2021 και 14 του ν.344/1976),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Δήλωση Διαζυγίου (άρθρα 1438 Α.Κ. και 1441 Α.Κ. όπως αντικαταστάθηκε με το άρθρο 4 του ν.4800/21.5.2021 και 14 του ν.344/1976)»
+
+https://eservices.heraklion.gr/e-services/register/dilosidiazigiou.html"
+u034_no,Καλημέρα σας. Πήραμε συναινετικό διαζύγιο με τον σύζυγό μου στον συμβολαιογράφο τον προηγούμενο μήνα. Πρέπει να καταχωρηθεί κάπου στον δήμο;,service,no,μεριδα_δημοτη_διαζυγιου,el,u034,λάθος: Άνοιγμα μερίδας δημότη – λόγω διαζυγίου (με διαζύγιο που έχει καταχωρηθεί στην ληξιαρχική πράξη γάμου μέχρι το έτος 2017),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Άνοιγμα μερίδας δημότη – λόγω διαζυγίου (με διαζύγιο που έχει καταχωρηθεί στην ληξιαρχική πράξη γάμου μέχρι το έτος 2017)»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/anigma-meridas-dimoti-logo-diazigiou.html"
+u035_yes,"Ο πατέρας μου πέθανε χθες στο σπίτι και το γραφείο τελετών μάς λέει να πάμε εμείς στο ληξιαρχείο για τα χαρτιά του θανάτου, ενώ τους πληρώσαμε γι' αυτό! Ποιος το κάνει τελικά και τι χρειάζεται;",service,yes,δηλωση_θανατου,el,u035,σωστή: Δήλωση Θανάτου (αρθρα 32 & 33 ν.344/1976),"Για «Δήλωση Θανάτου (αρθρα 32 & 33 ν.344/1976)» χρειάζεστε:
+• Ιατρικό πιστοποιητικό θανάτου με θεωρημένο το γνήσιο της υπογραφής του γιατρού. Στο πιστοποιητικό πρέπει να αναφέρονται και όλα τα στοιχεία της αστικής κατάστασης του θανούντος
+• Η αστυνομική ταυτότητα του θανούντος/θανούσης – ΑΜΚΑ – ΑΦΜ – ασφαλιστικός φορέας και φορέας συνταξιοδότησης (αν ήταν συνταξιούχος)
+• Διαβατήριο & μεταφρασμένο πιστοποιητικό ή μεταφρασμένο διαβατήριο (για αλλοδαπούς)
+• Αστυνομική ταυτότητα του δηλούντος το γεγονός
+• Με δήλωση του δηλούντος το θάνατο, σημειώνεται στη Ληξιαρχική Πράξη θανάτου ο ακριβής τόπος ενταφιασμού, καθώς και η ημερομηνία και ώρα αυτού
+
+Πηγή: https://eservices.heraklion.gr/e-services/register/dilosiuanatou.html"
+u035_no,"Ο πατέρας μου πέθανε χθες στο σπίτι και το γραφείο τελετών μάς λέει να πάμε εμείς στο ληξιαρχείο για τα χαρτιά του θανάτου, ενώ τους πληρώσαμε γι' αυτό! Ποιος το κάνει τελικά και τι χρειάζεται;",service,no,χορηγηση_αντιγραφου_ληξιαρχικης_πραξης_θανατου,el,u035,λάθος: Χορήγηση αντιγράφου Ληξιαρχικής Πράξης Θανάτου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση αντιγράφου Ληξιαρχικής Πράξης Θανάτου»
+
+https://eservices.heraklion.gr/e-services/register/liksiarxiki-praksi-thanatou.html"
+u036_yes,Είμαστε άθρησκοι και η κόρη μας είναι τριών μηνών χωρίς όνομα ακόμα στα χαρτιά. Τι έγγραφα χρειάζονται για να γραφτεί το όνομά της;,service,yes,δηλωση_ονοματοδοσιας,el,u036,σωστή: Δήλωση Ονοματοδοσίας (άρθρο 25 ν. 344/1976),"Για «Δήλωση Ονοματοδοσίας (άρθρο 25 ν. 344/1976)» χρειάζεστε:
+• Αστυνομικές ταυτότητες και των δύο γονέων
+• Σε περίπτωση προσέλευσης μόνο του ενός γονέα: εξουσιοδότηση από τον άλλο, με θεωρημένο το γνήσιο της υπογραφής (βλέπε υπόδειγμα)
+
+Πηγή: https://eservices.heraklion.gr/e-services/register/dilosionomatodosia.html"
+u036_no,Είμαστε άθρησκοι και η κόρη μας είναι τριών μηνών χωρίς όνομα ακόμα στα χαρτιά. Τι έγγραφα χρειάζονται για να γραφτεί το όνομά της;,service,no,διορθωση_ονοματοσ,el,u036,λάθος: Διόρθωση κυρίου ονόματος,"Για «Διόρθωση κυρίου ονόματος» χρειάζεστε:
+• Ληξιαρχική πράξη γέννησης στην οποία να έχει καταχωρηθεί η διόρθωση.
+
+Πηγή: https://eservices.heraklion.gr/e-services/municipal-roll/diorthosi-kiriou-onomatos.html"
+u037_yes,"zeugari dyo antres, 6 xronia mazi. symfwno symviwshs, pou kataxwreitai?",service,yes,δηλωση_συμφωνου_συμβιωσης,greeklish,u037,σωστή: Σύμφωνο Συμβίωσης (Ν.4356/2015),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Σύμφωνο Συμβίωσης (Ν.4356/2015)»
+
+https://eservices.heraklion.gr/e-services/register/simfonosimviosis.html"
+u037_no,"zeugari dyo antres, 6 xronia mazi. symfwno symviwshs, pou kataxwreitai?",service,no,χορηγηση_αντιγραφου_ληξιαρχικης_πραξης_συμφωνου_συμβιωσης,greeklish,u037,λάθος: Χορήγηση αντιγράφου Ληξιαρχικής Πράξης Συμφώνου Συμβίωσης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση αντιγράφου Ληξιαρχικής Πράξης Συμφώνου Συμβίωσης»
+
+https://eservices.heraklion.gr/e-services/register/praksi-symfwnou-simbiwsis.html"
+u038_yes,Μου ήρθε ειδοποίηση ότι χρωστάω στον δήμο για πρόστιμο στάθμευσης του 2023. Όμως το αυτοκίνητο το είχα πουλήσει από το 2021 και έχω τη μεταβίβαση από το Μηχανολογικό. Πώς ζητάω να σβηστεί αυτή η οφειλή;,service,yes,διαγραφη_οφειλης,el,u038,σωστή: Διαγραφή οφειλής,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Διαγραφή οφειλής»
+
+https://eservices.heraklion.gr/e-services/economic-services/diagrafi-ofilis.html"
+u038_no,Μου ήρθε ειδοποίηση ότι χρωστάω στον δήμο για πρόστιμο στάθμευσης του 2023. Όμως το αυτοκίνητο το είχα πουλήσει από το 2021 και έχω τη μεταβίβαση από το Μηχανολογικό. Πώς ζητάω να σβηστεί αυτή η οφειλή;,service,no,ταπ_τελη_φωτισμου_καθαριοτητας,el,u038,λάθος: ΤΑΠ - Τέλη Φωτισμού και Καθαριότητας,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«ΤΑΠ - Τέλη Φωτισμού και Καθαριότητας»
+
+https://eservices.heraklion.gr/e-services/town-planning/e-tap.html"
+u039_yes,χρωσταω στον δημο κοντα 1.800 ευρω απο τελη και προστιμα και δεν μπορω να τα δωσω μαζεμενα. γινεται να τα πληρωνω σε δοσεις;,service,yes,διακανονισμος_οφειλης_φυσικου_προσωπου,el,u039,σωστή: Διακανονισμός οφειλής (Για φυσικό πρόσωπο),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Διακανονισμός οφειλής (Για φυσικό πρόσωπο)»
+
+https://eservices.heraklion.gr/e-services/economic-services/diakanonismos-ofilis.html"
+u039_no,χρωσταω στον δημο κοντα 1.800 ευρω απο τελη και προστιμα και δεν μπορω να τα δωσω μαζεμενα. γινεται να τα πληρωνω σε δοσεις;,service,no,ταπ_τελη_φωτισμου_καθαριοτητας,el,u039,λάθος: ΤΑΠ - Τέλη Φωτισμού και Καθαριότητας,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«ΤΑΠ - Τέλη Φωτισμού και Καθαριότητας»
+
+https://eservices.heraklion.gr/e-services/town-planning/e-tap.html"
+u040_yes,"Good morning. The bank financing our purchase needs an official document confirming the exact street name and number of the apartment, because the old title deed only describes the plot. Could the municipality issue such a document?",service,yes,διευθυνση_οικοπεδου,en,u040,σωστή: Βεβαίωση ακριβούς διεύθυνσης ακινήτων,"The service you need is:
+«Βεβαίωση ακριβούς διεύθυνσης ακινήτων»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/bebeosi-akribous-dieuthinsis-akinitou.html"
+u040_no,"Good morning. The bank financing our purchase needs an official document confirming the exact street name and number of the apartment, because the old title deed only describes the plot. Could the municipality issue such a document?",service,no,χορηγηση_βεβαιωσης_σημανσης_οδων,en,u040,λάθος: Χορήγηση βεβαίωσης σήμανσης οδών,"The service you need is:
+«Χορήγηση βεβαίωσης σήμανσης οδών»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/xorigisi-bebeosis-simansis-odon.html"
+u041_yes,Τρίτη φορά πηγαίνω στον δήμο για να καταχωρηθεί το καινούριο ασανσέρ της πολυκατοικίας και κάθε φορά λείπει και κάτι άλλο! Ποια χαρτιά θέλετε επιτέλους;,service,yes,δικαιολογητικα_ανελκυστηρων,el,u041,σωστή: Δικαιολογητικά ανελκυστήρων για καταχώρηση,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Δικαιολογητικά ανελκυστήρων για καταχώρηση»
+
+https://eservices.heraklion.gr/e-services/technical-services/TEXNIKHANELKISTIRAS.html"
+u041_no,Τρίτη φορά πηγαίνω στον δήμο για να καταχωρηθεί το καινούριο ασανσέρ της πολυκατοικίας και κάθε φορά λείπει και κάτι άλλο! Ποια χαρτιά θέλετε επιτέλους;,service,no,αντιγραφα_φακελου_αυθαιρετου,el,u041,λάθος: Αντίγραφα φακέλου καταγεγραμμένου αυθαιρέτου,"Για «Αντίγραφα φακέλου καταγεγραμμένου αυθαιρέτου» χρειάζεστε:
+• Κωδικούς taxisnet
+• Τοποθεσία ακινήτου
+• Στοιχεία Ιδιοκτήτη - συγκύριων
+
+Πηγή: https://eservices.heraklion.gr/e-services/town-planning/antigrafo-fakelou-katagegramenou-aftheretou.html"
+u042_yes,"Στα πιστοποιητικά του δήμου γράφει ότι γεννήθηκα στις Μοίρες, αλλά στην πραγματικότητα γεννήθηκα στο Ηράκλειο. Τι δικαιολογητικά θέλει η διόρθωση;",service,yes,διορθωση_γεννησησ,el,u042,σωστή: Διόρθωση τόπου γέννησης,"Για «Διόρθωση τόπου γέννησης» χρειάζεστε:
+• Ληξιαρχική πράξη γέννησης στην οποία να έχει καταχωρηθεί η διόρθωση.
+
+Πηγή: https://eservices.heraklion.gr/e-services/municipal-roll/diorthosi-topou-gennisis.html"
+u042_no,"Στα πιστοποιητικά του δήμου γράφει ότι γεννήθηκα στις Μοίρες, αλλά στην πραγματικότητα γεννήθηκα στο Ηράκλειο. Τι δικαιολογητικά θέλει η διόρθωση;",service,no,πιστοποιητικο_γεννησης,el,u042,λάθος: Χορήγηση Πιστοποιητικού Γέννησης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση Πιστοποιητικού Γέννησης»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/xorigisi-pistopoiitikou-genisis.html"
+u043_yes,giagia grammenh 3 xronia megalyterh sta xartia tou dhmou. pws diorthwnetai h hlikia?,service,yes,διορθωση_ηλικιασ,greeklish,u043,σωστή: Διόρθωση ηλικίας,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Διόρθωση ηλικίας»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/diorthosi-ilikias.html"
+u043_no,giagia grammenh 3 xronia megalyterh sta xartia tou dhmou. pws diorthwnetai h hlikia?,service,no,παλαιοτητα_κτισματος,greeklish,u043,λάθος: Πολεοδομία,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Πολεοδομία
+Τηλέφωνο: 2813 409343, 409328
+Email: poleodomia@heraklion.gr
+Διεύθυνση: Πλατεία Δασκαλογιάννη"
+u044_yes,"Πριν από λίγους μήνες διορθώσαμε στο ληξιαρχείο το όνομα του γιου μου στη ληξιαρχική πράξη γέννησης, από «Γιάνης» που είχε γραφτεί λάθος σε «Γιάννης». Όμως στα πιστοποιητικά του δήμου βγαίνει ακόμα το λάθος όνομα. Τι κάνουμε για να αλλάξει κι εκεί;",service,yes,διορθωση_ονοματοσ,el,u044,σωστή: Διόρθωση κυρίου ονόματος,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Διόρθωση κυρίου ονόματος»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/diorthosi-kiriou-onomatos.html"
+u044_no,"Πριν από λίγους μήνες διορθώσαμε στο ληξιαρχείο το όνομα του γιου μου στη ληξιαρχική πράξη γέννησης, από «Γιάνης» που είχε γραφτεί λάθος σε «Γιάννης». Όμως στα πιστοποιητικά του δήμου βγαίνει ακόμα το λάθος όνομα. Τι κάνουμε για να αλλάξει κι εκεί;",service,no,διορθωση_στοιχειων_ληξιαρχικων_πραξεων,el,u044,λάθος: Διόρθωση στοιχείων ληξιαρχικών πράξεων (αρθ.13 του Ν.344/76 όπως τροποποιήθηκε με το ν. 4674/2020),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Διόρθωση στοιχείων ληξιαρχικών πράξεων (αρθ.13 του Ν.344/76 όπως τροποποιήθηκε με το ν. 4674/2020)»
+
+https://www.heraklion.gr/e-services/register/diorthoseis.html"
+u045_yes,"στη ληξιαρχικη πραξη γαμου μας γραφτηκε λαθος το επωνυμο της μητερας μου, απο λαθος του υπαλληλου. τι κανουμε για να φτιαχτει;",service,yes,διορθωση_στοιχειων_ληξιαρχικων_πραξεων,el,u045,σωστή: Διόρθωση στοιχείων ληξιαρχικών πράξεων (αρθ.13 του Ν.344/76 όπως τροποποιήθηκε με το ν. 4674/2020),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Διόρθωση στοιχείων ληξιαρχικών πράξεων (αρθ.13 του Ν.344/76 όπως τροποποιήθηκε με το ν. 4674/2020)»
+
+https://www.heraklion.gr/e-services/register/diorthoseis.html"
+u045_no,"στη ληξιαρχικη πραξη γαμου μας γραφτηκε λαθος το επωνυμο της μητερας μου, απο λαθος του υπαλληλου. τι κανουμε για να φτιαχτει;",service,no,μεταβολες_ληξιαρχικων_πραξεων,el,u045,λάθος: Μεταβολές Ληξιαρχικών Πράξεων(άρθρο 14 ν. 344/1976),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Μεταβολές Ληξιαρχικών Πράξεων(άρθρο 14 ν. 344/1976)»
+
+https://eservices.heraklion.gr/e-services/register/metaboles.html"
+u046_yes,"Hello, our engineer says we need an on-site inspection report from the municipality before we can legalise an old extension of our house. Could you tell me how to apply for it?",service,yes,εκδοση_αυτοψιασ_νομμιμοποιηση,en,u046,σωστή: Έκδοση Έκθεσης Αυτοψίας για Νομιμοποίηση,"The service you need is:
+«Έκδοση Έκθεσης Αυτοψίας για Νομιμοποίηση»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/town-planning/ekdosh-ekthesis-autopsias-nomimopoihsi.html"
+u046_no,"Hello, our engineer says we need an on-site inspection report from the municipality before we can legalise an old extension of our house. Could you tell me how to apply for it?",service,no,αδεια_οικοδομης,en,u046,λάθος: Έκδοση αδειών για οικοδομικές υπηρεσίες - μηνιαίες,"Γεια σας, για την αναφορά έρευνας που χρειάζεστε, θα πρέπει να πάτε στην υπηρεσία έκδοσης αδειών για οικοδομικές υπηρεσίες. Εκεί θα σας εξυπηρετήσουν για την υποβολή της αίτησής σας. Μην ξεχάσετε να φέρετε μαζί σας όλα τα απαραίτητα δικαιολογητικά.
+
+https://eservices.heraklion.gr/e-services/build-permits.html"
+u047_yes,"Τελείωσε η οικοδομή, ο ελεγκτής δόμησης έκανε τον τελικό έλεγχο πριν από δύο μήνες και ακόμα περιμένουμε το ΠΕΚ! Πώς γίνεται η αίτηση και γιατί αργεί τόσο;",service,yes,εκδοση_πεκ,el,u047,σωστή: Έκδοση ΠΕΚ (Πιστοποιητικό Ελέγχου Κατασκευής),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Έκδοση ΠΕΚ (Πιστοποιητικό Ελέγχου Κατασκευής)»
+
+https://eservices.heraklion.gr/e-services/town-planning/ekdosh-PEK.html"
+u047_no,"Τελείωσε η οικοδομή, ο ελεγκτής δόμησης έκανε τον τελικό έλεγχο πριν από δύο μήνες και ακόμα περιμένουμε το ΠΕΚ! Πώς γίνεται η αίτηση και γιατί αργεί τόσο;",service,no,εκδοση_αυτοψιασ_νομμιμοποιηση,el,u047,λάθος: Έκδοση Έκθεσης Αυτοψίας για Νομιμοποίηση,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Έκδοση Έκθεσης Αυτοψίας για Νομιμοποίηση»
+
+https://eservices.heraklion.gr/e-services/town-planning/ekdosh-ekthesis-autopsias-nomimopoihsi.html"
+u048_yes,Τι χρειάζεται για να ρίξει ο δήμος 3Α στον χωματόδρομο που πάει στα θερμοκήπιά μας; Με κάθε βροχή γίνεται λάσπη.,service,yes,αιτηση_ασφαλτοστρωσης_τσιμεντοστρωσης_διαστρωσης_3α,el,u048,σωστή: Αίτηση για ασφαλτόστρωση - τσιμεντόστρωση - διάστρωση 3α,"Για «Αίτηση για ασφαλτόστρωση - τσιμεντόστρωση - διάστρωση 3α» χρειάζεστε:
+• Τοποθεσία
+• Σκαρίφημα
+• Φωτογραφίες
+
+Πηγή: https://eservices.heraklion.gr/e-services/technical-services/aitisi-gia-asfaltostrosi.html"
+u048_no,Τι χρειάζεται για να ρίξει ο δήμος 3Α στον χωματόδρομο που πάει στα θερμοκήπιά μας; Με κάθε βροχή γίνεται λάσπη.,service,no,αιτημα_οδοκαθαρισμου,el,u048,λάθος: Αίτημα για οδοκαθαρισμό,"Για «Αίτημα για οδοκαθαρισμό» χρειάζεστε:
+• Τοποθεσία
+
+Πηγή: https://eservices.heraklion.gr/e-services/cleanness/aitima-odokathrismos.html"
+u049_yes,"Μεγάλη ρωγμή στο μπαλκόνι της διπλανής πολυκατοικίας, πέφτουν σοβάδες στο πεζοδρόμιο. Ποιος ελέγχει αν είναι επικίνδυνο;",service,yes,ελεγχοσ_επικινδυνοτητασ_κατασκευων,el,u049,σωστή: Έλεγχος επικινδυνότητας κατασκευών,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Έλεγχος επικινδυνότητας κατασκευών»
+
+https://eservices.heraklion.gr/e-services/town-planning/elegxos-epikindinotitas-kataskeuwn.html"
+u049_no,"Μεγάλη ρωγμή στο μπαλκόνι της διπλανής πολυκατοικίας, πέφτουν σοβάδες στο πεζοδρόμιο. Ποιος ελέγχει αν είναι επικίνδυνο;",service,no,αδεια_επισκευης_παρεμβασης_κοινοχρηστου_χωρου,el,u049,λάθος: Χορήγηση άδειας επισκευής/παρέμβασης εντός κοινόχρηστου χώρου (πεζοδρόμιο κλπ),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας επισκευής/παρέμβασης εντός κοινόχρηστου χώρου (πεζοδρόμιο κλπ)»
+
+https://eservices.heraklion.gr/e-services/technical-services/adia-episkeuhs-parembasis-koinox-xorou.html"
+u050_yes,Xthes stamathsa gia pente lepta mprosta sto farmakeio gia na parw to farmako tou paidiou mou kai vrhka klhsh sto parmprize. To shmeio den eixe kamia pinakida oti apagoreuetai. Mporw na thn amfisvhthsw?,service,yes,ενσταση_παρανομης_σταθμευσης,greeklish,u050,σωστή: Κατάθεση Ένστασης - Αντίρρησης για παράνομη στάθμευση,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Κατάθεση Ένστασης - Αντίρρησης για παράνομη στάθμευση»
+
+https://eservices.heraklion.gr/e-services/municipal-police/katathesi-enstasis-antirisis-gia-paranomi-stathmeusi.html"
+u050_no,Xthes stamathsa gia pente lepta mprosta sto farmakeio gia na parw to farmako tou paidiou mou kai vrhka klhsh sto parmprize. To shmeio den eixe kamia pinakida oti apagoreuetai. Mporw na thn amfisvhthsw?,service,no,παραβασεις_κοκ_προστιμα,greeklish,u050,λάθος: Παραβάσεις ΚΟΚ και πρόστιμα,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Παραβάσεις ΚΟΚ και πρόστιμα»
+
+https://eservices.heraklion.gr/e-services/economic-services/kok-violations.html"
+u051_yes,"η δημοτικη αστυνομια ξεβιδωσε τις πινακιδες του φορτηγακιου μου για στασιμο σε σταση λεωφορειου. εκλεισε το διμηνο, απο που τις παραλαμβανω;",service,yes,επιστροφη_πινακιδων,el,u051,σωστή: Αίτηση επιστροφής πινακίδων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση επιστροφής πινακίδων»
+
+https://eservices.heraklion.gr/e-services/municipal-police/aitisi-epistrofis-pinakidon.html"
+u051_no,"η δημοτικη αστυνομια ξεβιδωσε τις πινακιδες του φορτηγακιου μου για στασιμο σε σταση λεωφορειου. εκλεισε το διμηνο, απο που τις παραλαμβανω;",service,no,μη_επιστροφη_πινακιδων,el,u051,λάθος: Αίτηση μη παράδοσης πινακίδων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση μη παράδοσης πινακίδων»
+
+https://eservices.heraklion.gr/e-services/municipal-police/aitisi-mi-paradosis-pinakidon.html"
+u052_yes,Καλησπέρα σας. Ανοίγουμε ένα μικρό περίπτερο στη Λεωφόρο 62 Μαρτύρων και θα θέλαμε να βάζουμε έξω ένα ψυγείο με αναψυκτικά και μια σχάρα με περιοδικά. Τι άδεια χρειάζεται για όλη τη χρονιά;,service,yes,ετησια_αδεια_κοινοχρηστου_χωρου,el,u052,σωστή: Έκδοση ετήσιων αδειών κοινόχρηστων χώρων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Έκδοση ετήσιων αδειών κοινόχρηστων χώρων»
+
+https://eservices.heraklion.gr/e-services/economic-services/annual-public-places-permit-usage.html"
+u052_no,Καλησπέρα σας. Ανοίγουμε ένα μικρό περίπτερο στη Λεωφόρο 62 Μαρτύρων και θα θέλαμε να βάζουμε έξω ένα ψυγείο με αναψυκτικά και μια σχάρα με περιοδικά. Τι άδεια χρειάζεται για όλη τη χρονιά;,service,no,τροποποιηση_τετραγωνικων_κοινοχρηστου,el,u052,λάθος: Τροποποίηση τετραγωνικών κοινόχρηστου χώρου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Τροποποίηση τετραγωνικών κοινόχρηστου χώρου»
+
+https://eservices.heraklion.gr/e-services/tetragwnika-koinoxrhstou.html"
+u053_yes,"The square in front of our church has been covered in broken bottles and rubbish since the festival last weekend, and nobody has come to clean it! Who do I ask to get the square cleaned?",service,yes,καθαριοτητα_κοινοχρηστου_χωρου,en,u053,σωστή: Αίτημα για καθαριότητα κοινόχρηστου χώρου,"The service you need is:
+«Αίτημα για καθαριότητα κοινόχρηστου χώρου»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/cleanness/aitima-kathariotita-koinoxristou-xwrou.html"
+u053_no,"The square in front of our church has been covered in broken bottles and rubbish since the festival last weekend, and nobody has come to clean it! Who do I ask to get the square cleaned?",service,no,αιτημα_οδοκαθαρισμου,en,u053,λάθος: Αίτημα για οδοκαθαρισμό,"The service you need is:
+«Αίτημα για οδοκαθαρισμό»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/cleanness/aitima-odokathrismos.html"
+u054_yes,Τα παρτέρια στη νησίδα του δρόμου μας έχουν παρατηθεί εντελώς. Πώς ζητάμε από τον δήμο να τα περιποιηθεί και τι στοιχεία πρέπει να δώσουμε;,service,yes,καλλωπισμοσ_συντηρηση_κοινοχρηστων,el,u054,σωστή: Καλλωπισμός - Γενική συντήρηση σε κοινόχρηστους χώρους,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καλλωπισμός - Γενική συντήρηση σε κοινόχρηστους χώρους»
+
+https://eservices.heraklion.gr/e-services/technical-services/kalopismos-gen-syntirisi-koinoxristo-xoro.html"
+u054_no,Τα παρτέρια στη νησίδα του δρόμου μας έχουν παρατηθεί εντελώς. Πώς ζητάμε από τον δήμο να τα περιποιηθεί και τι στοιχεία πρέπει να δώσουμε;,service,no,παγκακια,el,u054,"λάθος: Αιτήματα για Συντήρηση και τοποθέτηση αστικού εξοπλισμού προαυλίων Χώρων σε Σχολεία (παγκάκια ,μπασκέτες ,παιχνίδια )","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αιτήματα για Συντήρηση και τοποθέτηση αστικού εξοπλισμού προαυλίων Χώρων σε Σχολεία (παγκάκια ,μπασκέτες ,παιχνίδια )»
+
+https://eservices.heraklion.gr/e-services/technical-services/aitimata-sintirisis-topothetisi-astikou-eksoplismou-proaulion-xoron-sxolia.html"
+u055_yes,Στο διπλανό χωράφι σηκώνουν τσιμεντένια αποθήκη χωρίς πινακίδα άδειας. Πού το καταγγέλλω;,service,yes,καταγγελια_αυθαιρετησ_κατασκευησ,el,u055,σωστή: Καταγγελία αυθαίρετης κατασκευής,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελία αυθαίρετης κατασκευής»
+
+https://eservices.heraklion.gr/e-services/town-planning/kataggelia-autheretis-kataskeuis.html"
+u055_no,Στο διπλανό χωράφι σηκώνουν τσιμεντένια αποθήκη χωρίς πινακίδα άδειας. Πού το καταγγέλλω;,service,no,καταγγελια_εμποδιων_οδοστρωματος,el,u055,λάθος: Καταγγελίες (Εμπόδια στο οδόστρωμα),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελίες (Εμπόδια στο οδόστρωμα)»
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-empodia-odostroma.html"
+u056_yes,Χθες το βράδυ μια παρέα έσπασε τα παγκάκια στο πάρκο της γειτονιάς και ξήλωσε τη βρύση με το πόσιμο νερό. Το είδαν πολλοί. Πού μπορώ να το καταγγείλω στον δήμο;,service,yes,καταγγελια_δολιοφθορων,el,u056,σωστή: Καταγγελία δολιοφθορών,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελία δολιοφθορών»
+
+https://eservices.heraklion.gr/e-services/technical-services/kataggelia-doliofthoras.html"
+u056_no,Χθες το βράδυ μια παρέα έσπασε τα παγκάκια στο πάρκο της γειτονιάς και ξήλωσε τη βρύση με το πόσιμο νερό. Το είδαν πολλοί. Πού μπορώ να το καταγγείλω στον δήμο;,service,no,βλαβες_αρδευτικων_δικτυων,el,u056,λάθος: Βλάβες αρδευτικών δικτύων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βλάβες αρδευτικών δικτύων»
+
+https://eservices.heraklion.gr/e-services/technical-services/blabes-ardeutikou-diktiou.html"
+u057_yes,"to palio ksenodoxio sthn paralia einai egataleleimeno apo to 2010, ta tzamia einai spasmena kai mazevonte atoma mesa ta vradia. pou kanw kataggelia?",service,yes,καταγγελια_εγκαταλελειμμενων_κτιριων,greeklish,u057,σωστή: Καταγγελίες (Εγκαταλελειμμένα κτίρια),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελίες (Εγκαταλελειμμένα κτίρια)»
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-ktiria.html"
+u057_no,"to palio ksenodoxio sthn paralia einai egataleleimeno apo to 2010, ta tzamia einai spasmena kai mazevonte atoma mesa ta vradia. pou kanw kataggelia?",service,no,παλαιοτητα_1955,greeklish,u057,λάθος: Πολεοδομία,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Πολεοδομία
+Τηλέφωνο: 2813 409343, 409328
+Email: poleodomia@heraklion.gr
+Διεύθυνση: Πλατεία Δασκαλογιάννη"
+u058_yes,Καλησπέρα σας. Κάθε μέρα στη γωνία του δρόμου μας ένας πλανόδιος πουλάει φρούτα από ένα φορτηγάκι και δεν φαίνεται να έχει καμία άδεια. Πού μπορώ να το αναφέρω;,service,yes,καταγγελια_λαικων_αγορων_εμποριου,el,u058,σωστή: Καταγγελία (Λαϊκές αγορές-Πλανόδιο-Υπαίθριο εμπόριο,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελία (Λαϊκές αγορές-Πλανόδιο-Υπαίθριο εμπόριο»
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-laikes.html"
+u058_no,Καλησπέρα σας. Κάθε μέρα στη γωνία του δρόμου μας ένας πλανόδιος πουλάει φρούτα από ένα φορτηγάκι και δεν φαίνεται να έχει καμία άδεια. Πού μπορώ να το αναφέρω;,service,no,καταγγελια_αλλα_θεματα,el,u058,λάθος: Καταγγελία για άλλα θέματα,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελία για άλλα θέματα»
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-gia-alla-themata.html"
+u059_yes,Τα μηχανάκια του ντελίβερι ανεβαίνουν κάθε βράδυ στον πεζόδρομο με ταχύτητα και κάποια στιγμή θα χτυπήσουν παιδί! Πού γίνεται καταγγελία γι' αυτό;,service,yes,καταγγελια_παραβιασης_κοκ,el,u059,σωστή: Καταγγελίες (Παραβάσεις Κ.Ο.Κ.),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελίες (Παραβάσεις Κ.Ο.Κ.)»
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-paravasis-kok.html"
+u059_no,Τα μηχανάκια του ντελίβερι ανεβαίνουν κάθε βράδυ στον πεζόδρομο με ταχύτητα και κάποια στιγμή θα χτυπήσουν παιδί! Πού γίνεται καταγγελία γι' αυτό;,service,no,καταγγελια_αλλα_θεματα,el,u059,λάθος: Καταγγελία για άλλα θέματα,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελία για άλλα θέματα»
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-gia-alla-themata.html"
+u060_yes,There are white silky nests full of caterpillars on the pine trees in the park next to the school. What details do I have to send so that someone comes to deal with them?,service,yes,καταπολεμηση_πιτυοκαμπησ,en,u060,σωστή: Αίτημα καταπολέμησης πιτυοκάμπης,"The service you need is:
+«Αίτημα καταπολέμησης πιτυοκάμπης»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/aitima-katapolemisis-pitiokampis.html"
+u060_no,There are white silky nests full of caterpillars on the pine trees in the park next to the school. What details do I have to send so that someone comes to deal with them?,service,no,πρασινο_δενδρα,en,u060,λάθος: Απομάκρυνση - κοπή δένδρων σε κοινόχρηστους χώρους,"Contact details for «Απομάκρυνση - κοπή δένδρων σε κοινόχρηστους χώρους»:
+Πράσινο Τηλ: 2810 289320 Διεύθυνση: Όαση (Κομμένο Μπεντένι) Email: prasino@heraklion.gr
+
+Source: https://eservices.heraklion.gr/e-services/technical-services/apomakrinsi-kopi-dentron-se-koinoxristous-xorous.html"
+u061_yes,"Τσουκνίδες και αγριάδα σε όλο το μήκος του πεζοδρομίου μας, δεν περνάει καρότσι. Ποιος τα ξεριζώνει;",service,yes,καταστροφη_ζιζανιων,el,u061,σωστή: Καταστροφή και απομάκρυνση ζιζανίων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταστροφή και απομάκρυνση ζιζανίων»
+
+https://eservices.heraklion.gr/e-services/technical-services/katastrofi-kai-apomakrinsi-zizanion.html"
+u061_no,"Τσουκνίδες και αγριάδα σε όλο το μήκος του πεζοδρομίου μας, δεν περνάει καρότσι. Ποιος τα ξεριζώνει;",service,no,παγκακια,el,u061,"λάθος: Αιτήματα για Συντήρηση και τοποθέτηση αστικού εξοπλισμού προαυλίων Χώρων σε Σχολεία (παγκάκια ,μπασκέτες ,παιχνίδια )","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αιτήματα για Συντήρηση και τοποθέτηση αστικού εξοπλισμού προαυλίων Χώρων σε Σχολεία (παγκάκια ,μπασκέτες ,παιχνίδια )»
+
+https://eservices.heraklion.gr/e-services/technical-services/aitimata-sintirisis-topothetisi-astikou-eksoplismou-proaulion-xoron-sxolia.html"
+u062_yes,"Σήμερα είδα ότι μου έκαναν κατάσχεση 600 ευρώ από τον λογαριασμό στην τράπεζα για χρέος στον δήμο, ενώ είχα κάνει ρύθμιση και πλήρωνα κανονικά τις δόσεις. Πού απευθύνομαι για να διορθωθεί αυτό;",service,yes,κατασχεσεις_οφειλων,el,u062,σωστή: Κατασχέσεις,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Κατασχέσεις»
+
+https://eservices.heraklion.gr/e-services/economic-services/katasxesis.html"
+u062_no,"Σήμερα είδα ότι μου έκαναν κατάσχεση 600 ευρώ από τον λογαριασμό στην τράπεζα για χρέος στον δήμο, ενώ είχα κάνει ρύθμιση και πλήρωνα κανονικά τις δόσεις. Πού απευθύνομαι για να διορθωθεί αυτό;",service,no,διαγραφη_οφειλης,el,u062,λάθος: Διαγραφή οφειλής,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Διαγραφή οφειλής»
+
+https://eservices.heraklion.gr/e-services/economic-services/diagrafi-ofilis.html"
+u063_yes,ta dentra sto pezodromio exoun megalwsei toso pou ta kladia mpenoun mesa sto mpalkoni mas. mporei na erthei kapios apo to dimo na ta kladepsei?,service,yes,κλαδεμα_κοινοχρηστων,greeklish,u063,σωστή: Κλάδεμα δένδρων σε κοινόχρηστους χώρους,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Κλάδεμα δένδρων σε κοινόχρηστους χώρους»
+
+https://eservices.heraklion.gr/e-services/technical-services/kladema-dentron-koinoxristous-xorous.html"
+u063_no,ta dentra sto pezodromio exoun megalwsei toso pou ta kladia mpenoun mesa sto mpalkoni mas. mporei na erthei kapios apo to dimo na ta kladepsei?,service,no,πρασινο_δενδρα,greeklish,u063,λάθος: Απομάκρυνση - κοπή δένδρων σε κοινόχρηστους χώρους,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Απομάκρυνση - κοπή δένδρων σε κοινόχρηστους χώρους»
+
+https://eservices.heraklion.gr/e-services/technical-services/apomakrinsi-kopi-dentron-se-koinoxristous-xorous.html"
+u064_yes,Καλησπέρα σας. Είμαι έγκυος στον έκτο μήνα και θα ήθελα να με δει μια μαία του δήμου για συμβουλές για τον τοκετό και τον θηλασμό. Πώς μπορώ να κλείσω ραντεβού;,service,yes,μαια,el,u064,σωστή: Επίσκεψη στη ΜΑΙΑ,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Επίσκεψη στη ΜΑΙΑ»
+
+https://eservices.heraklion.gr/e-services/iatreio/maia.html"
+u064_no,Καλησπέρα σας. Είμαι έγκυος στον έκτο μήνα και θα ήθελα να με δει μια μαία του δήμου για συμβουλές για τον τοκετό και τον θηλασμό. Πώς μπορώ να κλείσω ραντεβού;,service,no,αλλαγη_στοιχειων_τεκνου_δημοτολογιο,el,u064,"λάθος: Αλλαγή στοιχείων τέκνου λόγω υιοθεσίας, αναγνώρισης, πρόσληψης επωνύμου, πατρωνύμου και εγγραφή στα δημοτολόγια (με κωδικούς taxisnet)","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αλλαγή στοιχείων τέκνου λόγω υιοθεσίας, αναγνώρισης, πρόσληψης επωνύμου, πατρωνύμου και εγγραφή στα δημοτολόγια (με κωδικούς taxisnet)»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/change-personal-data-child-adoption.html"
+u065_yes,"Πριν από χρόνια μεταδημότευσα στην Αθήνα για τη δουλειά και τώρα που γύρισα θέλω να ξαναγίνω δημότης Ηρακλείου, όπου ήμουν γραμμένη από παιδί. Άλλα μου λένε στο ΚΕΠ κι άλλα στον δήμο! Τελικά τι κάνω;",service,yes,μεταδημοτευση_δημοτικοτητασ,el,u065,σωστή: Μεταδημότευση λόγω αρχικής δημοτικότητας,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Μεταδημότευση λόγω αρχικής δημοτικότητας»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/metadimoteusi-logo-arxis-dimotikotitas.html"
+u065_no,"Πριν από χρόνια μεταδημότευσα στην Αθήνα για τη δουλειά και τώρα που γύρισα θέλω να ξαναγίνω δημότης Ηρακλείου, όπου ήμουν γραμμένη από παιδί. Άλλα μου λένε στο ΚΕΠ κι άλλα στον δήμο! Τελικά τι κάνω;",service,no,μεταδημοτευση_αγαμου,el,u065,λάθος: Μεταδημότευση αγάμου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Μεταδημότευση αγάμου»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/metadimotefsi-unmarried.html"
+u066_yes,"I want to run for the municipal council in Heraklion, but I'm still registered as a citizen of another municipality. What documents do I need to transfer my registration so that I can be a candidate?",service,yes,μεταδημοτευση_εκλογεσ,en,u066,σωστή: Μεταδημότευση λόγω υποψηφιότητας σε εκλογές,"The service you need is:
+«Μεταδημότευση λόγω υποψηφιότητας σε εκλογές»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/municipal-roll/metadimoteusi-logo-ipopsifiotitas-ekloges.html"
+u066_no,"I want to run for the municipal council in Heraklion, but I'm still registered as a citizen of another municipality. What documents do I need to transfer my registration so that I can be a candidate?",service,no,μεταδημοτευση_δημοτικοτητασ,en,u066,λάθος: Μεταδημότευση λόγω αρχικής δημοτικότητας,"The service you need is:
+«Μεταδημότευση λόγω αρχικής δημοτικότητας»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/municipal-roll/metadimoteusi-logo-arxis-dimotikotitas.html"
+u067_yes,Ο σύζυγός μου είναι δημότης Ηρακλείου κι εγώ είμαι γραμμένη στα Χανιά. Πώς μεταφέρομαι στον δήμο του;,service,yes,μεταδημοτευση_συζυγου,el,u067,σωστή: Μεταδημότευση της/του συζύγου (λόγω γάμου ή συμφώνου συμβίωσης όταν ένας από τους δύο είναι ήδη δημότης),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Μεταδημότευση της/του συζύγου (λόγω γάμου ή συμφώνου συμβίωσης όταν ένας από τους δύο είναι ήδη δημότης)»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/metadimoteusi-suzigou.html"
+u067_no,Ο σύζυγός μου είναι δημότης Ηρακλείου κι εγώ είμαι γραμμένη στα Χανιά. Πώς μεταφέρομαι στον δήμο του;,service,no,μεταδημοτευση_αγαμου,el,u067,λάθος: Μεταδημότευση αγάμου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Μεταδημότευση αγάμου»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/metadimotefsi-unmarried.html"
+u068_yes,"Από τότε που έβαλαν τους κάδους ακριβώς κάτω από το παράθυρο της κρεβατοκάμαράς μας, δεν κοιμόμαστε από τη μυρωδιά και τον θόρυβο τα ξημερώματα. Γίνεται να τους πάει ο δήμος λίγα μέτρα πιο κάτω;",service,yes,μετακινηση_τοποθετηση_καδων,el,u068,"σωστή: Μετακίνηση, μεταφορά και τοποθέτηση κάδων απορριμάτων και ανακύκλωσης","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Μετακίνηση, μεταφορά και τοποθέτηση κάδων απορριμάτων και ανακύκλωσης»
+
+https://eservices.heraklion.gr/e-services/cleanness/metakinisi-metafora-topothetisi-kadwn.html"
+u068_no,"Από τότε που έβαλαν τους κάδους ακριβώς κάτω από το παράθυρο της κρεβατοκάμαράς μας, δεν κοιμόμαστε από τη μυρωδιά και τον θόρυβο τα ξημερώματα. Γίνεται να τους πάει ο δήμος λίγα μέτρα πιο κάτω;",service,no,επισκευη_αντικατασταση_καδων_απορριμματων,el,u068,λάθος: Επισκευή και αντικατάσταση κάδων απορριμάτων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Επισκευή και αντικατάσταση κάδων απορριμάτων»
+
+https://eservices.heraklion.gr/e-services/cleanness/episkeuh-kai-antikatastash-kadwn.html"
+u069_yes,στην κακοκαιρια της προηγουμενης εβδομαδας ο αερας πηρε τα κεραμιδια απο τη σκεπη μας και μπηκαν νερα παντου. δινει ο δημος καποια ενισχυση σε οσους χτυπηθηκαν;,service,yes,οικονομικη_ενισχυση_πληγεντεσ,el,u069,σωστή: Αίτηση χορήγησης οικονομικής ενίσχυσης στους πληγέντες του Δήμου Ηρακλείου για τη φυσική καταστροφή της .../.../20...,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση χορήγησης οικονομικής ενίσχυσης στους πληγέντες του Δήμου Ηρακλείου για τη φυσική καταστροφή της .../.../20...»
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-xorigisis-oik-enisx-pligentes-dimou.html"
+u069_no,στην κακοκαιρια της προηγουμενης εβδομαδας ο αερας πηρε τα κεραμιδια απο τη σκεπη μας και μπηκαν νερα παντου. δινει ο δημος καποια ενισχυση σε οσους χτυπηθηκαν;,service,no,αιτηση_βλαβης_οδοστρωματος,el,u069,λάθος: Αίτηση για βλάβη στο οδόστρωμα,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση για βλάβη στο οδόστρωμα»
+
+https://eservices.heraklion.gr/e-services/technical-services/aitisi-gia-blabi-sto-odostroma.html"
+u070_yes,Kalispera sas. Sthn paidikh xara tou parkou ths geitonias mas h mia kounia einai spasmenh kai to fraxti exei pesei. Tha mporousate na steilete kapoion na ta episkeuasei?,service,yes,παιδικες_χαρες,greeklish,u070,"σωστή: Συντήρηση Υπαίθριων Χώρων (παιδικές χαρές,πάρκα)","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Συντήρηση Υπαίθριων Χώρων (παιδικές χαρές,πάρκα)»
+
+https://eservices.heraklion.gr/e-services/technical-services/aitimata-syntirisi-ipethrion-xoron.html"
+u070_no,Kalispera sas. Sthn paidikh xara tou parkou ths geitonias mas h mia kounia einai spasmenh kai to fraxti exei pesei. Tha mporousate na steilete kapoion na ta episkeuasei?,service,no,αδεια_τοποθετηση_περιγραξη_οδοστρωματοσ,greeklish,u070,"λάθος: Χορήγηση άδειας χρήσης κοινόχρηστου χώρου για τοποθέτηση περίφραξης σε πεζοδρόμια, πεζόδρομους και πλατείες","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας χρήσης κοινόχρηστου χώρου για τοποθέτηση περίφραξης σε πεζοδρόμια, πεζόδρομους και πλατείες»
+
+https://eservices.heraklion.gr/e-services/technical-services/xrisi-koinoxristou-xorou-perifraksi.html"
+u071_yes,"Μου έκοψαν κλήση για διπλοπαρκάρισμα, εντάξει, έφταιγα. Αλλά στο χαρτί δεν γράφει πουθενά πόσο είναι το πρόστιμο ούτε πού πρέπει να πάω! Ποιο γραφείο του δήμου ασχολείται με τις κλήσεις;",service,yes,παραβασεις_κοκ_προστιμα,el,u071,σωστή: Παραβάσεις ΚΟΚ και πρόστιμα,"Στοιχεία επικοινωνίας για «Παραβάσεις ΚΟΚ και πρόστιμα»:
+Τμήμα Ελέγχου Προσόδων - Κλήσεις
+Διεύθυνση: Αγίου Τίτου 1, Λότζια
+Τηλ: 2813-409138, 409426, 409434
+Email: eispraxeis@heraklion.gr
+
+Πηγή: https://eservices.heraklion.gr/e-services/economic-services/kok-violations.html"
+u071_no,"Μου έκοψαν κλήση για διπλοπαρκάρισμα, εντάξει, έφταιγα. Αλλά στο χαρτί δεν γράφει πουθενά πόσο είναι το πρόστιμο ούτε πού πρέπει να πάω! Ποιο γραφείο του δήμου ασχολείται με τις κλήσεις;",service,no,ενσταση_παρανομης_σταθμευσης,el,u071,λάθος: Κατάθεση Ένστασης - Αντίρρησης για παράνομη στάθμευση,"Στοιχεία επικοινωνίας για «Κατάθεση Ένστασης - Αντίρρησης για παράνομη στάθμευση»:
+Δημοτική Αστυνομία
+Τηλ: 2813 409500
+Διεύθυνση: Σοφοκλή Βενιζέλου και Χαρκούτση (Παλιά Λαχαναγορά)
+Email: dastynomia@heraklion.gr
+
+Πηγή: https://eservices.heraklion.gr/e-services/municipal-police/katathesi-enstasis-antirisis-gia-paranomi-stathmeusi.html"
+u072_yes,Το πανεπιστήμιο στην Ολλανδία μού ζητάει πιστοποιητικό γέννησης για την εγγραφή. Τι χρειάζομαι για να το βγάλω από τον δήμο;,service,yes,πιστοποιητικο_γεννησης,el,u072,σωστή: Χορήγηση Πιστοποιητικού Γέννησης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση Πιστοποιητικού Γέννησης»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/xorigisi-pistopoiitikou-genisis.html"
+u072_no,Το πανεπιστήμιο στην Ολλανδία μού ζητάει πιστοποιητικό γέννησης για την εγγραφή. Τι χρειάζομαι για να το βγάλω από τον δήμο;,service,no,δημοτολογιο,el,u072,λάθος: Δημοτολόγιο,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Δημοτολόγιο
+Τηλέφωνο: 2813 409327, 409350
+Email: dhmotologio@heraklion.gr
+Διεύθυνση: Πλατεία Δασκαλογιάννη"
+u073_yes,"Need a document showing my marital status and my children, for a job abroad. Where do I get it?",service,yes,πιστοποιητικο_οικογενειακης_καταστασης,en,u073,σωστή: Χορήγηση Πιστοποιητικού Οικογενειακής Κατάστασης,"The service you need is:
+«Χορήγηση Πιστοποιητικού Οικογενειακής Κατάστασης»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/municipal-roll/xorigisi-pistopoiitikou-oikog-katastasis.html"
+u073_no,"Need a document showing my marital status and my children, for a job abroad. Where do I get it?",service,no,βεβαιωση_κατοικιας,en,u073,λάθος: Βεβαίωση Μόνιμης Κατοικίας Δημότη Ηρακλείου,"The service you need is:
+«Βεβαίωση Μόνιμης Κατοικίας Δημότη Ηρακλείου»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/municipal-roll/bebeosi-monimis-katoikias-dimoti.html"
+u074_yes,"Παίρνω το ελάχιστο εγγυημένο εισόδημα και η μητέρα μου στον Πειραιά είναι άρρωστη, οπότε πρέπει να πηγαίνω συχνά. Έμαθα ότι με ένα χαρτί από τον δήμο μπορώ να ταξιδεύω δωρεάν με το πλοίο. Τι χρειάζεται για να το πάρω;",service,yes,πιστοποιητικο_οικονομικησ_αδυναμιασ,el,u074,σωστή: Χορήγηση πιστοποιητικού οικονομικής αδυναμίας,"Για «Χορήγηση πιστοποιητικού οικονομικής αδυναμίας» χρειάζεστε:
+• Κωδικούς taxisnet
+• Προσωπικά στοιχεία όπως Α.Δ.Τ., Α.Φ.Μ., κ.α.
+Έγγραφα
+• Έγκριση ΚΕΑ (Σε περίπτωση που δεν έχετε την Έγκριση ΚΕΑ επισυνάψτε την Αίτηση ΚΕΑ).
+
+Πηγή: https://eservices.heraklion.gr/e-services/epidomatikh-politikh/xorigisi-pistop-oik-adinamias.html"
+u074_no,"Παίρνω το ελάχιστο εγγυημένο εισόδημα και η μητέρα μου στον Πειραιά είναι άρρωστη, οπότε πρέπει να πηγαίνω συχνά. Έμαθα ότι με ένα χαρτί από τον δήμο μπορώ να ταξιδεύω δωρεάν με το πλοίο. Τι χρειάζεται για να το πάρω;",service,no,εκδοση_δημοτικης_ενημεροτητας,el,u074,λάθος: Έκδοση δημοτικής ενημερότητας,"Για «Έκδοση δημοτικής ενημερότητας» χρειάζεστε:
+• Κωδικούς taxisnet
+• Α.Φ.Μ.
+
+Πηγή: https://eservices.heraklion.gr/e-services/economic-services/ekdosi-dhm-enhmerotitas.html"
+u075_yes,η κορη μου ειναι 9 χρονων και δεν εχει ακομα ταυτοτητα. για την εκδρομη του σχολειου με το πλοιο ζητανε ενα χαρτι με φωτογραφια που να δειχνει ποια ειναι. απο που το βγαζουμε;,service,yes,πιστοποιητικο_ταυτοπροσωπιασ_ανηλικων,el,u075,σωστή: Πιστοποιητικό Ταυτοπροσωπίας Ανηλίκων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Πιστοποιητικό Ταυτοπροσωπίας Ανηλίκων»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/certrification-of-identity.html"
+u075_no,η κορη μου ειναι 9 χρονων και δεν εχει ακομα ταυτοτητα. για την εκδρομη του σχολειου με το πλοιο ζητανε ενα χαρτι με φωτογραφια που να δειχνει ποια ειναι. απο που το βγαζουμε;,service,no,πιστοποιητικο_οικογενειακης_καταστασης,el,u075,λάθος: Χορήγηση Πιστοποιητικού Οικογενειακής Κατάστασης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση Πιστοποιητικού Οικογενειακής Κατάστασης»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/xorigisi-pistopoiitikou-oikog-katastasis.html"
+u076_yes,"Καλημέρα σας. Στην ταυτότητά μου το επώνυμο είναι «Μαρκάκη», ενώ στο πτυχίο μου γράφει «Μαρκάκη-Λουλάκη». Η υπηρεσία όπου διορίζομαι ζητάει έγγραφο ότι πρόκειται για το ίδιο πρόσωπο. Πώς μπορώ να το εκδώσω;",service,yes,πιστοποιητικο_ταυτοπροσωπιασ_ενηλικων,el,u076,σωστή: Πιστοποιητικό Ταυτοπροσωπίας για Ενήλικα,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Πιστοποιητικό Ταυτοπροσωπίας για Ενήλικα»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/certification-of-identity-ekloges.html"
+u076_no,"Καλημέρα σας. Στην ταυτότητά μου το επώνυμο είναι «Μαρκάκη», ενώ στο πτυχίο μου γράφει «Μαρκάκη-Λουλάκη». Η υπηρεσία όπου διορίζομαι ζητάει έγγραφο ότι πρόκειται για το ίδιο πρόσωπο. Πώς μπορώ να το εκδώσω;",service,no,δημοτολογιο,el,u076,λάθος: Δημοτολόγιο,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Δημοτολόγιο
+Τηλέφωνο: 2813 409327, 409350
+Email: dhmotologio@heraklion.gr
+Διεύθυνση: Πλατεία Δασκαλογιάννη"
+u077_yes,Pigame Savvato prwi gia laiki sth Nea Alikarnassos kai den ypirxe tipota!! Telika poia mera ginetai h laiki ekei kai se poio dromo?,service,yes,πληροφοριες_λαικων_αγορων,greeklish,u077,σωστή: Λαϊκές Αγορές: Ημέρες και οδοί λειτουργίας στον Δήμο Ηρακλείου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Λαϊκές Αγορές: Ημέρες και οδοί λειτουργίας στον Δήμο Ηρακλείου»
+
+https://eservices.heraklion.gr/e-services/laikes-agores/laikes-agores-hrakleiou.html"
+u077_no,Pigame Savvato prwi gia laiki sth Nea Alikarnassos kai den ypirxe tipota!! Telika poia mera ginetai h laiki ekei kai se poio dromo?,service,no,καταγγελια_λαικων_αγορων_εμποριου,greeklish,u077,λάθος: Καταγγελία (Λαϊκές αγορές-Πλανόδιο-Υπαίθριο εμπόριο,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελία (Λαϊκές αγορές-Πλανόδιο-Υπαίθριο εμπόριο»
+
+https://eservices.heraklion.gr/e-services/municipal-police/kataggelia-laikes.html"
+u078_yes,"Μένω στην παλιά πόλη, μέσα στα τείχη, και δεν βρίσκω ποτέ πού να παρκάρω. Άκουσα ότι οι κάτοικοι εδώ παίρνουν κάρτα για να σταθμεύουν σε ειδικές θέσεις. Τι δικαιολογητικά θέλει;",service,yes,σημα_σταθμευσης_κατοικου,el,u078,σωστή: Αίτηση για διάθεση σήματος στάθμευσης μονίμου κατοίκου,"Για «Αίτηση για διάθεση σήματος στάθμευσης μονίμου κατοίκου» χρειάζεστε:
+• Κωδικοί taxisnet
+
+Πηγή: https://eservices.heraklion.gr/e-services/technical-services/parking-signal.html"
+u078_no,"Μένω στην παλιά πόλη, μέσα στα τείχη, και δεν βρίσκω ποτέ πού να παρκάρω. Άκουσα ότι οι κάτοικοι εδώ παίρνουν κάρτα για να σταθμεύουν σε ειδικές θέσεις. Τι δικαιολογητικά θέλει;",service,no,αιτηση_παραχωρησης_αποκλειστικης_θεσης_σταθμευσης_αμεα,el,u078,λάθος: Χορήγηση θέσης στάθμευσης για ΑMΕΑ,"Για «Χορήγηση θέσης στάθμευσης για ΑMΕΑ» χρειάζεστε:
+• Κωδικοί taxisnet
+• Αντίγραφο του Δελτίου Στάθμευσης για ΑΜΕΑ του ΠΔ 241/2005, το οποίο είναι σε ισχύ (Εκδίδεται από το Μηχανολογικό 2813 410 420)
+• Αποδεικτικό διεύθυνσης κατοικίας (Ε1 ή βεβαίωση μόνιμης κατοικίας ή μισθωτήριο ή πρόσφατος λογαριασμός ΔΕΗ/ΕΥΔΑΠ κλπ.)
+• Αντίγραφο άδειας οδήγησης του οδηγού του αυτοκινήτου (ή του κηδεμόνα ΑΜΕΑ που λειτουργεί ως βασικός εξυπηρετητής του ΑΜΕΑ)
+• Υπεύθυνη δήλωση του δικαιούχου στην οποία να δηλώνονται τα εξής: Ότι ο ενδιαφερόμενος ή άλλο μέλος της οικογένειας του δεν διαθέτει θέση στάθμευσης σε πρασιά, πυλωτή, κλειστό χώρο στάθμευσης ή ακάλυπτο χώρο της οικίας του. Ότι δεν έχει ζητηθεί θέση στάθμευσης για το ίδιο άτομο-όχημα σε άλλη περιοχή. Ότι θα ενημερώνει την Υπηρεσία για οποιαδήποτε μεταβολή σχετική με τη χορήγηση της θέσης κατά το διάστημα παραχώρησης. Ότι η θέση στάθμευσης δεν αποτελεί ιδιοκτησία του δικαιούχου επί δημοσίου ή ιδιωτικού χώρου, δεν έχει άλλο δικαίωμα χρήσης πέραν της στάθμευσης του δηλωθέντος οχήματος και δεν μεταβιβάζεται σε τρίτους.
+• Ότι ο ενδιαφερόμενος ή άλλο μέλος της οικογένειας του δεν διαθέτει θέση στάθμευσης σε πρασιά, πυλωτή, κλειστό χώρο στάθμευσης ή ακάλυπτο χώρο της οικίας του.
+• Ότι δεν έχει ζητηθεί θέση στάθμευσης για το ίδιο άτομο-όχημα σε άλλη περιοχή.
+• Ότι θα ενημερώνει την Υπηρεσία για οποιαδήποτε μεταβολή σχετική με τη χορήγηση της θέσης κατά το διάστημα παραχώρησης.
+• Ότι η θέση στάθμευσης δεν αποτελεί ιδιοκτησία του δικαιούχου επί δημοσίου ή ιδιωτικού χώρου, δεν έχει άλλο δικαίωμα χρήσης πέραν της στάθμευσης του δηλωθέντος οχήματος και δεν μεταβιβάζεται σε τρίτους.
+
+Πηγή: https://eservices.heraklion.gr/e-services/technical-services/xorigisi-thesis-stathmeusis-AMEA.html"
+u079_yes,Ο αέρας έσπασε ένα μεγάλο κλαδί από τον ευκάλυπτο και κρέμεται πάνω από το πεζοδρόμιο. Ποιος έρχεται να το κατεβάσει;,service,yes,σπασμενα_κλαδια_δεντρου,el,u079,σωστή: Σπασμένα κλαδιά δέντρου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Σπασμένα κλαδιά δέντρου»
+
+https://eservices.heraklion.gr/e-services/technical-services/spasmena-kladia-dentrou.html"
+u079_no,Ο αέρας έσπασε ένα μεγάλο κλαδί από τον ευκάλυπτο και κρέμεται πάνω από το πεζοδρόμιο. Ποιος έρχεται να το κατεβάσει;,service,no,πρασινο_δενδρα,el,u079,λάθος: Απομάκρυνση - κοπή δένδρων σε κοινόχρηστους χώρους,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Απομάκρυνση - κοπή δένδρων σε κοινόχρηστους χώρους»
+
+https://eservices.heraklion.gr/e-services/technical-services/apomakrinsi-kopi-dentron-se-koinoxristous-xorous.html"
+u080_yes,"We moved into a flat in Heraklion last year and just noticed that the municipal charges on our electricity bill are calculated for 120 square metres, but the flat is only 85. How do we get this corrected?",service,yes,ταπ_τελη_φωτισμου_καθαριοτητας,en,u080,σωστή: ΤΑΠ - Τέλη Φωτισμού και Καθαριότητας,"The service you need is:
+«ΤΑΠ - Τέλη Φωτισμού και Καθαριότητας»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/town-planning/e-tap.html"
+u080_no,"We moved into a flat in Heraklion last year and just noticed that the municipal charges on our electricity bill are calculated for 120 square metres, but the flat is only 85. How do we get this corrected?",service,no,βεβαιωση_παρακρατησης_φορου_προμηθευτων,en,u080,λάθος: Βεβαίωση παρακράτησης φόρου (για προμηθευτές),"The service you need is:
+«Βεβαίωση παρακράτησης φόρου (για προμηθευτές)»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/economic-services/bebeosi-parakratisis-forou.html"
+u081_yes,ο δημαρχος παντρευει και Σαββατοκυριακα; θελουμε πολιτικο γαμο στις 17 Μαιου και τα χαρτια μας ειναι ετοιμα. τι αιτηση κανουμε;,service,yes,τελεση_πολιτικου_γαμου,el,u081,σωστή: Αίτηση Τέλεσης Πολιτικού Γάμου μετά την έκδοση των αδειών,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση Τέλεσης Πολιτικού Γάμου μετά την έκδοση των αδειών»
+
+https://eservices.heraklion.gr/e-services/civil-marriages/marriage.html"
+u081_no,ο δημαρχος παντρευει και Σαββατοκυριακα; θελουμε πολιτικο γαμο στις 17 Μαιου και τα χαρτια μας ειναι ετοιμα. τι αιτηση κανουμε;,service,no,αδεια_πολιτικου_γαμου_ελληνες,el,u081,λάθος: Άδεια Πολιτικού Γάμου για Έλληνες Πολίτες,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Άδεια Πολιτικού Γάμου για Έλληνες Πολίτες»
+
+https://eservices.heraklion.gr/e-services/civil-marriages/gamoi.html"
+u082_yes,"Καλησπέρα σας. Θα θέλαμε να παρακαλέσουμε να μπει μια κολόνα με φως στο στενό πίσω από το γυμνάσιο, που το βράδυ είναι κατασκότεινο και τα παιδιά φοβούνται να περάσουν.",service,yes,τοποθετηση_δημοτικου_φωτισμου,el,u082,σωστή: Τοποθέτηση Φωτιστικών Σωμάτων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Τοποθέτηση Φωτιστικών Σωμάτων»
+
+https://eservices.heraklion.gr/e-services/technical-services/topothetisi-fotistikon-somaton.html"
+u082_no,"Καλησπέρα σας. Θα θέλαμε να παρακαλέσουμε να μπει μια κολόνα με φως στο στενό πίσω από το γυμνάσιο, που το βράδυ είναι κατασκότεινο και τα παιδιά φοβούνται να περάσουν.",service,no,βλαβη_φωτεινων_σηματοδοτων,el,u082,λάθος: Βλάβες σε Φωτεινούς Σηματοδότες,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βλάβες σε Φωτεινούς Σηματοδότες»
+
+https://eservices.heraklion.gr/e-services/technical-services/blabes-se-fotinous-simatodotes.html"
+u083_yes,"Exw hdh adeia gia 20 tetragwnika me trapezakia ekso apo to mpar alla to kalokairi den ftanoun! Pws zitaw na mou dwsete parapanw xwro mexri to telos ths xronias, xwris na perimenw mhnes?",service,yes,τροποποιηση_τετραγωνικων_κοινοχρηστου,greeklish,u083,σωστή: Τροποποίηση τετραγωνικών κοινόχρηστου χώρου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Τροποποίηση τετραγωνικών κοινόχρηστου χώρου»
+
+https://eservices.heraklion.gr/e-services/tetragwnika-koinoxrhstou.html"
+u083_no,"Exw hdh adeia gia 20 tetragwnika me trapezakia ekso apo to mpar alla to kalokairi den ftanoun! Pws zitaw na mou dwsete parapanw xwro mexri to telos ths xronias, xwris na perimenw mhnes?",service,no,ετησια_αδεια_κοινοχρηστου_χωρου,greeklish,u083,λάθος: Έκδοση ετήσιων αδειών κοινόχρηστων χώρων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Έκδοση ετήσιων αδειών κοινόχρηστων χώρων»
+
+https://eservices.heraklion.gr/e-services/economic-services/annual-public-places-permit-usage.html"
+u084_yes,Η περιοχή όπου έχουμε το χωράφι μπαίνει στο σχέδιο πόλης και μας είπαν να καταθέσουμε τα στοιχεία και τα συμβόλαιά του για τη μελέτη. Τι χαρτιά χρειάζονται;,service,yes,υποολη_δηλωσησ_ιδιοκτησιασ_πολεοδομικη_μελετη,el,u084,σωστή: Υποβολή δήλωσης ιδιοκτησίας σε πολεοδομική μελέτη,"Για «Υποβολή δήλωσης ιδιοκτησίας σε πολεοδομική μελέτη» χρειάζεστε:
+• Κωδικούς taxisnet
+• Στοιχεία Ιδιοκτήτη
+• Στοιχεία Ιδιοκτησίας (Τρόπος κτήσης ακινήτου, Στοιχεία Συμβολαίου, Επιφάνεια ιδιοκτησίας, Τοποθεσία ακινήτου και Ονοματεπώνυμο όμορων ιδιοκτητών)
+• Είδος περίφραξης
+
+Πηγή: https://eservices.heraklion.gr/e-services/town-planning/upoboli-dilosis-idioktisias-poleodomiki-meleti-.html"
+u084_no,Η περιοχή όπου έχουμε το χωράφι μπαίνει στο σχέδιο πόλης και μας είπαν να καταθέσουμε τα στοιχεία και τα συμβόλαιά του για τη μελέτη. Τι χαρτιά χρειάζονται;,service,no,εκτος_σχεδιου,el,u084,λάθος: Πολεοδομία,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Πολεοδομία
+Τηλέφωνο: 2813 409343, 409328
+Email: poleodomia@heraklion.gr
+Διεύθυνση: Πλατεία Δασκαλογιάννη"
+u085_yes,"Οικόπεδο σε πλαγιά, ο αρχιτέκτονας θέλει επίσημη βεβαίωση για το πόσα μέτρα πάνω από τη θάλασσα είναι. Πού τη βγάζω;",service,yes,υψομετρο,el,u085,σωστή: Βεβαίωση Υψομέτρου,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βεβαίωση Υψομέτρου»
+
+https://eservices.heraklion.gr/e-services/town-planning/bebeosi-ypsometrou.html"
+u085_no,"Οικόπεδο σε πλαγιά, ο αρχιτέκτονας θέλει επίσημη βεβαίωση για το πόσα μέτρα πάνω από τη θάλασσα είναι. Πού τη βγάζω;",service,no,βεβαιωση_ορων_δομησης,el,u085,λάθος: Πολεοδομία,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Πολεοδομία
+Τηλέφωνο: 2813 409343, 409328
+Email: poleodomia@heraklion.gr
+Διεύθυνση: Πλατεία Δασκαλογιάννη"
+u086_yes,I lost my job two years ago and no longer have any health insurance. I need medicine for my diabetes every month and I can't afford it anymore. Does the municipality help uninsured people get their medicine for free?,service,yes,φαρμακευτικη_περιθαλψη,en,u086,σωστή: Αίτηση - ΥΔ για παροχή δωρεάν φαρμακευτικής περίθαλψης σε ανασφάλιστου,"The service you need is:
+«Αίτηση - ΥΔ για παροχή δωρεάν φαρμακευτικής περίθαλψης σε ανασφάλιστου»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-yd-paroxi-farmakeu-perithalpsi.html"
+u086_no,I lost my job two years ago and no longer have any health insurance. I need medicine for my diabetes every month and I can't afford it anymore. Does the municipality help uninsured people get their medicine for free?,service,no,αιτηση_ιατρονοσηλευτικης_φροντιδας_κατ_οικον,en,u086,λάθος: Αίτηση για Ιατρονοσηλευτική κατ'οίκον,"The service you need is:
+«Αίτηση για Ιατρονοσηλευτική κατ'οίκον»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-iatronosileutiki-kat-oikon.html"
+u087_yes,"το πεζοδρομιο της οδου μας ειναι εντελως γυμνο, χωρις ουτε ενα δεντρο. μπορουμε να ζητησουμε απο τον δημο να φυτεψει καποια;",service,yes,φυτευση_κοινοχρηστων,el,u087,σωστή: Φύτευση σε κοινόχρηστους χώρους,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Φύτευση σε κοινόχρηστους χώρους»
+
+https://eservices.heraklion.gr/e-services/technical-services/fiteusi-se-koinoxristo-xoro.html"
+u087_no,"το πεζοδρομιο της οδου μας ειναι εντελως γυμνο, χωρις ουτε ενα δεντρο. μπορουμε να ζητησουμε απο τον δημο να φυτεψει καποια;",service,no,πρασινο_δενδρα,el,u087,λάθος: Απομάκρυνση - κοπή δένδρων σε κοινόχρηστους χώρους,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Απομάκρυνση - κοπή δένδρων σε κοινόχρηστους χώρους»
+
+https://eservices.heraklion.gr/e-services/technical-services/apomakrinsi-kopi-dentron-se-koinoxristous-xorous.html"
+u088_yes,Καλημέρα σας. Οι μουριές στο πεζοδρόμιο μπροστά στο σπίτι μας έχουν γεμίσει μαύρες κηλίδες στα φύλλα και ξεραίνονται. Μήπως είναι κάποια αρρώστια; Μπορεί να τις δει κάποιος από τον δήμο;,service,yes,φυτουγεια,el,u088,σωστή: Προβλήματα φυτοϋγείας,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Προβλήματα φυτοϋγείας»
+
+https://eservices.heraklion.gr/e-services/technical-services/problimata-fitoigias.html"
+u088_no,Καλημέρα σας. Οι μουριές στο πεζοδρόμιο μπροστά στο σπίτι μας έχουν γεμίσει μαύρες κηλίδες στα φύλλα και ξεραίνονται. Μήπως είναι κάποια αρρώστια; Μπορεί να τις δει κάποιος από τον δήμο;,service,no,καταπολεμηση_πιτυοκαμπησ,el,u088,λάθος: Αίτημα καταπολέμησης πιτυοκάμπης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτημα καταπολέμησης πιτυοκάμπης»
+
+https://eservices.heraklion.gr/e-services/technical-services/aitima-katapolemisis-pitiokampis.html"
+u089_yes,Τρεις μέρες προσπαθώ να βγάλω τη ληξιαρχική πράξη γέννησης του γιου μου και κανείς δεν σηκώνει το τηλέφωνο! Γίνεται επιτέλους να τη βγάλω ηλεκτρονικά;,service,yes,χορηγηση_αντιγραφου_ληξιαρχικης_πραξης_γεννησης,el,u089,σωστή: Χορήγηση αντιγράφου Ληξιαρχικής Πράξης Γεννήσεως,"Ναι, η υπηρεσία «Χορήγηση αντιγράφου Ληξιαρχικής Πράξης Γεννήσεως» γίνεται ηλεκτρονικά:
+https://eservices.heraklion.gr/e-services/register/liksiarxikis-praksis-genisis.html
+Εναλλακτικά, υπάρχει και μέσω gov.gr."
+u089_no,Τρεις μέρες προσπαθώ να βγάλω τη ληξιαρχική πράξη γέννησης του γιου μου και κανείς δεν σηκώνει το τηλέφωνο! Γίνεται επιτέλους να τη βγάλω ηλεκτρονικά;,service,no,μεταβολες_ληξιαρχικων_πραξεων,el,u089,λάθος: Μεταβολές Ληξιαρχικών Πράξεων(άρθρο 14 ν. 344/1976),"Όχι. Η υπηρεσία «Μεταβολές Ληξιαρχικών Πράξεων(άρθρο 14 ν. 344/1976)» παρέχεται μόνο με φυσική παρουσία στα γραφεία του Δήμου.
+
+Ληξιαρχείο Δημοτικής Ενότητας Ηρακλείου
+Ληξίαρχος: Στυλιανή Αργυράκη
+Διεύθυνση: Πλ. Δασκαλογίαννη - Τ.Κ. 71201 Ηράκλειο
+Τηλ: 2813409397
+Πληροφορίες - Ραντεβού: 2813409386
+Email: lixiarxio@heraklion.gr
+Ληξιαρχείο Δημοτικής Ενότητας Νέας Αλικαρνασσού
+Ληξίαρχος: Δέσποινα Καρατσάλη
+Διεύθυνση: Διονυσίου 13Α – Ν. Αλικαρνασσός
+Τηλ: 2813409832
+Email: lixiarxio_alikarnassou@heraklion.gr
+Ληξιαρχείο Δημοτικής Ενότητας Γοργολαΐνη
+Ληξίαρχος: Γεώργιος Χατζάκης
+Διεύθυνση: Άγιος Μύρων Ηρακλείου
+Τηλ: 2813400020
+Email: gorgolaini@heraklion.gr
+Ληξιαρχείο Δημοτικής Ενότητας Παλιανής
+Ληξίαρχος: Αικατερίνη Παπαδάκη
+Διεύθυνση: Βενεράτο - Τ.Κ. 70003
+Τηλ: 2813400813
+Email: paliani@heraklion.gr
+Ληξιαρχείο Δημοτικής Ενότητας Τεμένους
+Ληξίαρχος: Στυλιανή Μαρτιμιανάκη
+Διεύθυνση: Προφήτης Ηλίας
+Τηλ: 2813400507
+Email: temenos@heraklion.gr , d.temenous@kep.gov.gr
+
+Πηγή: https://eservices.heraklion.gr/e-services/register/metaboles.html"
+u090_yes,"Eixa troxaio se mia diastavrosh kai h asfaleia zhtaei xarti apo ton dhmo pou na leei poios dromos eixe proteraiothta, dhladh an yphrxe pinakida STOP. Ti prepei na epishnapsw sthn aithsh?",service,yes,χορηγηση_βεβαιωσης_σημανσης_οδων,greeklish,u090,σωστή: Χορήγηση βεβαίωσης σήμανσης οδών,"The service you need is:
+«Χορήγηση βεβαίωσης σήμανσης οδών»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/xorigisi-bebeosis-simansis-odon.html"
+u090_no,"Eixa troxaio se mia diastavrosh kai h asfaleia zhtaei xarti apo ton dhmo pou na leei poios dromos eixe proteraiothta, dhladh an yphrxe pinakida STOP. Ti prepei na epishnapsw sthn aithsh?",service,no,παλαιοτητα_οδου,greeklish,u090,λάθος: Πολεοδομία,"This request cannot be submitted online.
+
+Department: Πολεοδομία
+Phone: 2813 409343, 409328
+Email: poleodomia@heraklion.gr
+Address: Πλατεία Δασκαλογιάννη"
+u091_yes,"Διαγωνισμός ομορφιάς για γάτες με κριτές, σε αίθουσα ξενοδοχείου στο Ηράκλειο. Χρειάζεται άδεια από τον δήμο;",service,yes,αδεια_εκθεσης_ζωων_συντροφιας,el,u091,σωστή: Έκδοση άδειας διοργάνωσης έκθεσης ζώων συντροφιάς,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Έκδοση άδειας διοργάνωσης έκθεσης ζώων συντροφιάς»
+
+https://eservices.heraklion.gr/e-services/katasthmata/ekthesh-zwwn.html"
+u091_no,"Διαγωνισμός ομορφιάς για γάτες με κριτές, σε αίθουσα ξενοδοχείου στο Ηράκλειο. Χρειάζεται άδεια από τον δήμο;",service,no,αδεσποτα_ζωα,el,u091,λάθος: Καταγγελία (Ζώα συντροφιάς - αδέσποτα),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελία (Ζώα συντροφιάς - αδέσποτα)»
+
+https://eservices.heraklion.gr/e-services/technical-services/kataggelia-zwa-syntrofias.html"
+u092_yes,"Ο γείτονας κρατάει τον σκύλο του δεμένο με αλυσίδα στην ταράτσα όλη μέρα, χωρίς σκιά και συχνά χωρίς νερό. Τον ακούμε να κλαίει ως το βράδυ. Πού μπορώ να το καταγγείλω;",service,yes,αδεσποτα_ζωα,el,u092,σωστή: Καταγγελία (Ζώα συντροφιάς - αδέσποτα),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταγγελία (Ζώα συντροφιάς - αδέσποτα)»
+
+https://eservices.heraklion.gr/e-services/technical-services/kataggelia-zwa-syntrofias.html"
+u092_no,"Ο γείτονας κρατάει τον σκύλο του δεμένο με αλυσίδα στην ταράτσα όλη μέρα, χωρίς σκιά και συχνά χωρίς νερό. Τον ακούμε να κλαίει ως το βράδυ. Πού μπορώ να το καταγγείλω;",service,no,απομακρυνση_εγκαταλελειμμενων_οχηματων,el,u092,λάθος: Απομάκρυνση Εγκαταλελειμμένων Οχημάτων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Απομάκρυνση Εγκαταλελειμμένων Οχημάτων»
+
+https://eservices.heraklion.gr/e-services/municipal-police/egkatalelimena-oximata.html"
+u093_yes,We're repainting the outside of our building and the painters need to put up scafolding on the pedestrian street in front of it for about three weeks. Wich permit do we need from the city?,service,yes,αιτηση_προσωρινης_χρησης_οδοστρωματος_πεζοδρομιου,en,u093,"σωστή: Χορήγηση άδειας χρήσης κοινόχρηστου χώρου για τοποθέτηση ικριωμάτων σε πεζοδρόμια, πεζόδρομους και πλατείες","The service you need is:
+«Χορήγηση άδειας χρήσης κοινόχρηστου χώρου για τοποθέτηση ικριωμάτων σε πεζοδρόμια, πεζόδρομους και πλατείες»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/adia-koinox-xorou-ikriomata.html"
+u093_no,We're repainting the outside of our building and the painters need to put up scafolding on the pedestrian street in front of it for about three weeks. Wich permit do we need from the city?,service,no,αδεια_επισκευης_παρεμβασης_κοινοχρηστου_χωρου,en,u093,λάθος: Χορήγηση άδειας επισκευής/παρέμβασης εντός κοινόχρηστου χώρου (πεζοδρόμιο κλπ),"The service you need is:
+«Χορήγηση άδειας επισκευής/παρέμβασης εντός κοινόχρηστου χώρου (πεζοδρόμιο κλπ)»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/technical-services/adia-episkeuhs-parembasis-koinox-xorou.html"
+u094_yes,Καλημέρα σας. Ο ιδιωτικός παιδικός σταθμός μας άλλαξε ιδιοκτήτη και επωνυμία τον προηγούμενο μήνα. Πρέπει να αλλάξει κάτι στην άδεια λειτουργίας και πώς γίνεται;,service,yes,αναθεωρηση_αδειας_μφπαδ,el,u094,σωστή: Χορήγηση αναθεώρησης - ενιαίας άδειας ίδρυσης και λειτουργίας μονάδας φροντίδας προσχολικής αγωγής και διαπαιδαγώγησης,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση αναθεώρησης - ενιαίας άδειας ίδρυσης και λειτουργίας μονάδας φροντίδας προσχολικής αγωγής και διαπαιδαγώγησης»
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/xorigisi-adeias-idrisis-mfpad.html"
+u094_no,Καλημέρα σας. Ο ιδιωτικός παιδικός σταθμός μας άλλαξε ιδιοκτήτη και επωνυμία τον προηγούμενο μήνα. Πρέπει να αλλάξει κάτι στην άδεια λειτουργίας και πώς γίνεται;,service,no,μοναδες_προσχολικης_αγωγης,el,u094,λάθος: Τμήμα Προσχολικής Αγωγής (παιδικοί σταθμοί),"Αρμόδιο: Τμήμα Προσχολικής Αγωγής (παιδικοί σταθμοί)
+Τηλέφωνο: 2813 409920, 921
+Email: prosxoliki@heraklion.gr
+Διεύθυνση: Ιωάννη Προκοπίδη, Νέα Αλικαρνασσός
+
+Περισσότερες πληροφορίες: https://www.heraklion.gr/child/paidikoi"
+u096_yes,Για τη μετεγγραφή του γιου μου στο πανεπιστήμιο χρειάζομαι χαρτί από τον δήμο ότι μένουμε μόνιμα στο Ηράκλειο. Τι δικαιολογητικά θέλει;,service,yes,βεβαιωση_κατοικιας,el,u096,σωστή: Βεβαίωση Μόνιμης Κατοικίας Δημότη Ηρακλείου,"Για «Βεβαίωση Μόνιμης Κατοικίας Δημότη Ηρακλείου» χρειάζεστε:
+• Πρόσφατος λογαριασμός ΔΕΗ ή ΟΤΕ.
+• Υπεύθυνη δήλωση του Ν. 1599/1986 για τη μονιμότητα της κατοικίας πρέπει να περιλαμβάνει τα στοιχεία της διεύθυνσης.
+• Εκκαθαριστικό εφορίας.
+
+Πηγή: https://eservices.heraklion.gr/e-services/municipal-roll/bebeosi-monimis-katoikias-dimoti.html"
+u096_no,Για τη μετεγγραφή του γιου μου στο πανεπιστήμιο χρειάζομαι χαρτί από τον δήμο ότι μένουμε μόνιμα στο Ηράκλειο. Τι δικαιολογητικά θέλει;,service,no,μεταδημοτευση_διετουσ,el,u096,λάθος: Μεταδημότευση λόγω διετούς κατοικίας,"Για «Μεταδημότευση λόγω διετούς κατοικίας» χρειάζεστε:
+• Φωτοτυπία ταυτότητας το αρχείο θα πρέπει να περιέχει μπροστά και πίσω την ταυτότητα σας.
+• Βεβαίωση μόνιμης κατοικίας για χρήση μεταδημότευσης για κατοίκους Ηρακλείου: από τις αντίστοιχες κοινότητες βάση της κατοικίας (1η, 2η, 3η, 4η κοινότητα), ειδάλλως από το Δημοτικό διαμέρισμα, Δημοτική ενότητα βάση της κατοικίας.
+• Πιστοποιητικό οικογενειακής κατάστασης (προαιρετικό).
+
+Πηγή: https://eservices.heraklion.gr/e-services/municipal-roll/metadimoteusi-logo-dietous-katikias.html"
+u097_yes,"sth nhsida ths leoforou ta potistika einai spasmena edw kai mhnes, de vgazoun nero. pou to dhlwnw?",service,yes,βλαβες_αρδευτικων_δικτυων,greeklish,u097,σωστή: Βλάβες αρδευτικών δικτύων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βλάβες αρδευτικών δικτύων»
+
+https://eservices.heraklion.gr/e-services/technical-services/blabes-ardeutikou-diktiou.html"
+u097_no,"sth nhsida ths leoforou ta potistika einai spasmena edw kai mhnes, de vgazoun nero. pou to dhlwnw?",service,no,βλαβη_αγωγου_υδρευσης,greeklish,u097,λάθος: Δήλωση Βλάβης ΔΕΥΑΗ,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Δήλωση Βλάβης ΔΕΥΑΗ»
+
+https://eservices.heraklion.gr/e-services/deyah/deyah-blabi.html"
+u098_yes,Ήρθα στην Ελλάδα από τη Γεωργία πριν από 18 χρόνια και τον περασμένο μήνα ορκίστηκα Έλληνας πολίτης. Μου είπαν ότι τώρα πρέπει να γραφτώ στα δημοτολόγια του Ηρακλείου μαζί με τα δύο παιδιά μου. Πώς γίνεται αυτό;,service,yes,εγγραφη_αλλοδαπων_ελληνικη_ιθαγενεια,el,u098,"σωστή: Εγγραφή Αλλοδαπών που αποκτούν την Ελληνική Ιθαγένεια με πολιτογράφηση και τέκνων λόγω γέννησης - φοίτησης, φοίτησης","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Εγγραφή Αλλοδαπών που αποκτούν την Ελληνική Ιθαγένεια με πολιτογράφηση και τέκνων λόγω γέννησης - φοίτησης, φοίτησης»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/record-naturalization.html"
+u098_no,Ήρθα στην Ελλάδα από τη Γεωργία πριν από 18 χρόνια και τον περασμένο μήνα ορκίστηκα Έλληνας πολίτης. Μου είπαν ότι τώρα πρέπει να γραφτώ στα δημοτολόγια του Ηρακλείου μαζί με τα δύο παιδιά μου. Πώς γίνεται αυτό;,service,no,αδεια_πολιτικου_γαμου_αλλοδαποι,el,u098,λάθος: Άδεια Πολιτικού Γάμου για Αλλοδαπούς,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Άδεια Πολιτικού Γάμου για Αλλοδαπούς»
+
+https://eservices.heraklion.gr/e-services/civil-marriages/marriage-foreigners.html"
+u099_yes,εχουμε ιδιωτικο παιδικο σταθμο και θελουμε να προσλαβουμε μια νεα νηπιαγωγο. τι πρεπει να καταθεσουμε στον δημο για να εγκριθει η προσληψη;,service,yes,εγκριση_προσληψης_προσωπικου_μφπαδ,el,u099,σωστή: Κατάθεση Δικαιολογητικών Μ.Φ.Π.Α.&Δ. Για την έγκριση πρόσληψης προσωπικού,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Κατάθεση Δικαιολογητικών Μ.Φ.Π.Α.&Δ. Για την έγκριση πρόσληψης προσωπικού»
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/katathesi-dikaiologitika-mfpa.html"
+u099_no,εχουμε ιδιωτικο παιδικο σταθμο και θελουμε να προσλαβουμε μια νεα νηπιαγωγο. τι πρεπει να καταθεσουμε στον δημο για να εγκριθει η προσληψη;,service,no,μοναδες_προσχολικης_αγωγης,el,u099,λάθος: Τμήμα Προσχολικής Αγωγής (παιδικοί σταθμοί),"Αρμόδιο: Τμήμα Προσχολικής Αγωγής (παιδικοί σταθμοί)
+Τηλέφωνο: 2813 409920, 921
+Email: prosxoliki@heraklion.gr
+Διεύθυνση: Ιωάννη Προκοπίδη, Νέα Αλικαρνασσός
+
+Περισσότερες πληροφορίες: https://www.heraklion.gr/child/paidikoi"
+u100_yes,"Hello, I'm planning to open a private nursery for children aged 2 to 5 in Heraklion. Could you tell me how to apply for the licence to set it up and run it?",service,yes,ενιαια_αδεια_ιδρυσης_μφπαδ,en,u100,σωστή: Χορήγηση ενιαίας άδειας ίδρυσης-αναθεώρησης και λειτουργίας μονάδας φροντίδας προσχολικής αγωγής και διαπαιδαγώγησης,"The service you need is:
+«Χορήγηση ενιαίας άδειας ίδρυσης-αναθεώρησης και λειτουργίας μονάδας φροντίδας προσχολικής αγωγής και διαπαιδαγώγησης»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/xorigisi-enieas-adias-idrisis-mfpad.html"
+u100_no,"Hello, I'm planning to open a private nursery for children aged 2 to 5 in Heraklion. Could you tell me how to apply for the licence to set it up and run it?",service,no,μοναδες_προσχολικης_αγωγης,en,u100,λάθος: Τμήμα Προσχολικής Αγωγής (παιδικοί σταθμοί),"Department: Τμήμα Προσχολικής Αγωγής (παιδικοί σταθμοί)
+Phone: 2813 409920, 921
+Email: prosxoliki@heraklion.gr
+Address: Ιωάννη Προκοπίδη, Νέα Αλικαρνασσός
+
+More information: https://www.heraklion.gr/child/paidikoi"
+u101_yes,Μισή ώρα ψάχνω πώς να πληρώσω με κάρτα τον λογαριασμό του νερού εδώ στο Ηράκλειο και δεν βρίσκω τίποτα! Πληρώνεται online ή όχι;,service,yes,ηλεκτρονικη_εξοφληση_λογαριασμου_δευαη,el,u101,σωστή: Ηλεκτρονική Εξόφληση Λογαριασμού ΔΕΥΑΗ,"Ναι, η υπηρεσία «Ηλεκτρονική Εξόφληση Λογαριασμού ΔΕΥΑΗ» γίνεται ηλεκτρονικά:
+https://eservices.heraklion.gr/e-services/deyah/deyah-exoflisi.html"
+u101_no,Μισή ώρα ψάχνω πώς να πληρώσω με κάρτα τον λογαριασμό του νερού εδώ στο Ηράκλειο και δεν βρίσκω τίποτα! Πληρώνεται online ή όχι;,service,no,ελεγχος_λογαριασμου_υδρευσης,el,u101,λάθος: ΔΕΥΑΗ — Δημοτική Επιχείρηση Ύδρευσης Αποχέτευσης,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: ΔΕΥΑΗ — Δημοτική Επιχείρηση Ύδρευσης Αποχέτευσης
+Τηλέφωνο: 11122, 2810 339050
+Email: mail@deyah.gr
+Διεύθυνση: Κ. Χατζηγεωργίου 2 - Εγκαταστάσεις Β.Κ. - Φοινικιά"
+u102_yes,"Μας ήρθε έκθεση αυτοψίας από την πολεοδομία για αυθαίρετο στην ταράτσα, αλλά το δωμάτιο είναι εκεί από το 1975. Θέλουμε να κάνουμε ένσταση. Τι δικαιολογητικά χρειάζονται;",service,yes,θεματα_εκθεσεων_αυτοψιας,el,u102,"σωστή: Θέματα Εκθέσεων Αυτοψίας (Ένσταση, Αποδοχή, Διαγραφή, Αναστολή Προστίμου Δήλωση κατεδάφισης)","Για «Θέματα Εκθέσεων Αυτοψίας (Ένσταση, Αποδοχή, Διαγραφή, Αναστολή Προστίμου Δήλωση κατεδάφισης)» χρειάζεστε:
+• Κωδικούς taxisnet
+• Αριθμός και Ημερομηνία Πρωτοκόλλου Έκθεσης Αυτοψίας
+• Τοποθεσία ακινήτου
+• Στοιχεία Ιδιοκτήτη
+• Στοιχεία Συγκύριων
+
+Πηγή: https://eservices.heraklion.gr/e-services/town-planning/themata-ekthesewn-autopsias.html"
+u102_no,"Μας ήρθε έκθεση αυτοψίας από την πολεοδομία για αυθαίρετο στην ταράτσα, αλλά το δωμάτιο είναι εκεί από το 1975. Θέλουμε να κάνουμε ένσταση. Τι δικαιολογητικά χρειάζονται;",service,no,εκδοση_αυτοψιασ_νομμιμοποιηση,el,u102,λάθος: Έκδοση Έκθεσης Αυτοψίας για Νομιμοποίηση,"Για «Έκδοση Έκθεσης Αυτοψίας για Νομιμοποίηση» χρειάζεστε:
+• Κωδικούς taxisnet
+• Στοιχεία Ιδιοκτήτη
+• Στοιχεία Συγκύριων
+• Τοποθεσία Ακινήτου
+
+Πηγή: https://eservices.heraklion.gr/e-services/town-planning/ekdosh-ekthesis-autopsias-nomimopoihsi.html"
+u103_yes,"dhmotiko oikopedo pisw apo tis polykatoikies mas, akathariso edw kai xronia, vgainoun fides. poios erxetai na to katharisei?",service,yes,καθαρισμος_οικοπεδου_πυροπροστασια,greeklish,u103,σωστή: Καθαρισμός δημοτικών οικοπέδων - Αποψίλωση,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καθαρισμός δημοτικών οικοπέδων - Αποψίλωση»
+
+https://eservices.heraklion.gr/e-services/cleanness/katharismos-dhmotikon-oikopedon-apopsilosi.html"
+u103_no,"dhmotiko oikopedo pisw apo tis polykatoikies mas, akathariso edw kai xronia, vgainoun fides. poios erxetai na to katharisei?",service,no,καταστροφη_ζιζανιων,greeklish,u103,λάθος: Καταστροφή και απομάκρυνση ζιζανίων,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Καταστροφή και απομάκρυνση ζιζανίων»
+
+https://eservices.heraklion.gr/e-services/technical-services/katastrofi-kai-apomakrinsi-zizanion.html"
+u104_yes,Στο προαύλιο του δημοτικού όπου πηγαίνει η κόρη μου η μπασκέτα είναι σπασμένη από πέρσι και τα παγκάκια έχουν σαπίσει. Ο σύλλογος γονέων θέλει να ζητήσει από τον δήμο να τα φτιάξει. Πού γίνεται η αίτηση;,service,yes,παγκακια,el,u104,"σωστή: Αιτήματα για Συντήρηση και τοποθέτηση αστικού εξοπλισμού προαυλίων Χώρων σε Σχολεία (παγκάκια ,μπασκέτες ,παιχνίδια )","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αιτήματα για Συντήρηση και τοποθέτηση αστικού εξοπλισμού προαυλίων Χώρων σε Σχολεία (παγκάκια ,μπασκέτες ,παιχνίδια )»
+
+https://eservices.heraklion.gr/e-services/technical-services/aitimata-sintirisis-topothetisi-astikou-eksoplismou-proaulion-xoron-sxolia.html"
+u104_no,Στο προαύλιο του δημοτικού όπου πηγαίνει η κόρη μου η μπασκέτα είναι σπασμένη από πέρσι και τα παγκάκια έχουν σαπίσει. Ο σύλλογος γονέων θέλει να ζητήσει από τον δήμο να τα φτιάξει. Πού γίνεται η αίτηση;,service,no,συντηρηση_υπαιθριων_χωρων,el,u104,"λάθος: Συντήρηση Υπαίθριων Χώρων (παιδικές χαρές,πάρκα)","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Συντήρηση Υπαίθριων Χώρων (παιδικές χαρές,πάρκα)»
+
+https://eservices.heraklion.gr/e-services/technical-services/aitimata-syntirisi-ipethrion-xoron.html"
+u105_yes,ειμαι εκπαιδευτικος και κανω αιτηση μεταθεσης. μου ζητανε βεβαιωση εντοπιοτητας απο τον δημο. πως τη βγαζω;,service,yes,πιστοποιητικο_εντοπιοτητας,el,u105,σωστή: Χορήγηση Πιστοποιητικού Εντοπιότητας (αφορά μόνο εκπαιδευτικούς),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση Πιστοποιητικού Εντοπιότητας (αφορά μόνο εκπαιδευτικούς)»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/xorogisi-pistop-entopoiotitas.html"
+u105_no,ειμαι εκπαιδευτικος και κανω αιτηση μεταθεσης. μου ζητανε βεβαιωση εντοπιοτητας απο τον δημο. πως τη βγαζω;,service,no,δημοτολογιο,el,u105,λάθος: Δημοτολόγιο,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Δημοτολόγιο
+Τηλέφωνο: 2813 409327, 409350
+Email: dhmotologio@heraklion.gr
+Διεύθυνση: Πλατεία Δασκαλογιάννη"
+u106_yes,Good afternoon. My grandfather passed away last month and the lawyer handling the inheritance needs an official document listing his closest living relatives. Could you tell me how to request it?,service,yes,πλησιεστεροι_συγγενεις,en,u106,σωστή: Χορήγηση Πιστοποιητικού πλησιέστερων συγγενών,"The service you need is:
+«Χορήγηση Πιστοποιητικού πλησιέστερων συγγενών»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/municipal-roll/xorigisi-pistopoitikou-plisiesterwn-suggenon.html"
+u106_no,Good afternoon. My grandfather passed away last month and the lawyer handling the inheritance needs an official document listing his closest living relatives. Could you tell me how to request it?,service,no,πιστοποιητικο_οικογενειακης_καταστασης,en,u106,λάθος: Χορήγηση Πιστοποιητικού Οικογενειακής Κατάστασης,"The service you need is:
+«Χορήγηση Πιστοποιητικού Οικογενειακής Κατάστασης»
+(the Municipality's page is in Greek)
+
+https://eservices.heraklion.gr/e-services/municipal-roll/xorigisi-pistopoiitikou-oikog-katastasis.html"
+u107_yes,"Στο ρυμοτομικό σχέδιο ο νέος δρόμος περνάει μέσα από το σπίτι μας, που είναι χτισμένο νόμιμα από το 1970! Πώς ζητάμε να αλλάξει η χάραξη;",service,yes,τροποποιηση_σχεδιου_πολης,el,u107,σωστή: Τροποποίηση σχεδίου πόλης,"Ναι, η υπηρεσία «Τροποποίηση σχεδίου πόλης» γίνεται ηλεκτρονικά:
+https://eservices.heraklion.gr/e-services/town-planning/tropopoihsi-sxediou-polis.html"
+u107_no,"Στο ρυμοτομικό σχέδιο ο νέος δρόμος περνάει μέσα από το σπίτι μας, που είναι χτισμένο νόμιμα από το 1970! Πώς ζητάμε να αλλάξει η χάραξη;",service,no,θεωρηση_γραμμων,el,u107,λάθος: Πολεοδομία,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Πολεοδομία
+Τηλέφωνο: 2813 409343, 409328
+Email: poleodomia@heraklion.gr
+Διεύθυνση: Πλατεία Δασκαλογιάννη"
+u108_yes,Το σκαλί της εισόδου του καταστήματός μας πατάει πάνω στο πεζοδρόμιο και έχει σπάσει. Τι χαρτιά χρειάζονται για να το φτιάξουμε;,service,yes,αδεια_επισκευης_παρεμβασης_κοινοχρηστου_χωρου,el,u108,σωστή: Χορήγηση άδειας επισκευής/παρέμβασης εντός κοινόχρηστου χώρου (πεζοδρόμιο κλπ),"Για «Χορήγηση άδειας επισκευής/παρέμβασης εντός κοινόχρηστου χώρου (πεζοδρόμιο κλπ)» χρειάζεστε:
+• Κωδικούς taxisnet
+• Οδός επισκευής/παρέμβασης
+
+Πηγή: https://eservices.heraklion.gr/e-services/technical-services/adia-episkeuhs-parembasis-koinox-xorou.html"
+u108_no,Το σκαλί της εισόδου του καταστήματός μας πατάει πάνω στο πεζοδρόμιο και έχει σπάσει. Τι χαρτιά χρειάζονται για να το φτιάξουμε;,service,no,αδεια_βυθισησ_υποβιβασμου_πεζοδρομιου,el,u108,λάθος: Χορήγηση άδειας βύθισης ή υποβιβασμού πεζοδρομίου,"Για «Χορήγηση άδειας βύθισης ή υποβιβασμού πεζοδρομίου» χρειάζεστε:
+• Τίτλος ιδιοκτησίας και το τοπογραφικό που την συνοδεύει σε μορφή .dwg
+• Δηλωτικό ρυμοτομίας/παραχώρησης και το τοπογραφικό που το συνοδεύει σε μορφή .dwg
+• Αντίγραφο Οικοδομικής Άδειας ή Άδειας Δόμησης και το τοπογραφικό που τη συνοδεύει σε μορφή .dwg
+• Διάγραμμα Κάλυψης Οικοδομικής Άδειας ή Άδειας Δόμησης με εμφανιζόμενο τον χώρο στάθμευσης σε μορφή .dwg
+• Τοπογραφικό διάγραμμα παρεμβάσεων υποβιβασμού πεζοδρομίου σε μορφή .pdf και .dwg/.dxf
+• Τεχνική Έκθεση σε μορφή .dwg
+
+Πηγή: https://eservices.heraklion.gr/e-services/technical-services/xorogisi-adias-bithisis.html"
+u109_yes,"Γερμανίδα, μόνιμη κάτοικος Ηρακλείου, παντρεύομαι Έλληνα στο δημαρχείο. Ποια άδεια βγάζω εγώ;",service,yes,αδεια_πολιτικου_γαμου_αλλοδαποι,el,u109,σωστή: Άδεια Πολιτικού Γάμου για Αλλοδαπούς,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Άδεια Πολιτικού Γάμου για Αλλοδαπούς»
+
+https://eservices.heraklion.gr/e-services/civil-marriages/marriage-foreigners.html"
+u109_no,"Γερμανίδα, μόνιμη κάτοικος Ηρακλείου, παντρεύομαι Έλληνα στο δημαρχείο. Ποια άδεια βγάζω εγώ;",service,no,αδεια_πολιτικου_γαμου_ελληνες,el,u109,λάθος: Άδεια Πολιτικού Γάμου για Έλληνες Πολίτες,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Άδεια Πολιτικού Γάμου για Έλληνες Πολίτες»
+
+https://eservices.heraklion.gr/e-services/civil-marriages/gamoi.html"
+u110_yes,"Me ton arravwniastiko mou eimaste kai oi dyo Ellhnes kai menoume sto Hrakleio. Apofasisame na pantreftoume politika ton Iouni, xwris ekklhsia. Apo pou vgazoume thn adeia gamou kai ti xartia xreiazontai?",service,yes,αδεια_πολιτικου_γαμου_ελληνες,greeklish,u110,σωστή: Άδεια Πολιτικού Γάμου για Έλληνες Πολίτες,"Για «Άδεια Πολιτικού Γάμου για Έλληνες Πολίτες» χρειάζεστε:
+Η Αίτηση, η Υπεύθυνη Δήλωση και τα λοιπά απαραίτητα δικαιολογητικά αναφέρονται στα παρακάτω αρχεία.
+
+Πηγή: https://eservices.heraklion.gr/e-services/civil-marriages/gamoi.html"
+u110_no,"Me ton arravwniastiko mou eimaste kai oi dyo Ellhnes kai menoume sto Hrakleio. Apofasisame na pantreftoume politika ton Iouni, xwris ekklhsia. Apo pou vgazoume thn adeia gamou kai ti xartia xreiazontai?",service,no,τελεση_πολιτικου_γαμου,greeklish,u110,λάθος: Αίτηση Τέλεσης Πολιτικού Γάμου μετά την έκδοση των αδειών,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση Τέλεσης Πολιτικού Γάμου μετά την έκδοση των αδειών»
+
+https://eservices.heraklion.gr/e-services/civil-marriages/marriage.html"
+u111_yes,η μητερα μου εχει σκληρυνση κατα πλακας και δεν κατεβαινει πια τις σκαλες. θελει βοηθεια να ξαναμαθει να ντυνεται και να μαγειρευει μονη της. γινεται να ερχεται εργοθεραπευτρια στο σπιτι;,service,yes,αιτηση_εργοθεραπειας_κατ_οικον,el,u111,σωστή: Αίτηση για Εργοθεραπεία κατ'οίκον,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση για Εργοθεραπεία κατ'οίκον»
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-ergotherapia-kat-oikon.html"
+u111_no,η μητερα μου εχει σκληρυνση κατα πλακας και δεν κατεβαινει πια τις σκαλες. θελει βοηθεια να ξαναμαθει να ντυνεται και να μαγειρευει μονη της. γινεται να ερχεται εργοθεραπευτρια στο σπιτι;,service,no,αιτηση_εργοθεραπειας,el,u111,λάθος: Αίτηση για Εργοθεραπεία,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση για Εργοθεραπεία»
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-ergotherapia.html"
+u112_yes,Καλησπέρα σας. Η γιαγιά μου είναι 91 ετών και δεν μπορεί πια να βγει από το σπίτι. Θα μπορούσε να έρχεται μια νοσηλεύτρια στο σπίτι για να της μετράει την πίεση και να της αλλάζει τα επιθέματα;,service,yes,αιτηση_ιατρονοσηλευτικης_φροντιδας_κατ_οικον,el,u112,σωστή: Αίτηση για Ιατρονοσηλευτική κατ'οίκον,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση για Ιατρονοσηλευτική κατ'οίκον»
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-iatronosileutiki-kat-oikon.html"
+u112_no,Καλησπέρα σας. Η γιαγιά μου είναι 91 ετών και δεν μπορεί πια να βγει από το σπίτι. Θα μπορούσε να έρχεται μια νοσηλεύτρια στο σπίτι για να της μετράει την πίεση και να της αλλάζει τα επιθέματα;,service,no,οικογενειακη_βοηθεια_κατ_οικον,el,u112,λάθος: Αίτηση για Οικογενειακή Βοήθεια κατ'οίκον,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αίτηση για Οικογενειακή Βοήθεια κατ'οίκον»
+
+https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-oikogeniaki-boithia-kat-oikon.html"
+u113_yes,"We're about to be evicted and I really need to talk to a social worker at the municipality, but nobody answers the phone! How do I apply to see one? I can come to the office.",service,yes,αιτηση_κοινωνικης_εργασιας,en,u113,σωστή: Αίτηση για Κοινωνική Εργασία,"Contact details for «Αίτηση για Κοινωνική Εργασία»:
+Διεύθυνση Κοινωνικής Ανάπτυξης
+Τηλ: 2813 409112
+Διεύθυνση: Ἀνδρογέω 2, Ηράκλειο 712 02
+Email: koinoniki-anaptixi@heraklion.gr
+
+Source: https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-koinoniki-ergasia.html"
+u113_no,"We're about to be evicted and I really need to talk to a social worker at the municipality, but nobody answers the phone! How do I apply to see one? I can come to the office.",service,no,αιτηση_κοινωνικης_εργασιας_κατ_οικον,en,u113,λάθος: Αίτηση για Κοινωνική Εργασία κατ'οίκον,"Contact details for «Αίτηση για Κοινωνική Εργασία κατ'οίκον»:
+Διεύθυνση Κοινωνικής Ανάπτυξης
+Τηλ: 2813 409112
+Διεύθυνση: Ἀνδρογέω 2, Ηράκλειο 712 02
+Email: koinoniki-anaptixi@heraklion.gr
+
+Source: https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-koinoniki-ergasia-kat-oikon.html"
+u114_yes,Μετά το χειρουργείο στο γόνατο ο ορθοπεδικός μού είπε για 20 συνεδρίες φυσικοθεραπείας. Τις κάνει ο δήμος στα κέντρα του και με ποια χαρτιά;,service,yes,αιτηση_φυσικοθεραπειας,el,u114,σωστή: Αίτηση για Φυσικοθεραπεία,"Για «Αίτηση για Φυσικοθεραπεία» χρειάζεστε:
+• Κωδικούς taxisnet
+• Προσωπικά στοιχεία όπως Α.Δ.Τ. ή Διαβατήριο, Α.Μ.Κ.Α., Α.Φ.Μ. κ.α.
+• Έγγραφα [Ε1 (για έγγαμους και των δύο συζύγων), Ε9 (για έγγαμους και των δύο συζύγων), Τελευταίο εκκαθαριστικό σημείωμα και Α.Δ.Τ ή Διαβατήριο]
+
+Πηγή: https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-fysikotherapia.html"
+u114_no,Μετά το χειρουργείο στο γόνατο ο ορθοπεδικός μού είπε για 20 συνεδρίες φυσικοθεραπείας. Τις κάνει ο δήμος στα κέντρα του και με ποια χαρτιά;,service,no,αιτηση_φυσικοθεραπειας_κατ_οικον,el,u114,λάθος: Αίτηση για Φυσικοθεραπεία κατ'οίκον,"Για «Αίτηση για Φυσικοθεραπεία κατ'οίκον» χρειάζεστε:
+• Κωδικούς taxisnet
+• Προσωπικά στοιχεία όπως Α.Δ.Τ. ή Διαβατήριο, Α.Μ.Κ.Α., Α.Φ.Μ. κ.α.
+• Έγγραφα [Ε1 (για έγγαμους και των δύο συζύγων), Ε9 (για έγγαμους και των δύο συζύγων), Τελευταίο εκκαθαριστικό σημείωμα και Α.Δ.Τ ή Διαβατήριο]
+
+Πηγή: https://eservices.heraklion.gr/e-services/epidomatikh-politikh/aitisi-fisikotherapia-kat-oikon.html"
+u115_yes,Αναγνώρισα το παιδί μου που γεννήθηκε εκτός γάμου και πήρε το επώνυμό μου. Πώς γράφεται στη μερίδα μου στο δημοτολόγιο;,service,yes,αλλαγη_στοιχειων_τεκνου_δημοτολογιο,el,u115,"σωστή: Αλλαγή στοιχείων τέκνου λόγω υιοθεσίας, αναγνώρισης, πρόσληψης επωνύμου, πατρωνύμου και εγγραφή στα δημοτολόγια (με κωδικούς taxisnet)","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Αλλαγή στοιχείων τέκνου λόγω υιοθεσίας, αναγνώρισης, πρόσληψης επωνύμου, πατρωνύμου και εγγραφή στα δημοτολόγια (με κωδικούς taxisnet)»
+
+https://eservices.heraklion.gr/e-services/municipal-roll/change-personal-data-child-adoption.html"
+u115_no,Αναγνώρισα το παιδί μου που γεννήθηκε εκτός γάμου και πήρε το επώνυμό μου. Πώς γράφεται στη μερίδα μου στο δημοτολόγιο;,service,no,δημοτολογιο,el,u115,λάθος: Δημοτολόγιο,"Το αίτημα αυτό δεν γίνεται ηλεκτρονικά.
+
+Αρμόδιο: Δημοτολόγιο
+Τηλέφωνο: 2813 409327, 409350
+Email: dhmotologio@heraklion.gr
+Διεύθυνση: Πλατεία Δασκαλογιάννη"
+u116_yes,Πριν από δύο χρόνια δηλώσαμε το οικόπεδό μας όταν η περιοχή μπήκε σε πολεοδόμηση. Τώρα ο συμβολαιογράφος για την πώληση ζητάει χαρτί ότι είχαμε κάνει τη δήλωση. Από πού το παίρνουμε;,service,yes,βεβαιωση_υποβολης_δηλωσης_ιδιοκτησιας,el,u116,σωστή: Βεβαίωση υποβολής δήλωσης ιδιοκτησίας,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Βεβαίωση υποβολής δήλωσης ιδιοκτησίας»
+
+https://eservices.heraklion.gr/e-services/town-planning/bebeosis-upobolos-dilosis-idioktisias.html"
+u116_no,Πριν από δύο χρόνια δηλώσαμε το οικόπεδό μας όταν η περιοχή μπήκε σε πολεοδόμηση. Τώρα ο συμβολαιογράφος για την πώληση ζητάει χαρτί ότι είχαμε κάνει τη δήλωση. Από πού το παίρνουμε;,service,no,υποολη_δηλωσησ_ιδιοκτησιασ_πολεοδομικη_μελετη,el,u116,λάθος: Υποβολή δήλωσης ιδιοκτησίας σε πολεοδομική μελέτη,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Υποβολή δήλωσης ιδιοκτησίας σε πολεοδομική μελέτη»
+
+https://eservices.heraklion.gr/e-services/town-planning/upoboli-dilosis-idioktisias-poleodomiki-meleti-.html"
+u117_yes,to aporimatoforo exei na perasei apo th geitonia mas mia vdomada kai ta skoupidia exoun ksexilisei apo tous kadous. mporei na perasei kapoios na ta mazepsei?,service,yes,γενικο_αιτημα_καθαριοτητας,greeklish,u117,σωστή: Γενικό αίτημα καθαριότητας,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Γενικό αίτημα καθαριότητας»
+
+https://eservices.heraklion.gr/e-services/cleanness/geniko-aitima-kathariotitas.html"
+u117_no,to aporimatoforo exei na perasei apo th geitonia mas mia vdomada kai ta skoupidia exoun ksexilisei apo tous kadous. mporei na perasei kapoios na ta mazepsei?,service,no,αδεια_καδου_οικοδομικων_υπολειμματων,greeklish,u117,"λάθος: Χορήγηση άδειας χρήσης κοινόχρηστου χώρου για τοποθέτηση κάδου απορριμμάτων σε πεζοδρόμια, πεζόδρομους και πλατείες","Η αρμόδια υπηρεσία του Δήμου είναι:
+«Χορήγηση άδειας χρήσης κοινόχρηστου χώρου για τοποθέτηση κάδου απορριμμάτων σε πεζοδρόμια, πεζόδρομους και πλατείες»
+
+https://eservices.heraklion.gr/e-services/technical-services/adia-xrisis-koin-xorou-topothetisi-kadou.html"
+u118_yes,Καλησπέρα σας. Η σύζυγός μου γέννησε χθες στο Βενιζέλειο ένα υγιέστατο αγοράκι. Μέσα σε πόσες μέρες πρέπει να πάμε στο ληξιαρχείο για το μωρό και τι χρειάζεται;,service,yes,δηλωση_γεννησης,el,u118,"σωστή: Δήλωση γέννησης (άρθρα 20, 21 Α και 23 ν.344/1976)","Για «Δήλωση γέννησης (άρθρα 20, 21 Α και 23 ν.344/1976)» χρειάζεστε:
+• Δήλωση γέννησης ιατρού ή μαίας που παραστάθηκε στον τοκετό με θεωρημένο το γνήσιο της υπογραφής
+• Αστυνομικές ταυτότητες των γονέων
+• Πιστοποιητικό οικογενειακής κατάστασης
+• Α.Φ.Μ. - Α.Μ.Κ.Α. των γονέων
+• Αν πρόκειται για το 1ο παιδί: Ληξιαρχική Πράξη Γάμου ή Ληξιαρχική Πράξη Συμφώνου Συμβίωσης και πράξη προσδιορισμού επωνύμου τέκνων (αν δεν περιέχεται στην Λ.Π. Γάμου ή Συμφώνου Συμβίωσης)
+
+Πηγή: https://eservices.heraklion.gr/e-services/register/dilosigennisis.html"
+u118_no,Καλησπέρα σας. Η σύζυγός μου γέννησε χθες στο Βενιζέλειο ένα υγιέστατο αγοράκι. Μέσα σε πόσες μέρες πρέπει να πάμε στο ληξιαρχείο για το μωρό και τι χρειάζεται;,service,no,μαια,el,u118,λάθος: Επίσκεψη στη ΜΑΙΑ,"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Επίσκεψη στη ΜΑΙΑ»
+
+https://eservices.heraklion.gr/e-services/iatreio/maia.html"
+u119_yes,Το δικαστήριο ακύρωσε τον γάμο μας πριν από έξι μήνες και ακόμα η ληξιαρχική πράξη γάμου δεν έχει ενημερωθεί! Τι άλλο πρέπει να καταθέσω για να γραφτεί η ακύρωση;,service,yes,μεταβολες_ληξιαρχικων_πραξεων,el,u119,σωστή: Μεταβολές Ληξιαρχικών Πράξεων(άρθρο 14 ν. 344/1976),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Μεταβολές Ληξιαρχικών Πράξεων(άρθρο 14 ν. 344/1976)»
+
+https://eservices.heraklion.gr/e-services/register/metaboles.html"
+u119_no,Το δικαστήριο ακύρωσε τον γάμο μας πριν από έξι μήνες και ακόμα η ληξιαρχική πράξη γάμου δεν έχει ενημερωθεί! Τι άλλο πρέπει να καταθέσω για να γραφτεί η ακύρωση;,service,no,διορθωση_στοιχειων_ληξιαρχικων_πραξεων,el,u119,λάθος: Διόρθωση στοιχείων ληξιαρχικών πράξεων (αρθ.13 του Ν.344/76 όπως τροποποιήθηκε με το ν. 4674/2020),"Η αρμόδια υπηρεσία του Δήμου είναι:
+«Διόρθωση στοιχείων ληξιαρχικών πράξεων (αρθ.13 του Ν.344/76 όπως τροποποιήθηκε με το ν. 4674/2020)»
+
+https://www.heraklion.gr/e-services/register/diorthoseis.html"
+u120_yes,"I got a parking fine that says I must hand in my licence plates, but I need the car every day for my work as a home-care nurse. Can I apply to keep the plates, and what documents do I need?",service,yes,μη_επιστροφη_πινακιδων,en,u120,σωστή: Αίτηση μη παράδοσης πινακίδων,"For «Αίτηση μη παράδοσης πινακίδων» you will need (in Greek, as listed by the Municipality):
+• Κωδικούς taxisnet
+• Στοιχεία οχήματος
+• Στοιχεία παράβασης
+
+Source: https://eservices.heraklion.gr/e-services/municipal-police/aitisi-mi-paradosis-pinakidon.html"
+u120_no,"I got a parking fine that says I must hand in my licence plates, but I need the car every day for my work as a home-care nurse. Can I apply to keep the plates, and what documents do I need?",service,no,τοποθετηση_πινακιδων_σημανσης_και_καθρεπτων,en,u120,λάθος: Τοποθέτηση Πινακίδων Σήμανσης και Καθρεπτών,"For «Τοποθέτηση Πινακίδων Σήμανσης και Καθρεπτών» you will need (in Greek, as listed by the Municipality):
+• Τοποθεσία
+
+Source: https://eservices.heraklion.gr/e-services/technical-services/topothetisipinakidon-simansis-kaurepton.html"

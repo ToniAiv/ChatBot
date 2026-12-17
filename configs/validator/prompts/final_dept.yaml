@@ -1,0 +1,18 @@
+# Εκδοχή του prompt του τελικού ελέγχου: τα στοιχεία του αρμόδιου τμήματος μετρούν ως πλήρης απάντηση.
+# Στο σετ ανάπτυξης final/claude_dept_dev (16/12) το default είπε «όχι» σε 17 από τις 75 σωστές
+# απαντήσεις τμήματος, συνήθως όταν ο πολίτης ρωτά κάτι πιο συγκεκριμένο από ένα τηλέφωνο. Κατά τα άλλα
+# ίδιο με το default.
+#   venv/bin/python -m multiagent.tune tune.agent=final validator/prompts=final_dept
+defaults:
+  - default
+  - _self_
+en:
+  answers:
+    criteria:
+      'true': The text gives the service, the required documents or the contact details for exactly what the citizen asks. The contact details of the department that handles this request also count as a full answer.
+      'false': The text is about another matter, names a department that does not handle this request, or does not give what the citizen asked for.
+el:
+  answers:
+    criteria:
+      'true': Το κείμενο δίνει την υπηρεσία, τα δικαιολογητικά ή τα στοιχεία επικοινωνίας για αυτό ακριβώς που ζητά ο πολίτης. Τα στοιχεία του τμήματος που χειρίζεται αυτό το αίτημα μετρούν κι αυτά ως πλήρης απάντηση.
+      'false': Το κείμενο αφορά άλλο θέμα, δίνει τμήμα που δεν χειρίζεται αυτό το αίτημα, ή δεν δίνει αυτό που ζήτησε ο πολίτης.

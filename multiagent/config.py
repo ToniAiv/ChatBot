@@ -26,6 +26,9 @@
                                       χέρι (written_pol: και της Πολεοδομίας· written_deyah_tap: και της ΔΕΥΑΗ και
                                       δύο σελίδων· written_pages: και τριών σελίδων), ή μόνο τα αυτόματα
                                       (Settings.validator_topics)
+    MA_VALIDATOR_PROMPTS=final_outcome | default   ερώτηση του τελικού ελέγχου: θα πάρει ο πολίτης αυτό ακριβώς
+                                      που ζητά, ή απαντά το κείμενο στο αίτημα (ως τις 16/12)
+                                      (Settings.validator_prompts)
     MA_VALIDATOR_HINT=0 | 1           ο Validator μαθαίνει την πρώτη επιλογή του BERT και τη βεβαιότητά της
 """
 from __future__ import annotations
@@ -174,6 +177,12 @@ class Settings:
     #            ως τις 8/12: στις 30 νέες ερωτήσεις τους σωστές 21 αντί για 14 (19η μέτρηση)
     #   auto     μόνο τα αυτόματα, από τα intents κάθε τμήματος (ως τις 6/12)
     validator_topics: str = "written_pages"
+    # Prompts του Validator από το configs/validator/prompts/<όνομα>.yaml:
+    #   final_outcome  προεπιλογή από 16/12: ο τελικός έλεγχος ρωτά «αν ο πολίτης ακολουθήσει την απάντηση, θα
+    #              πάρει αυτό ακριβώς που ζητά;». «Όχι» σε 223 από τις 551 λάθος απαντήσεις αντί για 135, και σε 46
+    #              από τις 551 σωστές αντί για 43 (27η μέτρηση). Οι άλλες ερωτήσεις ίδιες με το default
+    #   default    ως τις 16/12
+    validator_prompts: str = "final_outcome"
     # Prompts του Security από το configs/security/prompts/<όνομα>.yaml:
     #   claude_v2  προεπιλογή από 9/12: σωστές ετικέτες 132/138 αντί 126/138 (security, claude_edge_dev,
     #              claude_edge_test), ίδιες τελικές απαντήσεις σε όλη τη ροή (16/22 και στις δύο)
@@ -223,7 +232,7 @@ def load(profile: str | None = None, **overrides) -> Settings:
                       ("MA_EMERGENCY", "emergency"), ("MA_SPLIT_LANGS", "split_langs"),
                       ("MA_VALIDATOR_MODE", "validator_mode"), ("MA_GREEKLISH", "greeklish"),
                       ("MA_VALIDATOR_TEXT", "validator_text"), ("MA_VALIDATOR_TOPICS", "validator_topics"),
-                      ("MA_SECURITY_PROMPTS", "security_prompts")):
+                      ("MA_SECURITY_PROMPTS", "security_prompts"), ("MA_VALIDATOR_PROMPTS", "validator_prompts")):
         if os.environ.get(name):
             setattr(s, key, os.environ[name].strip().lower())
     if os.environ.get("MA_VALIDATOR_HINT"):
@@ -242,7 +251,8 @@ def load(profile: str | None = None, **overrides) -> Settings:
                                ("MA_VALIDATOR_TEXT", "validator_text", ("plain", "clean", "dept_topics")),
                                ("MA_VALIDATOR_TOPICS", "validator_topics",
                                 ("written", "written_pol", "written_deyah_tap", "written_pages", "auto")),
-                               ("MA_SECURITY_PROMPTS", "security_prompts", ("default", "claude_v2"))):
+                               ("MA_SECURITY_PROMPTS", "security_prompts", ("default", "claude_v2")),
+                               ("MA_VALIDATOR_PROMPTS", "validator_prompts", ("default", "final_outcome"))):
         if getattr(s, key) not in allowed:
             raise ValueError(f"{name}: «{getattr(s, key)}»· γίνεται {' ή '.join(allowed)}")
     return s

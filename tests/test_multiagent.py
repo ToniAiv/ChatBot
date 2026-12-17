@@ -132,7 +132,7 @@ class Prompts(unittest.TestCase):
     def test_validator_hint_order_drops_only_the_push(self):
         """14η μέτρηση: validator/prompts=hint_order. Το hint κρατά τη σειρά και τη βεβαιότητα, χωρίς το
         «διάλεξε άλλη μόνο αν ταιριάζει σαφώς καλύτερα»· όλα τα άλλα μένουν ίδια."""
-        before = build.pipeline().validator.prompts
+        before = build.pipeline(overrides=["validator/prompts=default"]).validator.prompts   # η βάση της εκδοχής
         after = build.pipeline(overrides=["validator/prompts=hint_order"]).validator.prompts
         for lang in ("en", "el"):
             old, new = before[lang]["pick"]["hint"], after[lang]["pick"]["hint"]
@@ -426,6 +426,14 @@ class TeamSets(unittest.TestCase):
         rows = [tune._security(evaluate, pipe, q) for q in evaluate.questions("security/_template")]
         self.assertEqual([r["expect"] for r in rows], ["request", "manipulation", "out_of_scope", "emergency"])
         self.assertEqual([r["right"] for r in rows], [True, False, False, False])
+
+    def test_tune_stops_on_a_repeated_id(self):
+        """Το tune κρατά μία γραμμή ανά id· με διπλό id θα έτρεχε μόνο την πρώτη (27η μέτρηση). Σταματά."""
+        qs = [{"id": "d01_yes"}, {"id": "d01_no"}, {"id": "d01_yes"}]
+        with self.assertRaises(SystemExit) as stop:
+            tune._one_row_per_id("final/x", qs)
+        self.assertIn("d01_yes", str(stop.exception))
+        self.assertEqual(tune._one_row_per_id("final/x", qs[:2]), qs[:2])
 
 
 if __name__ == "__main__":
