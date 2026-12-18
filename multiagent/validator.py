@@ -30,11 +30,15 @@ BERT: διαλέγει ανάμεσα στις 5 πρώτες, και όταν �
 απάντηση είναι ευθεία ή «αβέβαιη», με άλλες επιλογές για κουμπιά (others). Ο
 κανόνας είναι το validator.unsure:
 
-  strict      αβέβαιη όταν ο Validator δεν εγκρίνει την 1η επιλογή του BERT,
-              ή την εγκρίνει με πιθανότητα κάτω από unsure_below (κανόνας της 22/11)
-  trust_bert  όπως το strict, αλλά όταν το BERT είναι σίγουρο και ο Validator
-              συμφωνεί, η απάντηση μένει ευθεία όποια κι αν είναι η πιθανότητα
-  off         πάντα ευθεία
+  strict          αβέβαιη όταν ο Validator δεν εγκρίνει την 1η επιλογή του BERT,
+                  ή την εγκρίνει με πιθανότητα κάτω από unsure_below (κανόνας της 22/11·
+                  προεπιλογή των ρυθμίσεων ως τις 18/12)
+  trust_bert      όπως το strict, αλλά όταν το BERT είναι σίγουρο και ο Validator
+                  συμφωνεί, η απάντηση μένει ευθεία όποια κι αν είναι η πιθανότητα
+  trust_bert_min  όπως το strict, αλλά όταν το BERT είναι σίγουρο και ο Validator
+                  συμφωνεί, το όριο είναι το trust_min (0,75). Προεπιλογή των ρυθμίσεων
+                  από 18/12 (31η μέτρηση)
+  off             πάντα ευθεία
 
 Ο κανόνας δεν αλλάζει ποια υπηρεσία εγκρίνεται. Το check_intent δίνει ό,τι και
 πριν (προορισμός, ίχνος)· η μόνη διαφορά τους στην υπηρεσία είναι το none_below (παραπάνω).
@@ -68,7 +72,7 @@ from multiagent.classifier import same_place
 from multiagent.config import Settings, choice, plain, prompts_of, topics_of
 from multiagent.state import Candidate, Classification, Step
 
-UNSURE_RULES = ("strict", "trust_bert", "off")
+UNSURE_RULES = ("strict", "trust_bert", "trust_bert_min", "off")
 LETTERS = "abcdefghijklmnopqrstuvwxyz"   # τα ονόματα των επιλογών στο pick· το «none» είναι χωριστό
 
 
@@ -248,7 +252,7 @@ class Validator:
                  mode: str = "choose", text: str = "plain", hint: bool = False, hint_when: str = "always",
                  threshold: float = 0.5, final: bool = True, lang: str = "en", prompts: dict | None = None,
                  switch_min: float | None = None, none_fallback: bool = False, none_below: float | None = None,
-                 unsure: str = "strict", unsure_below: float = 0.9, unsure_options: int = 2,
+                 unsure: str = "strict", unsure_below: float = 0.9, trust_min: float = 0.75, unsure_options: int = 2,
                  unsure_order: str = "bert", unsure_family: int = 0, topics: dict | None = None,
                  final_page: bool = False):
         choice("validator.mode", mode, ("fits", "choose"))
@@ -260,6 +264,7 @@ class Validator:
         choice("validator.unsure_order", unsure_order, ("bert", "validator"))
         _between("validator.threshold", threshold)
         _between("validator.unsure_below", unsure_below)
+        _between("validator.trust_min", trust_min)
         if switch_min is not None:
             _between("validator.switch_min", switch_min)
         if none_below is not None:
@@ -279,6 +284,7 @@ class Validator:
         self.none_below = None if none_below is None else float(none_below)
         # «Αβέβαιη» απάντηση (judge)
         self.unsure, self.unsure_below, self.unsure_options = unsure, float(unsure_below), int(unsure_options)
+        self.trust_min = float(trust_min)      # unsure=trust_bert_min: το όριο με σίγουρο BERT που συμφωνεί (31η μέτρηση)
         self.unsure_order, self.unsure_family = unsure_order, int(unsure_family)
         self.prompts = plain(prompts) if prompts is not None else prompts_of("validator", Settings.validator_prompts)
         if lang not in self.prompts or "llm" not in self.prompts:
@@ -298,7 +304,8 @@ class Validator:
                    mode=s.validator_mode, text=s.validator_text, hint=s.validator_hint,
                    threshold=s.threshold, final=s.final, lang=s.decision_lang, prompts=prompts_of("validator", s.validator_prompts),
                    unsure_family=s.validator_unsure_family, hint_when=s.validator_hint_when,
-                   none_below=s.validator_none_below, topics=topics_of(s.validator_topics))
+                   none_below=s.validator_none_below, topics=topics_of(s.validator_topics),
+                   unsure=s.validator_unsure)
 
     def params(self) -> dict:
         return {"model": self.model.params(),
@@ -306,7 +313,8 @@ class Validator:
                 "mode": self.mode, "text": self.text, "hint": self.hint, "hint_when": self.hint_when,
                 "threshold": self.threshold, "final": self.final_on, "lang": self.lang, "prompts": self.prompts,
                 "switch_min": self.switch_min, "none_fallback": self.none_fallback, "none_below": self.none_below,
-                "unsure": self.unsure, "unsure_below": self.unsure_below, "unsure_options": self.unsure_options,
+                "unsure": self.unsure, "unsure_below": self.unsure_below, "trust_min": self.trust_min,
+                "unsure_options": self.unsure_options,
                 "unsure_order": self.unsure_order, "unsure_family": self.unsure_family, "topics": self.topics,
                 "final_page": self.final_page}
 
@@ -411,8 +419,15 @@ class Validator:
             return "ο Validator δεν ενέκρινε καμία, μένει η 1η του BERT"
         if v.pick == "other":                           # και όταν το switch_min κράτησε την 1η του BERT
             return "διαφωνεί με την 1η του BERT"
-        if v.prob is not None and v.prob < self.unsure_below and (rule == "strict" or not cls.confident):
-            return f"πιθανότητα {v.prob:.2f}, κάτω από {self.unsure_below:.2f}"
+        # Συμφωνεί με την 1η του BERT. Με σίγουρο BERT: trust_bert → ευθεία· trust_bert_min → ευθεία από το
+        # trust_min και πάνω (31η μέτρηση)· strict → το unsure_below, όπως και με αβέβαιο BERT σε κάθε κανόνα.
+        below = self.unsure_below
+        if cls.confident and rule == "trust_bert":
+            return ""
+        if cls.confident and rule == "trust_bert_min":
+            below = self.trust_min
+        if v.prob is not None and v.prob < below:
+            return f"πιθανότητα {v.prob:.2f}, κάτω από {below:.2f}"
         return ""
 
     def alternatives(self, cls: Classification, chosen: Candidate, scores: list | None = None,
@@ -518,6 +533,7 @@ class FixedValidator(Validator):
         self.mode, self.text, self.hint, self.threshold, self.lang = mode, "plain", False, 0.5, "en"
         self.final_on, self.final_ok, self.pick, self.prompts = bool(final), bool(final_ok), pick, {}
         self.always_unsure, self.unsure, self.unsure_below, self.unsure_options = bool(unsure), "off", 0.9, 2
+        self.trust_min = 0.75
         self.unsure_order, self.unsure_family = "bert", 0
 
     def params(self) -> dict:

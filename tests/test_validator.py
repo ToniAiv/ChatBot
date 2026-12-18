@@ -393,7 +393,7 @@ class ValidatorText(unittest.TestCase):
 
 
 class ValidatorUnsure(unittest.TestCase):
-    """«Αβέβαιη» απάντηση (judge, validator.unsure: strict · trust_bert · off). Το check_intent δεν αλλάζει·
+    """«Αβέβαιη» απάντηση (judge, validator.unsure: strict · trust_bert · trust_bert_min · off). Το check_intent δεν αλλάζει·
     το pipeline καλεί το judge από 17/12 (pipeline.unsure=show)."""
     bert = staticmethod(bert)
 
@@ -406,13 +406,39 @@ class ValidatorUnsure(unittest.TestCase):
         return validator.Validator(model=ScriptedModel(answer), final=False, **settings).judge("x", cls)
 
     def test_low_probability_with_a_sure_bert_depends_on_the_rule(self):
-        self.assertEqual(self.judge(self.answer("a", 0.7), self.bert()).unsure,          # strict, η προεπιλογή
+        self.assertEqual(self.judge(self.answer("a", 0.7), self.bert()).unsure,          # strict, της κλάσης
                          "πιθανότητα 0.70, κάτω από 0.90")
         self.assertEqual(self.judge(self.answer("a", 0.7), self.bert(), unsure="trust_bert").unsure, "")
         self.assertEqual(self.judge(self.answer("a", 0.95), self.bert()).unsure, "")
 
-    def test_low_probability_with_an_unsure_bert_is_unsure_in_both_rules(self):
-        for rule in ("strict", "trust_bert"):
+    def test_trust_bert_min_lowers_the_limit_only_for_a_sure_bert_that_agrees(self):
+        rule = {"unsure": "trust_bert_min"}                                     # trust_min: 0.75
+        self.assertEqual(self.judge(self.answer("a", 0.8), self.bert(), **rule).unsure, "")
+        self.assertEqual(self.judge(self.answer("a", 0.7), self.bert(), **rule).unsure,
+                         "πιθανότητα 0.70, κάτω από 0.75")
+        self.assertEqual(self.judge(self.answer("a", 0.8), self.bert(False), **rule).unsure,
+                         "πιθανότητα 0.80, κάτω από 0.90")
+        self.assertEqual(self.judge(self.answer("c", 0.95), self.bert(), **rule).unsure,
+                         "διαφωνεί με την 1η του BERT")
+        self.assertEqual(self.judge(self.answer("a", 0.7), self.bert(), trust_min=0.6, **rule).unsure, "")
+        agent = build.pipeline(overrides=["validator.unsure=trust_bert_min"]).validator
+        self.assertEqual((agent.unsure, agent.unsure_below, agent.trust_min), ("trust_bert_min", 0.9, 0.75))
+
+    def test_trust_bert_min_is_the_default_since_m31(self):
+        """Προεπιλογή των ρυθμίσεων από 18/12, με απόφαση του χρήστη (31η μέτρηση), και στον παλιό τρόπο
+        (MA_VALIDATOR_UNSURE). Η κλάση κρατά το strict, όπως και οι άλλες ρυθμίσεις της την αρχική τους τιμή."""
+        agent = build.pipeline().validator
+        self.assertEqual((agent.unsure, agent.trust_min), ("trust_bert_min", 0.75))
+        self.assertEqual(config.load().validator_unsure, "trust_bert_min")
+        self.assertEqual(validator.Validator.from_settings(config.load()).unsure, "trust_bert_min")
+        with mock.patch.dict("os.environ", {"MA_VALIDATOR_UNSURE": "strict"}):          # η επιστροφή
+            self.assertEqual(validator.Validator.from_settings(config.load()).unsure, "strict")
+        with mock.patch.dict("os.environ", {"MA_VALIDATOR_UNSURE": "some"}), self.assertRaises(ValueError):
+            config.load()
+        self.assertEqual(build.pipeline(overrides=["validator.unsure=strict"]).validator.unsure, "strict")
+
+    def test_low_probability_with_an_unsure_bert_is_unsure_in_every_rule(self):
+        for rule in ("strict", "trust_bert", "trust_bert_min"):
             with self.subTest(rule=rule):
                 self.assertTrue(self.judge(self.answer("a", 0.7), self.bert(False), unsure=rule).unsure)
 
@@ -549,6 +575,7 @@ class ValidatorSettings(unittest.TestCase):
 
     def test_numbers_out_of_range_stop(self):
         for bad in ({"threshold": 1.2}, {"threshold": "high"}, {"unsure_below": 1.5}, {"switch_min": -0.1},
+                    {"trust_min": 1.2}, {"trust_min": -0.1},
                     {"none_below": 1.2}, {"none_below": -0.1}, {"unsure_options": -1}, {"unsure_options": 1.5}):
             with self.subTest(**bad), self.assertRaises(ValueError):
                 validator.Validator(model=ScriptedModel({}), final=False, **bad)
@@ -557,9 +584,9 @@ class ValidatorSettings(unittest.TestCase):
 
     def test_the_edges_are_allowed(self):
         agent = validator.Validator(model=ScriptedModel({}), final=False, threshold=0, unsure_below=1,
-                                    switch_min=1, unsure_options=0)
-        self.assertEqual((agent.threshold, agent.unsure_below, agent.switch_min, agent.unsure_options),
-                         (0.0, 1.0, 1.0, 0))
+                                    switch_min=1, unsure_options=0, trust_min=0)
+        self.assertEqual((agent.threshold, agent.unsure_below, agent.switch_min, agent.unsure_options, agent.trust_min),
+                         (0.0, 1.0, 1.0, 0, 0.0))
 
 
 class ValidatorFamily(unittest.TestCase):

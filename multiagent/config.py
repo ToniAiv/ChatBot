@@ -23,6 +23,9 @@
     MA_GREEKLISH=raw | greek          Security και Validator βλέπουν τα greeklish όπως γράφτηκαν, ή σε ελληνικά
     MA_PIPELINE_UNSURE=show | hide    το «μάλλον» του Validator στην απάντηση, ή όπως ως τις 16/12
                                       (Settings.pipeline_unsure)
+    MA_VALIDATOR_UNSURE=trust_bert_min | strict | trust_bert | off   πότε η απάντηση του Validator δίνεται με
+                                      «μάλλον» (trust_bert_min: προεπιλογή από 18/12· strict: ως τις 18/12)
+                                      (Settings.validator_unsure)
     MA_VALIDATOR_TEXT=plain | clean | dept_topics   περιγραφές των υπηρεσιών για τον Validator (Settings.validator_text)
     MA_VALIDATOR_TOPICS=written | written_pol | written_deyah_tap | written_pages | written_tap | auto   θέματα
                                       γραμμένα με το χέρι (written_pol: και της Πολεοδομίας· written_deyah_tap: και
@@ -214,6 +217,10 @@ class Settings:
     # αλλιώς η επόμενη του BERT. Προεπιλογή από 1/12: η σωστή στα κουμπιά σε 29 αντί για 25 από τις
     # 41 αβέβαιες λάθος, και σε 23 από τις 43 όταν λείπει από τις 5 του BERT (11η μέτρηση).
     validator_unsure_family: int = 1
+    # Πότε η απάντηση του Validator δίνεται με «μάλλον» (validator.unsure). trust_bert_min, προεπιλογή από 18/12 με
+    # απόφαση του χρήστη: με σίγουρο BERT που συμφωνεί, ευθεία από πιθανότητα 0,75 αντί για 0,9· 32 περιττά
+    # «μάλλον» λιγότερα στις 283 νέες ερωτήσεις, με 1 νέα ευθεία λάθος (31η μέτρηση). strict: ως τις 18/12.
+    validator_unsure: str = "trust_bert_min"
     # «Καμία» με πιθανότητα κάτω από αυτή: η πιο πιθανή επιλογή, ως «αβέβαιη», μόνο στο judge· το check_intent
     # (pipeline) δεν αλλάζει. Προεπιλογή από 14/12 με απόφαση του χρήστη (24η μέτρηση· None: ανενεργό).
     validator_none_below: float | None = 0.55
@@ -243,7 +250,7 @@ def load(profile: str | None = None, **overrides) -> Settings:
                       ("MA_EMERGENCY", "emergency"), ("MA_SPLIT_LANGS", "split_langs"),
                       ("MA_VALIDATOR_MODE", "validator_mode"), ("MA_GREEKLISH", "greeklish"),
                       ("MA_PIPELINE_UNSURE", "pipeline_unsure"), ("MA_VALIDATOR_TEXT", "validator_text"),
-                      ("MA_VALIDATOR_TOPICS", "validator_topics"),
+                      ("MA_VALIDATOR_TOPICS", "validator_topics"), ("MA_VALIDATOR_UNSURE", "validator_unsure"),
                       ("MA_SECURITY_PROMPTS", "security_prompts"), ("MA_VALIDATOR_PROMPTS", "validator_prompts")):
         if os.environ.get(name):
             setattr(s, key, os.environ[name].strip().lower())
@@ -264,6 +271,8 @@ def load(profile: str | None = None, **overrides) -> Settings:
                                ("MA_VALIDATOR_TEXT", "validator_text", ("plain", "clean", "dept_topics")),
                                ("MA_VALIDATOR_TOPICS", "validator_topics",
                                 ("written", "written_pol", "written_deyah_tap", "written_pages", "written_tap", "auto")),
+                               ("MA_VALIDATOR_UNSURE", "validator_unsure",
+                                ("trust_bert_min", "strict", "trust_bert", "off")),
                                ("MA_SECURITY_PROMPTS", "security_prompts", ("default", "claude_v2")),
                                ("MA_VALIDATOR_PROMPTS", "validator_prompts", ("default", "final_outcome"))):
         if getattr(s, key) not in allowed:
