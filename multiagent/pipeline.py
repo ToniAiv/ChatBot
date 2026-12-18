@@ -11,7 +11,10 @@
                   emergency=block· με emergency=answer συνεχίζει, και η απάντηση
                   ξεκινά με το 112
     5. BERT       υποψήφιοι προορισμοί ανά αίτημα
-    6. Validator  ταιριάζει κάποιος;
+    6. Validator  ταιριάζει κάποιος; (judge)
+                    ναι → απάντηση· αν ο Validator δεν είναι σίγουρος («μάλλον»,
+                          pipeline.unsure=show), ξεκινά με «Μάλλον ψάχνετε αυτό:» και οι
+                          άλλες επιλογές του γίνονται κουμπιά
                     όχι, και ο Security είπε «εκτός αρμοδιότητας» → απάντηση «άλλος
                           φορέας», με τις επιλογές του BERT αν υπάρχουν
                     όχι → case 1: ο Welcome αναδιατυπώνει και το BERT ξανατρέχει
@@ -35,6 +38,7 @@
 from __future__ import annotations
 
 import time
+from dataclasses import replace
 
 import connector as C
 
@@ -43,7 +47,7 @@ from multiagent.classifier import Classifier
 from multiagent.config import choice
 from multiagent.security import Security
 from multiagent.state import Reply, Segment, Session, Step
-from multiagent.validator import Validator
+from multiagent.validator import Validator, Verdict
 from multiagent.welcome import Welcome
 
 
@@ -74,22 +78,23 @@ class Pipeline:
     """Η σειρά των βημάτων για ένα μήνυμα, με τους agents που του δίνονται."""
 
     def __init__(self, *, welcome: Welcome, security: Security, classifier: Classifier,
-                 validator: Validator, greeklish: str = "greek"):
+                 validator: Validator, greeklish: str = "greek", unsure: str = "show"):
         choice("pipeline.greeklish", greeklish, ("raw", "greek"))
+        choice("pipeline.unsure", unsure, ("show", "hide"))
         self.welcome, self.security, self.classifier, self.validator = welcome, security, classifier, validator
-        self.greeklish = greeklish
+        self.greeklish, self.unsure = greeklish, unsure
 
     @classmethod
     def from_settings(cls, s: config.Settings) -> Pipeline:
         """Από τις παλιές ρυθμίσεις (config.py, μεταβλητές MA_*)."""
         return cls(welcome=Welcome.from_settings(s), security=Security.from_settings(s), classifier=Classifier(),
-                   validator=Validator.from_settings(s), greeklish=s.greeklish)
+                   validator=Validator.from_settings(s), greeklish=s.greeklish, unsure=s.pipeline_unsure)
 
     def params(self) -> dict:
         """Όλες οι ρυθμίσεις των κομματιών (για σύγκριση δύο τρόπων κατασκευής)."""
         return {"welcome": self.welcome.params(), "security": self.security.params(),
                 "classifier": self.classifier.params(), "validator": self.validator.params(),
-                "greeklish": self.greeklish}
+                "greeklish": self.greeklish, "unsure": self.unsure}
 
     def describe(self) -> str:
         """Ποια μοντέλα και ποιες βασικές ρυθμίσεις, σε δύο γραμμές."""
@@ -99,7 +104,7 @@ class Pipeline:
         return ("Μοντέλα: " + ", ".join(f"{r}={m.name}" for r, m in roles if m)
                 + f"\n«Εκτός αρμοδιότητας»: {s.scope} BERT · ερωτήσεις decision model: {s.lang}"
                 + f" · «επείγον»: {s.emergency} · χωρισμός: {w.split_langs}"
-                + f" · Validator: {v.mode}, {v.text} · greeklish: {self.greeklish}")
+                + f" · Validator: {v.mode}, {v.text} · «μάλλον»: {self.unsure} · greeklish: {self.greeklish}")
 
     def _classify(self, text: str, pending, trace: list, note: str = ""):
         t0 = time.monotonic()
@@ -115,6 +120,29 @@ class Pipeline:
             return self.classifier.options(cls, cls.top[:3]), C.MSG[cls.lang]["suggest"]
         return self.classifier.options(cls), None
 
+    def _judge(self, said: str, cls) -> Verdict:
+        """Βήμα 6: η κρίση του Validator (judge), με το «μάλλον» (unsure) και τις άλλες επιλογές.
+
+        pipeline.unsure=hide: ό,τι έδινε το pipeline ως τις 16/12 (check_intent), χωρίς «μάλλον».
+        Το none_below (η πιο πιθανή επιλογή εκεί που το μοντέλο είπε «καμία» χωρίς σιγουριά) δίνεται μόνο ως
+        «μάλλον»· με validator.unsure=off μένει ό,τι θα έδινε ο Validator χωρίς αυτό, όπως στο check_intent,
+        γιατί χωρίς «μάλλον» ο κανόνας κάνει ζημιά (24η μέτρηση)."""
+        if self.unsure == "hide":
+            chosen, step = self.validator.check_intent(said, cls)
+            return Verdict(chosen, step)
+        v = self.validator.judge(said, cls)
+        if v.rule == "none_below" and not v.unsure:
+            chosen, note = v.without_below
+            detail = f"{note} · όχι none_below («{v.chosen.title}»): χωρίς «μάλλον» (validator.unsure=off)"
+            v = replace(v, chosen=chosen, rule="none_fallback" if chosen else "", without_below=None,
+                        step=replace(v.step, detail=detail))
+        return v
+
+    def _hedge(self, seg: Segment, v: Verdict, cls) -> None:
+        """Το «μάλλον» μιας απάντησης: γιατί, και οι άλλες επιλογές του Validator ως κουμπιά (welcome.compose)."""
+        seg.unsure = v.unsure
+        seg.options = self.classifier.options(cls, v.others) if v.unsure else []
+
     def _resolve(self, seg: Segment, pending, trace: list) -> None:
         """Βήματα 5 και 6 για ένα αίτημα: BERT, Validator, case 1, case 2."""
         cls = self._classify(seg.text, pending, trace)
@@ -126,12 +154,13 @@ class Pipeline:
         seg.cls = cls
 
         said = seg.view or seg.text                     # οι λέξεις του πολίτη, ή η μεταγραφή τους (greeklish)
-        chosen, step = self.validator.check_intent(said, cls)
-        trace.append(step)
         outside = seg.label == "out_of_scope"           # μόνο με scope=after φτάνει ως εδώ
         urgent = seg.label == "emergency"               # μόνο με emergency=answer φτάνει ως εδώ
-        if chosen:
-            seg.chosen, seg.how = chosen, _how(cls, chosen)
+        v = self._judge(said, cls)
+        trace.append(v.step)
+        if v.chosen:
+            seg.chosen, seg.how = v.chosen, _how(cls, v.chosen)
+            self._hedge(seg, v, cls)
         elif outside or urgent:
             pass        # χωρίς case 1: δεν ψάχνουμε υπηρεσία με το ζόρι για ό,τι ο Security ξεχώρισε
         elif self.welcome.reform_on and not cls.error:
@@ -141,11 +170,12 @@ class Pipeline:
                 again = self._classify(new, None, trace, " (αναδιατύπωση)")
                 if again.confident and again.candidates:
                     # Ο Validator κρίνει με τις λέξεις του πολίτη, όχι με την αναδιατύπωση.
-                    chosen, step = self.validator.check_intent(said, again)
-                    trace.append(step)
-                    if chosen:
+                    v = self._judge(said, again)
+                    trace.append(v.step)
+                    if v.chosen:
                         again.lang, again.aspect = cls.lang, cls.aspect
-                        seg.cls, seg.chosen, seg.how, seg.reformed = again, chosen, "reform", new
+                        seg.cls, seg.chosen, seg.how, seg.reformed = again, v.chosen, "reform", new
+                        self._hedge(seg, v, again)
 
         if seg.chosen:
             seg.status, seg.answer = "answered", self.classifier.answer(seg.chosen, seg.cls)

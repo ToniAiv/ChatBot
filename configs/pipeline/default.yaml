@@ -6,3 +6,7 @@ security: ${security}
 classifier: ${classifier}
 validator: ${validator}
 greeklish: greek      # τι βλέπουν Security και Validator σε greeklish · raw: όπως γράφτηκαν · greek: σε ελληνικά
+# Το «μάλλον» του Validator (judge) στην απάντηση. show (από 17/12): μια «αβέβαιη» απάντηση ξεκινά με
+# «Μάλλον ψάχνετε αυτό:» και οι άλλες επιλογές του Validator γίνονται κουμπιά· το validator.none_below
+# ισχύει μόνο έτσι. hide: όπως ως τις 16/12 (check_intent), χωρίς «μάλλον» και χωρίς none_below.
+unsure: show

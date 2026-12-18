@@ -52,7 +52,7 @@ class ValidatorRules(unittest.TestCase):
 class ValidatorNoneBelow(unittest.TestCase):
     """validator.none_below (24η μέτρηση· 0.55 στην προεπιλογή από 14/12): «καμία» με πιθανότητα κάτω από το όριο →
     η επιλογή με τη μεγαλύτερη πιθανότητα, πάντα ως αβέβαιη, ό,τι κι αν λέει το BERT. Μόνο στο judge: το
-    check_intent, που καλεί το pipeline, δίνει ό,τι και χωρίς none_below."""
+    check_intent δίνει ό,τι και χωρίς none_below. Το pipeline, από 17/12, μόνο με «μάλλον» (test_multiagent, Unsure)."""
     SPLIT = {"pick": {"choice": "none", "probabilities": {"none": 0.55, "a": 0.15, "b": 0.3}}}
     SURE_NONE = {"pick": {"choice": "none", "probabilities": {"none": 0.7, "b": 0.3}}}
     LOW_PICK = {"pick": {"choice": "c", "probabilities": {"c": 0.47, "a": 0.39, "none": 0.14}}}   # κάτω από το 0,5
@@ -73,7 +73,7 @@ class ValidatorNoneBelow(unittest.TestCase):
         self.assertEqual(build.pipeline(overrides=NO_OLLAMA + ["validator.none_below=0.6"]).validator.none_below, 0.6)
 
     def test_check_intent_gives_what_it_gives_without_none_below(self):
-        """Το pipeline (check_intent) δεν αλλάζει με το none_below, και μαζί με τους άλλους κανόνες."""
+        """Το check_intent (pipeline.unsure=hide, evaluate) δεν αλλάζει με το none_below, και μαζί με τους άλλους κανόνες."""
         def pick(answer, sure, **rules):
             agent = validator.Validator(model=ScriptedModel(answer), final=False, **rules)
             chosen, _step = agent.check_intent("x", self.bert(sure))
@@ -258,8 +258,8 @@ class ValidatorText(unittest.TestCase):
 
     def test_topics_settings(self):
         import csv
-        agent = build.pipeline(overrides=NO_OLLAMA).validator          # written_pages, προεπιλογή από 10/12
-        self.assertEqual(agent.topics, config.topics_of("written_pages"))
+        agent = build.pipeline(overrides=NO_OLLAMA).validator          # written_tap, προεπιλογή από 18/12
+        self.assertEqual(agent.topics, config.topics_of("written_tap"))
         pol = build.pipeline(overrides=NO_OLLAMA + ["validator/topics=written_pol"]).validator.topics   # τα τμήματα
         with open(ROOT / "mappings" / "departments.csv", encoding="utf-8") as f:
             names = {r["name"] for r in csv.DictReader(f)}
@@ -271,7 +271,7 @@ class ValidatorText(unittest.TestCase):
         for name in ("tev1-en-clean", "tev1-en-clean-hint"):           # μετρήθηκαν με τα αυτόματα θέματα
             with self.subTest(experiment=name):
                 self.assertEqual(build.pipeline(name, overrides=NO_OLLAMA).validator.topics, {})
-        self.assertEqual(config.load().validator_topics, "written_pages")  # ο παλιός τρόπος, με την ίδια προεπιλογή
+        self.assertEqual(config.load().validator_topics, "written_tap")  # ο παλιός τρόπος, με την ίδια προεπιλογή
         self.assertEqual(validator.Validator.from_settings(config.load()).topics, agent.topics)
         with mock.patch.dict("os.environ", {"MA_VALIDATOR_TOPICS": "auto"}):
             self.assertEqual(validator.Validator.from_settings(config.load()).topics, {})
@@ -359,13 +359,12 @@ class ValidatorText(unittest.TestCase):
             self.assertEqual(validator.Validator.from_settings(config.load()).topics, dt)
 
     def test_written_pages_adds_only_three_pages(self):
-        """validator/topics=written_pages (προεπιλογή από 10/12· 22η μέτρηση): τα θέματα του written_pol αυτούσια, και
-        επιπλέον τριών σελίδων. Έτσι η επιστροφή στο written_pol αλλάζει μόνο αυτές τις 3 σελίδες. Της «Δήλωσης Βλάβης
-        ΔΕΥΑΗ» ίδια με το written_deyah_tap (21η μέτρηση· ο χρήστης αποφάσισε να κρατηθούν). Η ΔΕΥΑΗ (τηλέφωνο) μένει
-        με τα αυτόματα θέματα."""
+        """validator/topics=written_pages (προεπιλογή 10/12 ως 18/12· 22η μέτρηση): τα θέματα του written_pol αυτούσια,
+        και επιπλέον τριών σελίδων. Έτσι η επιστροφή στο written_pol αλλάζει μόνο αυτές τις 3 σελίδες. Της «Δήλωσης
+        Βλάβης ΔΕΥΑΗ» ίδια με το written_deyah_tap (21η μέτρηση· ο χρήστης αποφάσισε να κρατηθούν). Η ΔΕΥΑΗ (τηλέφωνο)
+        μένει με τα αυτόματα θέματα."""
         pol = build.pipeline(overrides=NO_OLLAMA + ["validator/topics=written_pol"]).validator.topics  # η επιστροφή
         pages = build.pipeline(overrides=NO_OLLAMA + ["validator/topics=written_pages"]).validator.topics
-        self.assertEqual(build.pipeline(overrides=NO_OLLAMA).validator.topics, pages)  # η προεπιλογή
         added = {"Δήλωση Βλάβης ΔΕΥΑΗ": 3, "Ηλεκτρονική Εξόφληση Λογαριασμού ΔΕΥΑΗ": 2, "Καταγγελία δολιοφθορών": 2}
         self.assertEqual(set(pages) - set(pol), set(added))
         self.assertEqual({k: v for k, v in pages.items() if k in pol}, pol)
@@ -376,9 +375,26 @@ class ValidatorText(unittest.TestCase):
         with mock.patch.dict("os.environ", {"MA_VALIDATOR_TOPICS": "written_pages"}):
             self.assertEqual(validator.Validator.from_settings(config.load()).topics, pages)
 
+    def test_written_tap_adds_only_three_options(self):
+        """validator/topics=written_tap (προεπιλογή από 18/12· 30ή μέτρηση· ανάπτυξη 17/12): τα θέματα του written_pages
+        αυτούσια, και επιπλέον της σελίδας ΤΑΠ, του Τμήματος ΤΑΠ και της «Μεταδημότευσης αγάμου». Έτσι η επιστροφή στο
+        written_pages αλλάζει μόνο αυτές τις 3 επιλογές. Οι άλλες σελίδες μεταδημότευσης μένουν με την περιγραφή τους."""
+        pages = build.pipeline(overrides=NO_OLLAMA + ["validator/topics=written_pages"]).validator.topics  # η επιστροφή
+        tap = build.pipeline(overrides=NO_OLLAMA + ["validator/topics=written_tap"]).validator.topics
+        self.assertEqual(build.pipeline(overrides=NO_OLLAMA).validator.topics, tap)  # η προεπιλογή
+        added = {"ΤΑΠ - Τέλη Φωτισμού και Καθαριότητας": 6, "Τμήμα ΤΑΠ": 2, "Μεταδημότευση αγάμου": 2}
+        self.assertEqual(set(tap) - set(pages), set(added))
+        self.assertEqual({k: v for k, v in tap.items() if k in pages}, pages)
+        self.assertEqual({k: len(tap[k]) for k in added}, added)
+        self.assertFalse([k for k in tap if k.startswith("Μεταδημότευση") and k != "Μεταδημότευση αγάμου"])
+        self.assertEqual(config.topics_of("written_tap"), tap)        # ο παλιός τρόπος διαβάζει το ίδιο αρχείο
+        with mock.patch.dict("os.environ", {"MA_VALIDATOR_TOPICS": "written_tap"}):
+            self.assertEqual(validator.Validator.from_settings(config.load()).topics, tap)
+
 
 class ValidatorUnsure(unittest.TestCase):
-    """«Αβέβαιη» απάντηση (judge, validator.unsure: strict · trust_bert · off). Το check_intent δεν αλλάζει."""
+    """«Αβέβαιη» απάντηση (judge, validator.unsure: strict · trust_bert · off). Το check_intent δεν αλλάζει·
+    το pipeline καλεί το judge από 17/12 (pipeline.unsure=show)."""
     bert = staticmethod(bert)
 
     @staticmethod
@@ -453,9 +469,13 @@ class ValidatorUnsure(unittest.TestCase):
         self.assertTrue(v.unsure)
         self.assertEqual([c.title for c in v.others], ["Υπηρεσία b", "Υπηρεσία c"])
 
-    def test_the_pipeline_reply_does_not_change(self):
+    def test_the_pipeline_reply_changes_only_with_show(self):
+        """Από 17/12 το pipeline δείχνει το «μάλλον» (pipeline.unsure=show· tests/test_multiagent.py, Unsure).
+        Με pipeline.unsure=hide η απάντηση μένει όπως ως τις 16/12."""
         same = (CLEAR, "security=off", "validator=fixed", "validator.pick=first")
-        self.assertEqual(run(*same).text, run(*same, "validator.unsure=true").text)
+        hide = (*same, "pipeline.unsure=hide")
+        self.assertEqual(run(*hide).text, run(*hide, "validator.unsure=true").text)
+        self.assertNotEqual(run(*same).text, run(*same, "validator.unsure=true").text)
 
     # Όλη η απάντηση του decision model (9η μέτρηση)
     WHOLE = {"pick": {"choice": "a", "probabilities": {"a": 0.6, "b": 0.05, "c": 0.3, "none": 0.05},

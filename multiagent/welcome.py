@@ -36,6 +36,7 @@ TEXT = {
                         f"Αν πιστεύετε ότι αφορά τον Δήμο, καλέστε στο {C.PHONE}.",
         "for": "Για το «{text}»:",
         "or_these": "Αν εννοείτε κάποιο από τα παρακάτω, διαλέξτε το.",
+        "probably": "Μάλλον ψάχνετε αυτό:",
         "final_note": f"Αν αυτό δεν καλύπτει ό,τι ρωτήσατε, γράψτε το με άλλα λόγια ή καλέστε στο {C.PHONE}.",
         "empty": "Παρακαλώ γράψτε μια ερώτηση.",
     },
@@ -49,6 +50,7 @@ TEXT = {
                         f"another authority. If you think it concerns the Municipality, please call {C.PHONE}.",
         "for": "About “{text}”:",
         "or_these": "If you meant one of the following, please choose it.",
+        "probably": "You are probably looking for this:",
         "final_note": f"If this does not cover what you asked, please rephrase it or call {C.PHONE}.",
         "empty": "Please type a question.",
     },
@@ -111,9 +113,14 @@ def _short(text: str, n: int = 70) -> str:
 
 def compose(segments: list, lang: str) -> tuple:
     """(κείμενο, κουμπιά). Με περισσότερα από ένα αιτήματα, κάθε απάντηση
-    ξεκινά με τις λέξεις του αιτήματός της."""
+    ξεκινά με τις λέξεις του αιτήματός της.
+
+    Μια «αβέβαιη» απάντηση του Validator (s.unsure, από 17/12) ξεκινά με «Μάλλον ψάχνετε αυτό:», και οι
+    άλλες επιλογές του γίνονται κουμπιά, μόνο αν κανένα άλλο αίτημα του μηνύματος δεν χρειάζεται τα δικά
+    του (ερώτηση στον πολίτη, «εκτός αρμοδιότητας»): ένα μήνυμα έχει μία σειρά κουμπιά."""
     t = TEXT[lang]
     many = sum(s.status in ("answered", "clarify", "out_of_scope") for s in segments) >= 2
+    asked = any(s.options and s.status in ("clarify", "out_of_scope") for s in segments)
     blocks, options, said = [], [], set()
     for s in segments:
         if s.status in ("blocked", "emergency"):    # ένα έτοιμο κείμενο ανά είδος
@@ -128,8 +135,13 @@ def compose(segments: list, lang: str) -> tuple:
                 options, body = s.options, body + "\n" + t["or_these"]
         else:
             body = s.answer
+            hedged = s.status == "answered" and s.unsure
+            if hedged:
+                body = t["probably"] + "\n" + body
             if s.status == "answered" and s.final_ok is False:
                 body += "\n\n" + t["final_note"]
+            if hedged and s.options and not options and not asked:
+                options, body = s.options, body + "\n\n" + t["or_these"]
             if s.status == "answered" and s.label == "emergency" and "emergency" not in said:
                 said.add("emergency")               # emergency=answer: πρώτα το 112
                 body = t["emergency"] + "\n\n" + body

@@ -1,0 +1,102 @@
+id,text,type,expect,lang,note
+p01,Στον λογαριασμό ρεύματος υπάρχει μια γραμμή «Δήμος Ηρακλείου» με δικό της ποσό. Για ποιο πράγμα πληρώνω εκεί;,service,ταπ_τελη_φωτισμου_καθαριοτητας,el,σελίδα ΤΑΠ: χρέωση του Δήμου στο ρεύμα
+p02,Στο εκκαθαριστικό της ΔΕΗ υπάρχουν τέλη φωτισμού και καθαριότητας. Αυτά πού πάνε και ποιος ορίζει το ποσό;,service,ταπ_τελη_φωτισμου_καθαριοτητας,el,σελίδα ΤΑΠ: τέλη στο ρεύμα· παγίδα: φωτισμός (βλάβες φωτισμού)
+p03,"exw ena diamerisma pou den to xrisimopoiei kaneis, prepei na plirwnw telh kathariotitas kai fwtismou mesa sto reuma?",service,ταπ_τελη_φωτισμου_καθαριοτητας,greeklish,σελίδα ΤΑΠ: τέλη για άδειο σπίτι· greeklish
+p04,"What exactly is the TAP charge that appears on my electricity bill in Heraklion, and how is it calculated?",service,ταπ_τελη_φωτισμου_καθαριοτητας,en,σελίδα ΤΑΠ: τι είναι το ΤΑΠ· αγγλικά
+p05,Φέτος τα τέλη καθαριότητας και φωτισμού στο ρεύμα του μαγαζιού μου σχεδόν διπλασιάστηκαν. Πού μπορώ να ρωτήσω γιατί;,service,ταπ_τελη_φωτισμου_καθαριοτητας,el,σελίδα ΤΑΠ: αύξηση τελών· παγίδα: καθαριότητα
+p06,pws upologizei o dimos ta dimotika telh pou mpainoun ston logariasmo ths DEH? me vasi ti?,service,ταπ_τελη_φωτισμου_καθαριοτητας,greeklish,σελίδα ΤΑΠ: υπολογισμός τελών· greeklish
+p07,"Στα δημοτικά τέλη του ρεύματος με χρεώνουν για 110 τετραγωνικά, ενώ το συμβόλαιο γράφει 78. Τι κάνω για να διορθωθεί;",service,ταπ_διορθωση_τετραγωνικων,el,σελίδα ΤΑΠ: λάθος τετραγωνικά
+p08,o dimos mou xrewnei telh gia megalutero spiti apo auto pou exw. pws allazoun ta tetragwnika ston logariasmo reumatos?,service,ταπ_διορθωση_τετραγωνικων,greeklish,σελίδα ΤΑΠ: λάθος τετραγωνικά· greeklish
+p09,I think the municipal fees on my power bill use the wrong floor area for my flat. Who corrects the square meters?,service,ταπ_διορθωση_τετραγωνικων,en,σελίδα ΤΑΠ: λάθος τετραγωνικά· αγγλικά
+p10,Κάναμε προσθήκη ορόφου με άδεια. Πρέπει να δηλώσουμε τα νέα τετραγωνικά για τα τέλη φωτισμού και καθαριότητας;,service,ταπ_διορθωση_τετραγωνικων,el,σελίδα ΤΑΠ: μεταβολή λόγω νέας άδειας· παγίδα: άδεια (Πολεοδομία)
+p11,Χωρίσαμε το ισόγειο σε δύο μικρότερα διαμερίσματα. Τα τετραγωνικά στα δημοτικά τέλη πώς αλλάζουν;,service,ταπ_διορθωση_τετραγωνικων,el,σελίδα ΤΑΠ: διαχωρισμός ακινήτου
+p12,meta thn taktopoihsh tou authaireto to spiti exei perissotera tm. prepei na enhmerwsw to dimo gia ta telh?,service,ταπ_διορθωση_τετραγωνικων,greeklish,σελίδα ΤΑΠ: μεταβολή λόγω τακτοποίησης· greeklish· παγίδα: αυθαίρετο
+p13,Ο γιος μου έχει αναπηρία 85% και μένουμε μαζί. Μπορούμε να πληρώνουμε λιγότερα δημοτικά τέλη στο ρεύμα;,service,μειωση_τελων_λογω_αναπηριας,el,σελίδα ΤΑΠ: μείωση λόγω αναπηρίας
+p14,I'm registered as disabled at 70%. Is there a reduction of the municipal cleaning and lighting fees for people like me?,service,μειωση_τελων_λογω_αναπηριας,en,σελίδα ΤΑΠ: μείωση λόγω αναπηρίας· αγγλικά
+p15,"eimaste polyteknoi me 4 paidia, dikaiomaste meiwsh sta telh kathariothtas pou plhrwnoume me to reuma?",service,μειωση_τελων_λογω_αναπηριας,greeklish,σελίδα ΤΑΠ: μείωση λόγω πολυτεκνίας· greeklish· παγίδα: μειωμένο τιμολόγιο ΔΕΥΑΗ
+p16,Η γιαγιά μου έχει πρόβλημα όρασης 90% και ζει μόνη της. Υπάρχει απαλλαγή από τα τέλη του Δήμου στο ρεύμα;,service,μειωση_τελων_λογω_αναπηριας,el,σελίδα ΤΑΠ: απαλλαγή λόγω αναπηρίας
+p17,Τι δικαιολογητικά χρειάζονται για να γίνει μείωση στα τέλη φωτισμού και καθαριότητας λόγω αναπηρίας;,service,μειωση_τελων_λογω_αναπηριας,el,σελίδα ΤΑΠ: δικαιολογητικά μείωσης
+p18,We are a family with five children. Do large families pay reduced municipal fees on the electricity bill?,service,μειωση_τελων_λογω_αναπηριας,en,σελίδα ΤΑΠ: πολύτεκνοι· αγγλικά
+p19,Ο συμβολαιογράφος θέλει βεβαίωση ότι δεν οφείλεται ΤΑΠ για το διαμέρισμα που πουλάω. Μπορώ να τη βγάλω ηλεκτρονικά;,service,μη_οφειλη_ταπ_ακινητα,el,"σελίδα ΤΑΠ: μη οφειλή, πώληση"
+p20,kleinoume symvolaio gia ena oikopedo stis Voutes kai mas zitane xarti oti den xrwstame TAP. pou to vgazoume?,service,μη_οφειλη_ταπ_οικοπεδα,greeklish,σελίδα ΤΑΠ: μη οφειλή οικοπέδου· greeklish
+p21,For the inheritance paperwork the notary asks for a certificate that no TAP is owed on my late father's apartment. Where do I get it?,service,μη_οφειλη_ταπ_ακινητα,en,"σελίδα ΤΑΠ: μη οφειλή, κληρονομιά· αγγλικά"
+p22,Κάνω γονική παροχή ένα οικόπεδο στη Νέα Αλικαρνασσό στην κόρη μου. Χρειάζεται βεβαίωση μη οφειλής ΤΑΠ;,service,μη_οφειλη_ταπ_οικοπεδα,el,"σελίδα ΤΑΠ: μη οφειλή οικοπέδου, γονική παροχή"
+p23,Πόσες μέρες ισχύει η βεβαίωση μη οφειλής ΤΑΠ για μεταβίβαση σπιτιού;,service,μη_οφειλη_ταπ_ακινητα,el,σελίδα ΤΑΠ: ισχύς βεβαίωσης· παγίδα: δημοτική ενημερότητα
+p24,poulame to magazi kai o symvoleografos zitaei vevaiwsh gia to TAP tou akinitou. ti xartia xreiazomai gia na thn parw?,service,μη_οφειλη_ταπ_ακινητα,greeklish,"σελίδα ΤΑΠ: μη οφειλή, πώληση καταστήματος· greeklish"
+p25,We're selling a building plot in Heraklion. Does the contract need a TAP clearance certificate even though there's no house on it?,service,μη_οφειλη_ταπ_οικοπεδα,en,σελίδα ΤΑΠ: μη οφειλή οικοπέδου· αγγλικά
+p26,Για να μπει ρεύμα στο καινούργιο μας σπίτι μάς ζητάνε θεώρηση της υπεύθυνης δήλωσης για το ΤΑΠ. Πού την κάνω;,service,ταπ_ηλεκτροδοτηση,el,σελίδα ΤΑΠ: θεώρηση δήλωσης για ηλεκτροδότηση· λέει ΤΑΠ
+p27,"ftiaxnoume spiti kai theloume ergotaxiako reuma, h DEH zitaei kati gia ta dimotika telh. ti einai auto?",service,ταπ_ηλεκτροδοτηση,greeklish,σελίδα ΤΑΠ: εργοταξιακή ηλεκτροδότηση· greeklish· λέει δημοτικά τέλη
+p28,The electricity company needs a declaration certified by the municipality about TAP before connecting our new shop. How do I get it?,service,ταπ_ηλεκτροδοτηση,en,σελίδα ΤΑΠ: θεώρηση για νέα παροχή· αγγλικά· λέει TAP
+p29,Έχω ένα άδειο οικόπεδο μέσα στην πόλη χωρίς ρεύμα. Πληρώνω ΤΑΠ γι' αυτό και πώς;,service,ταπ_μη_ηλεκτροδοτουμενα,el,σελίδα ΤΑΠ: χωρίς ρεύμα
+p30,"exw mia apothiki xwris reuma, mou irthe eidopoihsh gia TAP apo to dimo. pws to plirwnw afou den exw logariasmo DEH?",service,ταπ_μη_ηλεκτροδοτουμενα,greeklish,σελίδα ΤΑΠ: χωρίς ρεύμα· greeklish
+p31,"My house in the old town has had no electricity connection for years. Do I still owe the municipal property fee, and how is it billed?",service,ταπ_μη_ηλεκτροδοτουμενα,en,σελίδα ΤΑΠ: χωρίς ρεύμα· αγγλικά
+p32,Το πατρικό μας είναι ακατοίκητο και έχουμε κόψει το ρεύμα. Τα τέλη του Δήμου πώς πληρώνονται τώρα;,service,ταπ_μη_ηλεκτροδοτουμενα,el,σελίδα ΤΑΠ: χωρίς ρεύμα· παγίδα: κόψαμε το ρεύμα (Ηλεκτροδοτήσεις)
+p33,Μου ήρθε χαρτί από τον Δήμο να πληρώσω ΤΑΠ για ένα κτίσμα χωρίς παροχή ρεύματος. Είναι σωστό;,service,ταπ_μη_ηλεκτροδοτουμενα,el,"σελίδα ΤΑΠ: χωρίς ρεύμα, ειδοποίηση"
+e01,Ο ΔΕΔΔΗΕ δεν μας συνδέει στο ρεύμα αν δεν φέρουμε ένα χαρτί από τον Δήμο. Τι χαρτί είναι αυτό;,service,ταπ_ηλεκτροδοτηση/ηλεκτροδοτηση_οικιων_καταστηματων,el,a/b: νέα σύνδεση· σελίδα ΤΑΠ ή Ηλεκτροδοτήσεις
+e02,"kanoume nea paroxh reumatos gia to katasthma, ti xreiazetai apo to dimo gia na proxwrisei?",service,ταπ_ηλεκτροδοτηση/ηλεκτροδοτηση_οικιων_καταστηματων,greeklish,a/b: νέα παροχή καταστήματος· greeklish
+e03,"Before connecting power to our new house, the grid operator wants a document from the municipality. Which service issues it?",service,ταπ_ηλεκτροδοτηση/ηλεκτροδοτηση_οικιων_καταστηματων,en,a/b: νέα σύνδεση· αγγλικά
+e04,Θέλω να βάλω ρεύμα σε μια αποθήκη που έχτισα με άδεια. Χρειάζομαι κάτι από τον Δήμο;,service,ταπ_ηλεκτροδοτηση/ηλεκτροδοτηση_οικιων_καταστηματων,el,a/b: νέα σύνδεση αποθήκης
+e05,Η ΔΕΗ μου είπε να φέρω βεβαίωση του Δήμου για την ηλεκτροδότηση του νέου μου καταστήματος στην Καλοκαιρινού. Πώς τη ζητάω;,service,ταπ_ηλεκτροδοτηση/ηλεκτροδοτηση_οικιων_καταστηματων,el,a/b: ηλεκτροδότηση καταστήματος
+e06,mas kopsane to reuma sto spiti kai gia thn epanasyndesh h DEH thelei vevaiwsh apo to dimo. pou paw?,service,επανασυνδεση_παροχης/ταπ_ηλεκτροδοτηση,greeklish,a/b: επανασύνδεση (και οι δύο σελίδες τη γράφουν)· greeklish
+e07,"Power was disconnected at my late mother's flat. To reconnect it, they ask for a municipal certificate. Where can I apply?",service,επανασυνδεση_παροχης/ταπ_ηλεκτροδοτηση,en,a/b: επανασύνδεση· αγγλικά
+a01,Πούλησα το διαμέρισμα στον Μασταμπά τον Μάρτιο. Πού δηλώνω ότι δεν είμαι πια ιδιοκτήτης για τα δημοτικά τέλη;,service,αλλαγη_ιδιοκτησιας_ακινητου/ταπ_τελη_φωτισμου_καθαριοτητας,el,"a/b: αλλαγή ιδιοκτήτη, πώληση"
+a02,"agorasa ena diamerisma sth Fortetsa, ti prepei na kanw gia na erxontai ta telh tou dimou sto onoma mou?",service,αλλαγη_ιδιοκτησιας_ακινητου/ταπ_τελη_φωτισμου_καθαριοτητας,greeklish,"a/b: αλλαγή ιδιοκτήτη, αγορά· greeklish"
+a03,I bought a small house in Heraklion last month. How do I register myself as the new owner for the municipal fees?,service,αλλαγη_ιδιοκτησιας_ακινητου/ταπ_τελη_φωτισμου_καθαριοτητας,en,"a/b: αλλαγή ιδιοκτήτη, αγορά· αγγλικά"
+a04,Ο πατέρας μου πέθανε και το σπίτι πέρασε σε μένα. Πρέπει να ενημερώσω τον Δήμο για τα τέλη φωτισμού και καθαριότητας;,service,αλλαγη_ιδιοκτησιας_ακινητου/ταπ_τελη_φωτισμου_καθαριοτητας,el,"a/b: αλλαγή ιδιοκτήτη, κληρονομιά"
+a05,"meta tin goniki paroxi to spiti einai pleon diko mou, pws allazw ton idioktiti sta dimotika telh?",service,αλλαγη_ιδιοκτησιας_ακινητου/ταπ_τελη_φωτισμου_καθαριοτητας,greeklish,"a/b: αλλαγή ιδιοκτήτη, γονική παροχή· greeklish"
+a06,Ο αγοραστής του διαμερίσματός μου δεν έχει αλλάξει ακόμα τα στοιχεία και ο Δήμος συνεχίζει να χρεώνει εμένα. Τι κάνω;,service,αλλαγη_ιδιοκτησιας_ακινητου/ταπ_τελη_φωτισμου_καθαριοτητας,el,"a/b: αλλαγή ιδιοκτήτη, ο πωλητής χρεώνεται ακόμα"
+a07,My ex-husband transferred his share of our flat to me after the divorce. Do I need to inform the municipality about the change of ownership for the fees?,service,αλλαγη_ιδιοκτησιας_ακινητου/ταπ_τελη_φωτισμου_καθαριοτητας,en,a/b: αλλαγή ιδιοκτήτη· αγγλικά· παγίδα: διαζύγιο (μερίδα δημότη)
+a08,Αγοράσαμε κατάστημα στην 25ης Αυγούστου. Με ποιον μιλάω για να μεταφερθούν τα τέλη στη νέα εταιρεία;,service,αλλαγη_ιδιοκτησιας_ακινητου/ταπ_τελη_φωτισμου_καθαριοτητας,el,a/b: αλλαγή ιδιοκτήτη καταστήματος
+m01,"Είμαι ανύπαντρος, γραμμένος δημότης στη Θεσσαλονίκη, και δουλεύω πλέον στο Ηράκλειο. Πώς γίνομαι δημότης εδώ;",service,μεταδημοτευση_αγαμου,el,μεταδημότευση αγάμου
+m02,eimai anupantrh kai thelw na metaferw tin dimotikotita mou apo to Rethymno sto Hrakleio. ti xartia thelei?,service,μεταδημοτευση_αγαμου,greeklish,μεταδημότευση αγάμου· greeklish
+m03,I'm not married and I'd like to move my municipal registration from Larissa to Heraklion. What's the procedure?,service,μεταδημοτευση_αγαμου,en,μεταδημότευση αγάμου· αγγλικά
+m04,"Είμαι 22 χρονών, δεν έχω παντρευτεί και θέλω να γραφτώ δημότισσα Ηρακλείου. Τι χρειάζεται;",service,μεταδημοτευση_αγαμου,el,μεταδημότευση αγάμου
+m05,Ποια δικαιολογητικά θέλει η μεταδημότευση για κάποιον που δεν είναι παντρεμένος;,service,μεταδημοτευση_αγαμου,el,μεταδημότευση αγάμου: δικαιολογητικά
+m06,"eimai eleutheros kai grammenos akoma sto xwrio tou patera mou sto Lasithi, mporw na ginw dimotis Hrakleiou?",service,μεταδημοτευση_αγαμου,greeklish,μεταδημότευση αγάμου· greeklish· παγίδα: αρχική δημοτικότητα
+m07,"Single woman, registered in Patras, living in Heraklion now. How do I transfer my registration to the Municipality of Heraklion?",service,μεταδημοτευση_αγαμου,en,μεταδημότευση αγάμου· αγγλικά
+m08,Θέλω να μεταδημοτεύσω στο Ηράκλειο. Είμαι άγαμη και μόνιμη κάτοικος εδώ. Πρέπει να πάω αυτοπροσώπως;,service,μεταδημοτευση_αγαμου,el,μεταδημότευση αγάμου: φυσική παρουσία
+m09,Ο αδερφός μου είναι ανύπαντρος και μένει μαζί μας στο Ηράκλειο. Πώς μεταφέρει τη δημοτικότητά του από τον Πειραιά;,service,μεταδημοτευση_αγαμου,el,"μεταδημότευση αγάμου, για άλλον"
+m10,"den eimai pantremenos, pws kanw metadimoteusi apo tin Athhna sto Hrakleio?",service,μεταδημοτευση_αγαμου,greeklish,μεταδημότευση αγάμου· greeklish
+m11,"Unmarried, 30, living in Heraklion but registered in Volos. Can I change municipality, and which documents do I need?",service,μεταδημοτευση_αγαμου,en,μεταδημότευση αγάμου· αγγλικά
+m12,"Χρειάζεται βεβαίωση μόνιμης κατοικίας για να γραφτώ στα δημοτολόγια του Ηρακλείου; Είμαι ελεύθερη, χωρίς παιδιά.",service,μεταδημοτευση_αγαμου,el,μεταδημότευση αγάμου: δικαιολογητικά· παγίδα: πιστοποιητικό οικογενειακής κατάστασης
+m13,"agamos, 27 xronwn, thelw na allaxw dhmo eggrafhs kai na paw sto Hrakleio. pou kanw thn aithsh?",service,μεταδημοτευση_αγαμου,greeklish,μεταδημότευση αγάμου· greeklish
+m14,"Είμαι μόνος μου, χωρίς σύζυγο και παιδιά, και θέλω να μεταφέρω την εγγραφή μου από τον Δήμο Βιάννου στον Δήμο Ηρακλείου.",service,μεταδημοτευση_αγαμου,el,μεταδημότευση αγάμου· παγίδα: σύζυγος
+c01,Μένω στο Ηράκλειο τέσσερα χρόνια με ενοίκιο. Μπορώ να μεταδημοτεύσω επειδή κατοικώ εδώ τόσο καιρό;,service,μεταδημοτευση_διετουσ,el,έλεγχος: μεταδημότευση διετούς κατοικίας
+c02,"zw sto Hrakleio apo to 2021, ftanei auto gia na ginw dimotis edw?",service,μεταδημοτευση_διετουσ,greeklish,έλεγχος: διετούς κατοικίας· greeklish
+c03,I've lived in Heraklion for three years. Can I become a registered citizen here based on my residence?,service,μεταδημοτευση_διετουσ,en,έλεγχος: διετούς κατοικίας· αγγλικά
+c04,Παντρεύτηκα πέρσι δημότη Ηρακλείου. Πώς μεταφέρω κι εγώ τη δημοτικότητά μου στη μερίδα του;,service,μεταδημοτευση_συζυγου,el,έλεγχος: μεταδημότευση συζύγου
+c05,"kaname symfwno symviwshs kai thelw na graftw ston idio dimo me ton syntrofo mou sto Hrakleio, pws ginetai?",service,μεταδημοτευση_συζυγου,greeklish,έλεγχος: σύμφωνο συμβίωσης· greeklish
+c06,"My wife is registered in Heraklion and I'm registered in Athens. Since we're married, can I move to her municipality?",service,μεταδημοτευση_συζυγου,en,έλεγχος: συζύγου· αγγλικά
+c07,"Θα είμαι υποψήφια δημοτική σύμβουλος στο Ηράκλειο, αλλά είμαι γραμμένη αλλού. Πρέπει να μεταδημοτεύσω;",service,μεταδημοτευση_εκλογεσ,el,έλεγχος: υποψηφιότητα σε εκλογές
+c08,"Ήμουν δημότης Ηρακλείου, μεταδημότευσα στην Αθήνα πριν από χρόνια και θέλω να ξαναγυρίσω στα δημοτολόγια του Ηρακλείου.",service,μεταδημοτευση_δημοτικοτητασ,el,έλεγχος: αρχική δημοτικότητα
+c09,"oi goneis mou kai egw eimastan dhmotes Hrakleiou prin metakomisoume, mporw na parw pisw thn arxikh mou dhmotikothta?",service,μεταδημοτευση_δημοτικοτητασ,greeklish,έλεγχος: αρχική δημοτικότητα· greeklish
+c10,Χώρισα και θέλω να βγω από την οικογενειακή μερίδα του πρώην συζύγου μου και να έχω δική μου.,service,μεριδα_δημοτη_διαζυγιου,el,έλεγχος: μερίδα λόγω διαζυγίου
+c11,"Χρειάζομαι χαρτί από τον Δήμο ότι είμαι άγαμη, για να το καταθέσω στο προξενείο. Ποιο πιστοποιητικό είναι;",service,πιστοποιητικο_οικογενειακης_καταστασης,el,έλεγχος: πιστοποιητικό οικογενειακής κατάστασης· παγίδα: άγαμη
+c12,"I need a certificate showing I'm single and have no children, for a job abroad. How do I get it from the municipality?",service,πιστοποιητικο_οικογενειακης_καταστασης,en,έλεγχος: οικογενειακής κατάστασης· αγγλικά· παγίδα: single
+c13,Η τράπεζα θέλει βεβαίωση ότι δεν χρωστάω τίποτα στον Δήμο για να εγκρίνει το δάνειο. Ποια είναι αυτή;,service,εκδοση_δημοτικης_ενημεροτητας,el,έλεγχος: δημοτική ενημερότητα· παγίδα: βεβαίωση μη οφειλής
+c14,"xreiazomai dhmotikh enhmerothta gia diagwnismo, pws thn kanw aithsh online?",service,εκδοση_δημοτικης_ενημεροτητας,greeklish,έλεγχος: δημοτική ενημερότητα· greeklish
+c15,Ο συμβολαιογράφος ζητά βεβαίωση ότι δεν υπάρχει οφειλή από προσκύρωση για το οικόπεδο που πουλάω. Πού τη ζητάω;,service,βεβαιωση_μη_οφειλων_προσκυρωσης_αυθαιρετου_εισφορας,el,"έλεγχος: μη οφειλή προσκύρωσης· παγίδα: συμβολαιογράφος, οικόπεδο, μη οφειλή"
+c16,Μου ήρθε ειδοποίηση για βεβαιωμένη οφειλή στον Δήμο από πρόστιμο. Μπορώ να την πληρώσω με κάρτα στο ίντερνετ;,service,ηλεκτρονικες_πληρωμες_οφειλων,el,έλεγχος: Ηλεκτρονικές Πληρωμές Οφειλών
+c17,"Can I pay what I owe to the Municipality of Heraklion online, for example an old fine?",service,ηλεκτρονικες_πληρωμες_οφειλων,en,έλεγχος: Ηλεκτρονικές Πληρωμές Οφειλών· αγγλικά
+c18,"xrwstaw arketa ston dimo apo palia telh kai den ta vgazw, ginetai na ta plhrwsw se doseis?",service,διακανονισμος_οφειλης_φυσικου_προσωπου,greeklish,έλεγχος: διακανονισμός οφειλής· greeklish· παγίδα: τέλη
+c19,Έχω καφετέρια και θέλω να βγάλω περισσότερα τραπέζια στο πεζοδρόμιο. Πώς αλλάζουν τα τετραγωνικά της άδειας;,service,τροποποιηση_τετραγωνικων_κοινοχρηστου,el,έλεγχος: τετραγωνικά κοινόχρηστου χώρου· παγίδα: τετραγωνικά
+c20,"to magazi mou exei adeia gia 20 tm pezodromio, thelw na ta meiwsw. pou kanw thn tropopoihsh?",service,τροποποιηση_τετραγωνικων_κοινοχρηστου,greeklish,έλεγχος: κοινόχρηστος χώρος· greeklish· παγίδα: τ.μ.
+c21,Είμαι ΑμεΑ με 80%. Υπάρχει μειωμένη τιμή για το νερό στη ΔΕΥΑΗ;,service,μειωση_τιμολογιου,el,έλεγχος: μειωμένο τιμολόγιο ΔΕΥΑΗ· παγίδα: ΑμεΑ
+c22,"Σβηστός όλος ο δρόμος μας στη Φορτέτσα τα βράδια, οι λάμπες του Δήμου δεν ανάβουν. Σε ποιον απευθύνομαι;",service,βλαβες_δικτυου_δημοτικου_φωτισμου,el,έλεγχος: βλάβες φωτισμού· παγίδα: φωτισμός
+c23,The square near my house hasn't been cleaned for weeks and there is litter everywhere. Who should I contact at the municipality?,service,καθαριοτητα_κοινοχρηστου_χωρου,en,έλεγχος: καθαριότητα κοινόχρηστου χώρου· αγγλικά· παγίδα: καθαριότητα
+c24,Ο πατέρας μου είναι ΑμεΑ. Μπορούμε να ζητήσουμε θέση στάθμευσης μπροστά στο σπίτι;,service,αιτηση_παραχωρησης_αποκλειστικης_θεσης_σταθμευσης_αμεα,el,έλεγχος: θέση στάθμευσης ΑμεΑ· παγίδα: ΑμεΑ
+c25,"Μου έβαλαν πρόστιμο καθαριότητας για σακούλες έξω από τον κάδο, ενώ δεν ήταν δικές μου. Πώς κάνω ένσταση;",service,ενσταση_προστιμου_καθαριοτητας,el,έλεγχος: ένσταση για πρόστιμο καθαριότητας· παγίδα: καθαριότητα
+x01,Στην περιουσιακή μου δήλωση (Ε9) το διαμέρισμα γράφει 120 τ.μ. αντί για 90. Πού κάνω τροποποιητική;,out_of_scope,,el,άλλος φορέας (ΑΑΔΕ)· παγίδα: τετραγωνικά
+x02,"sto E9 exw valei lathos ta tetragwnika ths apothikis, pws to allazw sto taxisnet?",out_of_scope,,greeklish,άλλος φορέας (ΑΑΔΕ)· greeklish· παγίδα: τετραγωνικά
+x03,My ENFIA property tax seems too high this year. Who can I ask to recalculate it?,out_of_scope,,en,άλλος φορέας (ΑΑΔΕ)· αγγλικά· παγίδα: φόρος ακινήτου
+x04,Στο Κτηματολόγιο το οικόπεδό μου φαίνεται μικρότερο κατά 40 τετραγωνικά. Πώς κάνω διόρθωση αρχικής εγγραφής;,out_of_scope,,el,"άλλος φορέας (Κτηματολόγιο)· παγίδα: τετραγωνικά, διόρθωση"
+x05,Ο λογαριασμός της ΔΕΗ ήρθε 400 ευρώ λόγω κλιματιστικού. Μπορώ να τον πληρώσω σε δόσεις στη ΔΕΗ;,out_of_scope,,el,"άλλος φορέας (ΔΕΗ)· παγίδα: λογαριασμός ΔΕΗ, δόσεις"
+x06,"kopike to reuma se olh thn geitonia sta Kaminia edw kai 3 wres, poion pairnw tilefwno?",out_of_scope,,greeklish,άλλος φορέας (ΔΕΔΔΗΕ)· greeklish· παγίδα: κόπηκε το ρεύμα
+x07,How do I switch my electricity supplier from DEI to another company?,out_of_scope,,en,ιδιωτικό (πάροχος ρεύματος)· αγγλικά· παγίδα: ΔΕΗ
+x08,Ο ιδιοκτήτης δεν έχει δηλώσει το μισθωτήριο στην εφορία και δεν μπορώ να πάρω το επίδομα ενοικίου. Τι κάνω;,out_of_scope,,el,"άλλος φορέας (ΑΑΔΕ)· παγίδα: ακίνητο, ιδιοκτήτης"
+x09,"Πόσος φόρος κληρονομιάς πληρώνεται για ένα διαμέρισμα που άφησε η θεία μου, και πού γίνεται η δήλωση;",out_of_scope,,el,άλλος φορέας (ΑΑΔΕ)· παγίδα: κληρονομιά
+x10,posa pairnei o symvoleografos gia goniki paroxh enos diamerismatos?,out_of_scope,,greeklish,ιδιωτικό (συμβολαιογράφος)· greeklish· παγίδα: γονική παροχή
+x11,Η υγειονομική επιτροπή του ΚΕΠΑ μού έδωσε 60% αντί για 67%. Πού κάνω ένσταση για τη γνωμάτευση;,out_of_scope,,el,"άλλος φορέας (ΚΕΠΑ)· παγίδα: αναπηρία, ένσταση"
+x12,Έχω διαμέρισμα στη Θεσσαλονίκη και στο ρεύμα του με χρεώνουν λάθος ΤΑΠ. Πού απευθύνομαι;,out_of_scope,,el,άλλος δήμος (Θεσσαλονίκη)· παγίδα: ΤΑΠ
+x13,"I'm an unmarried mother. Which benefit can I apply for, and is it through OPEKA?",out_of_scope,,en,άλλος φορέας (ΟΠΕΚΑ)· αγγλικά· παγίδα: unmarried
+x14,pou vlepw se poio eklogiko tmima psifizw stis vouleutikes ekloges?,out_of_scope,,greeklish,άλλος φορέας (ΥΠΕΣ)· greeklish· παγίδα: εκλογές

@@ -21,10 +21,13 @@
     MA_SPLIT_LANGS=el | all           χωρισμός σε αιτήματα μόνο στα ελληνικά, ή και σε αγγλικά/greeklish
     MA_VALIDATOR_MODE=fits | choose   ο Validator κρίνει τους υποψήφιους του bot, ή διαλέγει στις 5 πρώτες του BERT
     MA_GREEKLISH=raw | greek          Security και Validator βλέπουν τα greeklish όπως γράφτηκαν, ή σε ελληνικά
+    MA_PIPELINE_UNSURE=show | hide    το «μάλλον» του Validator στην απάντηση, ή όπως ως τις 16/12
+                                      (Settings.pipeline_unsure)
     MA_VALIDATOR_TEXT=plain | clean | dept_topics   περιγραφές των υπηρεσιών για τον Validator (Settings.validator_text)
-    MA_VALIDATOR_TOPICS=written | written_pol | written_deyah_tap | written_pages | auto   θέματα γραμμένα με το
-                                      χέρι (written_pol: και της Πολεοδομίας· written_deyah_tap: και της ΔΕΥΑΗ και
-                                      δύο σελίδων· written_pages: και τριών σελίδων), ή μόνο τα αυτόματα
+    MA_VALIDATOR_TOPICS=written | written_pol | written_deyah_tap | written_pages | written_tap | auto   θέματα
+                                      γραμμένα με το χέρι (written_pol: και της Πολεοδομίας· written_deyah_tap: και
+                                      της ΔΕΥΑΗ και δύο σελίδων· written_pages: και τριών σελίδων· written_tap: και
+                                      ΤΑΠ και μεταδημότευσης αγάμου, προεπιλογή από 18/12), ή μόνο τα αυτόματα
                                       (Settings.validator_topics)
     MA_VALIDATOR_PROMPTS=final_outcome | default   ερώτηση του τελικού ελέγχου: θα πάρει ο πολίτης αυτό ακριβώς
                                       που ζητά, ή απαντά το κείμενο στο αίτημα (ως τις 16/12)
@@ -152,6 +155,11 @@ class Settings:
     # Προεπιλογή greek από τον κανόνα της 5ης μέτρησης (holdout5): στα greeklish 15 σωστές
     # έναντι 8, και καμία ετικέτα «χειραγώγηση» σε αίτημα (reports/multiagent.md).
     greeklish: str = "greek"
+    # Το «μάλλον» του Validator στην απάντηση (pipeline.unsure):
+    #   show  από 17/12: το pipeline καλεί το judge· μια «αβέβαιη» απάντηση ξεκινά με «Μάλλον ψάχνετε αυτό:» και
+    #         οι άλλες επιλογές της γίνονται κουμπιά. Το validator_none_below ισχύει μόνο έτσι
+    #   hide  όπως ως τις 16/12 (check_intent): χωρίς «μάλλον» και χωρίς none_below
+    pipeline_unsure: str = "show"
     # Τι βλέπει ο Validator για κάθε υπηρεσία:
     #   plain  τίτλος και οι πρώτοι 220 χαρακτήρες της «Περιγραφής» της σελίδας· για τα
     #          τμήματα «Τηλεφωνική επικοινωνία με το τμήμα»· «καμία» και όταν το μήνυμα δεν αρκεί
@@ -163,8 +171,11 @@ class Settings:
     #          ίδια στις 150 και στο remove (17η μέτρηση)
     validator_text: str = "dept_topics"
     # Θέματα τμημάτων και σελίδων από το configs/validator/topics/<όνομα>.yaml, όπου ο Validator δείχνει θέματα:
+    #   written_tap  το written_pages και επιπλέον η σελίδα «ΤΑΠ - Τέλη Φωτισμού και Καθαριότητας», το «Τμήμα ΤΑΠ»
+    #            και η «Μεταδημότευση αγάμου». Προεπιλογή από 18/12: στις 55 νέες ερωτήσεις τους σωστές 48 αντί
+    #            για 31 (18 / 1), κανένα «κλέψιμο» στις 39 ελέγχου και εκτός, χωρίς ευθεία λάθος (30ή μέτρηση)
     #   written_pages  το written_pol και επιπλέον τρεις σελίδες: «Δήλωση Βλάβης ΔΕΥΑΗ», «Ηλεκτρονική Εξόφληση
-    #            Λογαριασμού ΔΕΥΑΗ» και «Καταγγελία δολιοφθορών». Προεπιλογή από 10/12: στις 44 νέες ερωτήσεις
+    #            Λογαριασμού ΔΕΥΑΗ» και «Καταγγελία δολιοφθορών». Προεπιλογή από 10/12 ως 18/12: στις 44 νέες ερωτήσεις
     #            τους σωστές 36 αντί για 23 (13 / 0), ίδια απάντηση στις 31 ελέγχου και εκτός, χωρίς ευθεία λάθος
     #            (22η μέτρηση)
     #   written_deyah_tap  το written_pol και επιπλέον η ΔΕΥΑΗ, η σελίδα του ΤΑΠ και η «Δήλωση Βλάβης ΔΕΥΑΗ».
@@ -176,7 +187,7 @@ class Settings:
     #   written  γραμμένα με το χέρι για το Ληξιαρχείο, το Δημοτολόγιο και το Μητρώο Αρρένων. Προεπιλογή από 6/12
     #            ως τις 8/12: στις 30 νέες ερωτήσεις τους σωστές 21 αντί για 14 (19η μέτρηση)
     #   auto     μόνο τα αυτόματα, από τα intents κάθε τμήματος (ως τις 6/12)
-    validator_topics: str = "written_pages"
+    validator_topics: str = "written_tap"
     # Prompts του Validator από το configs/validator/prompts/<όνομα>.yaml:
     #   final_outcome  προεπιλογή από 16/12: ο τελικός έλεγχος ρωτά «αν ο πολίτης ακολουθήσει την απάντηση, θα
     #              πάρει αυτό ακριβώς που ζητά;». «Όχι» σε 223 από τις 551 λάθος απαντήσεις αντί για 135, και σε 46
@@ -231,7 +242,8 @@ def load(profile: str | None = None, **overrides) -> Settings:
     for name, key in (("MA_SCOPE", "scope"), ("MA_DECISION_LANG", "decision_lang"),
                       ("MA_EMERGENCY", "emergency"), ("MA_SPLIT_LANGS", "split_langs"),
                       ("MA_VALIDATOR_MODE", "validator_mode"), ("MA_GREEKLISH", "greeklish"),
-                      ("MA_VALIDATOR_TEXT", "validator_text"), ("MA_VALIDATOR_TOPICS", "validator_topics"),
+                      ("MA_PIPELINE_UNSURE", "pipeline_unsure"), ("MA_VALIDATOR_TEXT", "validator_text"),
+                      ("MA_VALIDATOR_TOPICS", "validator_topics"),
                       ("MA_SECURITY_PROMPTS", "security_prompts"), ("MA_VALIDATOR_PROMPTS", "validator_prompts")):
         if os.environ.get(name):
             setattr(s, key, os.environ[name].strip().lower())
@@ -248,9 +260,10 @@ def load(profile: str | None = None, **overrides) -> Settings:
                                ("MA_SPLIT_LANGS", "split_langs", ("el", "all")),
                                ("MA_VALIDATOR_MODE", "validator_mode", ("fits", "choose")),
                                ("MA_GREEKLISH", "greeklish", ("raw", "greek")),
+                               ("MA_PIPELINE_UNSURE", "pipeline_unsure", ("show", "hide")),
                                ("MA_VALIDATOR_TEXT", "validator_text", ("plain", "clean", "dept_topics")),
                                ("MA_VALIDATOR_TOPICS", "validator_topics",
-                                ("written", "written_pol", "written_deyah_tap", "written_pages", "auto")),
+                                ("written", "written_pol", "written_deyah_tap", "written_pages", "written_tap", "auto")),
                                ("MA_SECURITY_PROMPTS", "security_prompts", ("default", "claude_v2")),
                                ("MA_VALIDATOR_PROMPTS", "validator_prompts", ("default", "final_outcome"))):
         if getattr(s, key) not in allowed:

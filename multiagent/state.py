@@ -59,6 +59,7 @@ class Segment:
     answer: str = ""
     options: list = field(default_factory=list)
     final_ok: bool | None = None    # ο τελικός Validator
+    unsure: str = ""                # Validator (judge): γιατί η απάντηση είναι «μάλλον»· κενό: ευθεία (από 17/12)
 
 
 @dataclass

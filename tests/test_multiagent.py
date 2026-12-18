@@ -16,15 +16,16 @@ import io
 import sys
 import types
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))      # tests/: για το support, που βάζει και τη ρίζα
 
 from support import CLEAR, EL, NO_OLLAMA, ROOT, ScriptedModel, bert, run           # noqa: E402
-from multiagent import build, config, llm, security, stats, tune                   # noqa: E402
+from multiagent import build, config, llm, security, stats, tune, welcome          # noqa: E402
 from multiagent.pipeline import Pipeline                                           # noqa: E402
-from multiagent.state import Candidate, Classification                             # noqa: E402
+from multiagent.state import Candidate, Classification, Segment                    # noqa: E402
 
 
 class Configs(unittest.TestCase):
@@ -35,6 +36,16 @@ class Configs(unittest.TestCase):
 
     def test_defaults_match_the_old_settings(self):
         self.assertEqual(build.pipeline().params(), Pipeline.from_settings(config.load()).params())
+
+    def test_pipeline_unsure_matches_the_old_settings(self):
+        self.assertEqual(build.pipeline().unsure, "show")                       # προεπιλογή από 17/12
+        with mock.patch.dict("os.environ", {"MA_PIPELINE_UNSURE": "hide"}):
+            self.assertEqual(Pipeline.from_settings(config.load()).params(),
+                             build.pipeline(overrides=["pipeline.unsure=hide"]).params())
+        with mock.patch.dict("os.environ", {"MA_PIPELINE_UNSURE": "maybe"}), self.assertRaises(ValueError):
+            config.load()
+        with self.assertRaises(Exception):
+            build.pipeline(overrides=["pipeline.unsure=maybe"])
 
     def test_fixed_part_needs_its_value(self):
         with self.assertRaises(Exception):
@@ -109,6 +120,75 @@ class Paths(unittest.TestCase):
         r = run("οτιδήποτε", "security=off", "validator=off", "classifier=fixed",
                 'classifier.intent="βεβαιωση_κατοικιας"', "classifier.confidence=0.5")
         self.assertEqual(r.segments[0].status, "clarify")
+
+
+class Unsure(unittest.TestCase):
+    """Το «μάλλον» του Validator στην απάντηση (pipeline.unsure, από 17/12): το pipeline καλεί το judge, μια
+    «αβέβαιη» απάντηση ξεκινά με «Μάλλον ψάχνετε αυτό:» και οι άλλες επιλογές του Validator γίνονται κουμπιά.
+    Με hide, ό,τι ως τις 16/12 (check_intent)."""
+    UNSURE = ("security=off", "validator=fixed", "validator.pick=first", "validator.unsure=true")
+    # «καμία» με πιθανότητα 0,45, κάτω από το none_below (0,55): η πιο πιθανή επιλογή είναι η b, η 2η του BERT
+    LOW_NONE = {"pick": {"choice": "none", "probabilities": {"none": 0.45, "a": 0.2, "b": 0.35}}}
+
+    @staticmethod
+    def scripted(answer: dict, *overrides: str) -> Pipeline:
+        pipe = build.pipeline(overrides=NO_OLLAMA + list(overrides))
+        pipe.validator.model = ScriptedModel(answer)
+        return pipe
+
+    def test_unsure_answer_says_probably_and_gives_the_other_options(self):
+        r = run(CLEAR, *self.UNSURE)
+        seg = r.segments[0]
+        self.assertEqual((seg.status, seg.unsure), ("answered", "δοσμένη απάντηση (unsure)"))
+        self.assertTrue(r.text.startswith(EL["probably"] + "\n"))
+        self.assertTrue(r.text.endswith(EL["or_these"]))
+        self.assertEqual(r.options, seg.options)
+        self.assertEqual(len(r.options), 2)                                    # validator.unsure_options
+        self.assertNotIn(seg.chosen.title, [o["title"] for o in r.options])
+
+    def test_straight_answer_and_hide_give_the_reply_of_16_12(self):
+        straight = run(CLEAR, *self.UNSURE[:-1])                               # ευθεία απάντηση
+        hidden = run(CLEAR, *self.UNSURE, "pipeline.unsure=hide")
+        shown = run(CLEAR, *self.UNSURE)
+        self.assertEqual((straight.options, straight.segments[0].unsure), ([], ""))
+        self.assertNotIn(EL["probably"], straight.text)
+        self.assertEqual((hidden.text, hidden.options, hidden.segments[0].unsure), (straight.text, [], ""))
+        self.assertEqual(shown.text, f'{EL["probably"]}\n{straight.text}\n\n{EL["or_these"]}')   # ίδια απάντηση
+
+    def test_none_below_answers_only_with_probably(self):
+        pipe = self.scripted(self.LOW_NONE, "security=off")
+        seg = pipe.run(CLEAR).segments[0]
+        self.assertEqual(seg.status, "answered")
+        self.assertEqual(seg.chosen.title, pipe.validator.pool(seg.cls)[1].title)
+        self.assertIn("«καμία» μόνο με πιθανότητα 0.45", seg.unsure)
+        self.assertTrue(seg.options)
+        # hide (check_intent), ή validator.unsure=off: χωρίς «μάλλον» δεν ισχύει, μένει το «καμία»
+        for extra in ("pipeline.unsure=hide", "validator.unsure=off"):
+            with self.subTest(extra=extra):
+                r = self.scripted(self.LOW_NONE, "security=off", extra).run(CLEAR)
+                self.assertEqual(r.segments[0].status, "clarify")
+                self.assertFalse(r.segments[0].chosen)
+                if extra == "validator.unsure=off":
+                    self.assertTrue(any("όχι none_below" in s.detail for s in r.trace))
+
+    def test_none_below_answer_beats_the_out_of_scope_label(self):
+        """Όπως κάθε υπηρεσία που βρίσκουν BERT και Validator (scope=after), και ως «μάλλον»."""
+        r = self.scripted(self.LOW_NONE, "security=fixed", "security.label=out_of_scope").run(CLEAR)
+        self.assertEqual(r.segments[0].status, "answered")
+        self.assertTrue(r.segments[0].unsure)
+        self.assertTrue(any(s.action == "scope" and "δεν ισχύει" in s.detail for s in r.trace))
+
+    def test_one_row_of_buttons_and_the_question_keeps_its_own(self):
+        a, b = ({"intent": i, "title": i.upper(), "kind": "link", "url": ""} for i in "ab")
+        hedged = Segment("πρώτο αίτημα", status="answered", answer="απάντηση", unsure="x", options=[a])
+        question = Segment("δεύτερο αίτημα", status="clarify", answer="ερώτηση", options=[b])
+        text, options = welcome.compose([hedged, question], "el")
+        self.assertEqual(options, [b])
+        self.assertIn(EL["probably"], text)
+        self.assertNotIn(EL["or_these"], text)                                 # τα κουμπιά της ερώτησης
+        text, options = welcome.compose([replace(hedged, final_ok=False)], "en")
+        en = welcome.TEXT["en"]
+        self.assertEqual((text, options), (f'{en["probably"]}\nαπάντηση\n\n{en["final_note"]}\n\n{en["or_these"]}', [a]))
 
 
 class Prompts(unittest.TestCase):
