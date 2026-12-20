@@ -1,7 +1,8 @@
 """
 32η μέτρηση: ο τελικός έλεγχος του Validator (validator.final) σε όλο το bot, σε νέο σετ.
 
-Τρέχει μόνο η προεπιλογή (final: true), μία φορά ανά ερώτηση, χωρίς το σημερινό bot δίπλα. Το final=false
+Τρέχει η προεπιλογή με τον τελικό έλεγχο ανοιχτό (validator.final=true, όπως μετρήθηκε στις 19/12· κλειστός
+στην προεπιλογή από 20/12), μία φορά ανά ερώτηση, χωρίς το σημερινό bot δίπλα. Το final=false
 δεν χρειάζεται δεύτερη εκτέλεση: ο τελικός έλεγχος τρέχει τελευταίος (pipeline, βήμα 8) και, όταν λέει «όχι»,
 μόνο προσθέτει τη σημείωση final_note στο τέλος του αιτήματος (welcome.compose). Η απάντηση με final=false
 είναι το ίδιο κείμενο χωρίς τις σημειώσεις· βαθμολογείται χωριστά (στήλες *_off).
@@ -89,9 +90,9 @@ def main() -> None:
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if digest != FROZEN:
             raise SystemExit(f"Το σετ άλλαξε μετά το πάγωμα: sha256 {digest}, όχι {FROZEN}")
-    pipe = build.pipeline()
+    pipe = build.pipeline(overrides=["validator.final=true"])   # όπως μετρήθηκε· κλειστός στην προεπιλογή από 20/12
     if not pipe.validator.final_on:
-        raise SystemExit("Ο τελικός έλεγχος είναι κλειστός (validator.final=false): η μέτρηση θέλει την προεπιλογή")
+        raise SystemExit("Ο τελικός έλεγχος είναι κλειστός (validator.final=false): η μέτρηση τον θέλει ανοιχτό")
     llm.require([m for m in (pipe.welcome.split_model, pipe.welcome.reform_model, pipe.security.model,
                              pipe.validator.model, pipe.validator.final_model) if m is not None])
     pipe.classifier.load()

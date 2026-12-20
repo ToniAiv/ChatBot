@@ -678,13 +678,36 @@ class ValidatorFinal(unittest.TestCase):
                 self.assertIn("το μοντέλο δεν απάντησε", step.detail)
 
     def test_a_no_adds_a_note_to_the_reply(self):
-        pipe = build.pipeline(overrides=NO_OLLAMA + ["security=off"])
+        pipe = build.pipeline(overrides=NO_OLLAMA + ["security=off", "validator.final=true"])
         pipe.validator.final_model = ScriptedModel({"answers": {"noul": 0.1}})
         r = pipe.run(CLEAR)
         self.assertEqual((r.segments[0].status, r.segments[0].final_ok), ("answered", False))
         self.assertIn(EL["final_note"], r.text)
         pipe.validator.final_model = ScriptedModel({"answers": {"noul": 0.9}})
         self.assertNotIn(EL["final_note"], pipe.run(CLEAR).text)
+
+    def test_off_by_default_since_m32(self):
+        """Κλειστός στις ρυθμίσεις από 20/12, με απόφαση του χρήστη (32η μέτρηση), και στον παλιό τρόπο
+        (MA_FINAL). Η κλάση κρατά το final=True, όπως και οι άλλες ρυθμίσεις της την αρχική τους τιμή.
+        Τα πειράματα (configs/experiment/) κρατούν τον έλεγχο ανοιχτό, όπως μετρήθηκαν."""
+        pipe = build.pipeline(overrides=NO_OLLAMA + ["security=off"])
+        self.assertFalse(pipe.validator.final_on)
+        pipe.validator.final_model = ScriptedModel({"answers": {"noul": 0.1}})          # θα έλεγε «όχι»
+        r = pipe.run(CLEAR)
+        self.assertEqual((r.segments[0].status, r.segments[0].final_ok), ("answered", None))
+        self.assertNotIn(EL["final_note"], r.text)
+        self.assertNotIn("validator.final", [f"{s.agent}.{s.action}" for s in r.trace])
+        self.assertTrue(build.pipeline(overrides=["validator.final=true"]).validator.final_on)   # η επιστροφή
+        for name in sorted(p.stem for p in (ROOT / "configs" / "experiment").glob("*.yaml")):
+            with self.subTest(experiment=name):
+                self.assertTrue(build.pipeline(name).validator.final_on)
+        self.assertFalse(config.load().final)
+        self.assertFalse(validator.Validator.from_settings(config.load()).final_on)
+        with mock.patch.dict("os.environ", {"MA_FINAL": "1"}):                             # η επιστροφή
+            self.assertTrue(validator.Validator.from_settings(config.load()).final_on)
+        with mock.patch.dict("os.environ", {"MA_FINAL": "0"}):
+            self.assertFalse(config.load().final)
+        self.assertTrue(validator.Validator(model=ScriptedModel({}), final_model=ScriptedModel({})).final_on)
 
     def test_tune_shows_the_reply_kept_in_the_set(self):
         """Σετ με στήλη reply (από 15/12): ο έλεγχος βλέπει αυτό το κείμενο, χωρίς τους πίνακες του bot."""

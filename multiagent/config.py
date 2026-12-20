@@ -14,7 +14,8 @@
     MA_MODEL_SECURITY=nimble          άλλο μοντέλο για έναν ρόλο
     MA_URL_SECURITY=http://host:11434 άλλος server για έναν ρόλο
     MA_OLLAMA_URL=http://host:11434   άλλος server για όλους
-    MA_RULES=0  MA_SPLIT=0  MA_REFORM=0  MA_FINAL=0   κλείνουν ένα βήμα
+    MA_RULES=0  MA_SPLIT=0  MA_REFORM=0              κλείνουν ένα βήμα
+    MA_FINAL=1                        ανοίγει τον τελικό έλεγχο του Validator (κλειστός από 20/12· Settings.final)
     MA_SCOPE=before | after           πότε μετρά το «εκτός αρμοδιότητας» του Security (Settings.scope)
     MA_DECISION_LANG=el | en          γλώσσα των ερωτήσεων προς decision model
     MA_EMERGENCY=block | answer       «επείγον»: μόνο το 112, ή το 112 και η απάντηση του Δήμου
@@ -113,8 +114,8 @@ def choice(name: str, value, allowed: tuple) -> None:
         raise ValueError(f"{name}: «{value}»· γίνεται {' ή '.join(map(str, allowed))}")
 
 
-def _flag(name: str) -> bool:
-    return os.environ.get(name, "1").strip().lower() not in ("0", "false", "off", "no")
+def _flag(name: str, default: bool = True) -> bool:
+    return os.environ.get(name, "1" if default else "0").strip().lower() not in ("0", "false", "off", "no")
 
 
 @dataclass
@@ -125,7 +126,7 @@ class Settings:
     rules: bool = True          # Security: κανόνες στον κώδικα πριν από το μοντέλο
     split: bool = True          # Welcome: χωρισμός σε αιτήματα
     reform: bool = True         # case 1 του σχήματος
-    final: bool = True          # τελικός Validator
+    final: bool = False         # τελικός Validator· κλειστός από 20/12, με απόφαση του χρήστη (32η μέτρηση)
     # «Εκτός αρμοδιότητας» από τον Security:
     #   before  κόβει το αίτημα πριν από το BERT, όπως στο σχήμα της 10/11
     #   after   το αίτημα περνά στο BERT· η ετικέτα μετρά μόνο αν ούτε το BERT ούτε
@@ -245,7 +246,7 @@ def load(profile: str | None = None, **overrides) -> Settings:
         if os.environ.get(f"MA_URL_{role.upper()}"):
             urls[role] = os.environ[f"MA_URL_{role.upper()}"].rstrip("/")
     s = Settings(profile=profile, models=models, urls=urls, rules=_flag("MA_RULES"),
-                 split=_flag("MA_SPLIT"), reform=_flag("MA_REFORM"), final=_flag("MA_FINAL"))
+                 split=_flag("MA_SPLIT"), reform=_flag("MA_REFORM"), final=_flag("MA_FINAL", default=False))
     for name, key in (("MA_SCOPE", "scope"), ("MA_DECISION_LANG", "decision_lang"),
                       ("MA_EMERGENCY", "emergency"), ("MA_SPLIT_LANGS", "split_langs"),
                       ("MA_VALIDATOR_MODE", "validator_mode"), ("MA_GREEKLISH", "greeklish"),

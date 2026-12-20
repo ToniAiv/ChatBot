@@ -97,7 +97,7 @@ configs/
 | `security.rules` | `MA_RULES` | κανόνες του Security πριν από το μοντέλο |
 | `welcome.split` | `MA_SPLIT` | χωρισμός σε αιτήματα |
 | `welcome.reform` | `MA_REFORM` | αναδιατύπωση (case 1) |
-| `validator.final` | `MA_FINAL` | τελικός Validator |
+| `validator.final` | `MA_FINAL` | τελικός έλεγχος του Validator: όταν λέει «όχι», σημείωση στο τέλος της απάντησης. `false` (προεπιλογή από 20/12, με απόφαση του χρήστη· 32η μέτρηση: σε 466 νέες ερωτήσεις δεν έπιασε καμία ευθεία λάθος, έβαλε σημείωση σε 8 σωστές και κόστιζε περίπου 1 s ανά ερώτηση)· `true`: ανοιχτός, όπως ως τις 20/12 (`MA_FINAL=1`). Τα πειράματα (`configs/experiment/`) τον κρατούν ανοιχτό, όπως μετρήθηκαν |
 | `security.scope` | `MA_SCOPE` | `after` (προεπιλογή): το αίτημα περνά στο BERT και το «εκτός αρμοδιότητας» μετρά μόνο αν ο Validator δεν εγκρίνει υπηρεσία· `before`: κόβει πριν από το BERT, όπως στο σχήμα |
 | `decision_lang` | `MA_DECISION_LANG` | `en` (προεπιλογή) ή `el`: γλώσσα των ερωτήσεων προς το decision model |
 | `security.emergency` | `MA_EMERGENCY` | `answer` (προεπιλογή): το 112 και από κάτω η υπηρεσία του Δήμου, αν βρεθεί· `block`: μόνο το 112 |

@@ -16,6 +16,7 @@ validator:
   text: plain
   hint: false
   none_below: null      # χωρίς το none_below (προεπιλογή στο judge από 14/12), όπως μετρήθηκε
+  final: true           # τελικός έλεγχος ανοιχτός, όπως μετρήθηκε (προεπιλογή ως τις 20/12)
 pipeline:
   greeklish: raw
   unsure: hide        # όπως μετρήθηκε: χωρίς «μάλλον» στην απάντηση (pipeline.unsure=show από 17/12)
