@@ -77,7 +77,7 @@ FIELDS = {
                     "detail", "text"],
     "split": ["config", "set", "id", "expect", "got", "outcome", "model", "seconds", "detail", "text"],
     "reform": ["config", "set", "id", "bert", "outcome", "new", "after", "first_right_before", "first_right_after",
-               "seconds", "detail", "text"],
+               "seconds", "detail", "examples", "text"],
     "final": ["config", "set", "id", "of", "type", "expect", "service", "got", "right", "outcome", "seconds", "detail",
               "text"],
 }
@@ -232,7 +232,8 @@ def _reform(E, pipe, q: dict) -> dict | None:
     # είναι το πρώτο που βλέπει ο πολίτης στα κουμπιά (case 2). Κενό μετά, όταν η διατύπωση απορρίφθηκε.
     return {"bert": _describe(cls), "outcome": outcome, "new": new or "", "after": after,
             "first_right_before": bool(cls.top) and _hit(E, pipe, cls.top[0], cls, targets),
-            "first_right_after": first_after, "seconds": step.seconds, "detail": step.detail}
+            "first_right_after": first_after, "seconds": step.seconds, "detail": step.detail,
+            "examples": " | ".join(getattr(pipe.reform, "last_examples", []))}   # όσα είδε το LLM (reform.examples)
 
 
 def _final(E, pipe, q: dict) -> dict | None:
