@@ -7,6 +7,6 @@ defaults:
 
 _target_: multiagent.reform.Reform
 enabled: true
-model: ???
+model: ???            # από το configs/model/ (λίστα defaults στο configs/multiagent.yaml)
 examples: 0          # >0: τόσες πιο κοντινές προτάσεις εκπαίδευσης του BERT στο prompt (v4)
-embed_model: bge-m3   # το μοντέλο embeddings για αυτές (Ollama)            # από το configs/model/ (λίστα defaults στο configs/multiagent.yaml)
+embed_model: bge-m3   # το μοντέλο embeddings για αυτές (Ollama)
